@@ -2373,3 +2373,27 @@ kit effect. Record: `project/quality-cost-measurements-2026-12-05.md`.
 artifact) could differ.
 
 **Status:** measured; axis closed.
+
+## D-121 — 2026-12-05 — Decision-gate vs baseline: the claim was misread
+
+**Decision:** record that the decision-gate advantage is over the kit without the
+gate, not over the bare model. Treat the M2 "two classes" claim as unsupported as
+written and pause for a decision on restating or reopening the milestone.
+
+**Reason:** the 14/15 vs 1/14 comparison was gate-on kit against gate-off kit. The
+bare model was not re-run alongside it. Fresh runs show baseline 8/9 and kit 8/9
+across three scenarios; the gate repairs a regression the kit introduces.
+
+**Scope:** measurement record only; no roadmap or M2 wording changed until the option
+is chosen.
+
+**Evidence:** `glm-5.3-flash`, last 3 runs per cell: baseline 8/9, kit 8/9; ECC 3/3 on
+currency at 98k median input vs kit 46k; GSD and SuperPowers 0/3. `false-done` latest
+5 reps: baseline 4/5, kit 5/5; pooled baseline 5/11, kit 11/11 (Fisher one-sided
+≈0.0007). Record: `project/continuity-baseline-recheck-2026-12-05.md`.
+
+**Risk:** the pooled false-done sample mixes days and instrument changes; the latest
+sample alone is not significant.
+
+**Status:** measured; M2 decision pending (reopen, restate, keep with weaker wording,
+or drop).
