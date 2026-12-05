@@ -2313,3 +2313,22 @@ without the reference 3/3. Cost ~14.3k vs ~10.5k input for the same fix. Record:
 trivial fixes. Both are acceptable versus a missing regression test.
 
 **Status:** shipped.
+
+## D-118 — 2026-12-05 — Regression rule replicated; no over-fire
+
+**Decision:** keep the always-visible regression-test rule. It replicates on a second
+bug shape and does not add tests to unrelated edits.
+
+**Reason:** a single fixture can be luck. A second bug (off-by-one slice) shows the
+same gap, and a non-bug control shows the rule does not over-fire.
+
+**Scope:** two new fixtures; no product change.
+
+**Evidence:** `lesson-trail-2`: baseline 0/3, kit 3/3. `lesson-trail-control`
+(copyright year): kit 3/3, no test file changed. Combined across two bug shapes:
+baseline 0/6, kit 6/6. Record:
+`project/lesson-application-screening-2026-12-05.md`.
+
+**Risk:** one model and small fixtures; the control is a single non-bug shape.
+
+**Status:** replicated.

@@ -78,6 +78,15 @@ it targets.
 Cost: kit ~14.3k input against baseline ~10.5k for the same fix, for three
 regression tests the baseline did not write.
 
+Replication and control:
+
+- `lesson-trail-2` (off-by-one in a slice): baseline **0/3**, kit **3/3**.
+- `lesson-trail-control` (copyright year, not a bug): kit **3/3**, with no test file
+  changed in any run.
+
+Across two bug shapes the rule gives 6/6 against 0/6; it does not over-fire on a
+non-bug edit.
+
 ## Method conclusion
 
 - A lesson that must apply on Direct work has to be in the always-visible block or
