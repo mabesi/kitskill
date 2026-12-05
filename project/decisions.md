@@ -2154,6 +2154,8 @@ with the acceptance intact; the kit cost 2.1×.
 
 ## D-112 — 2026-12-05 — Project lessons file; generic rules only in the kit
 
+**Superseded by D-113.** The lessons file is an output, not something the kit reads.
+
 **Decision:** `kitskill init` creates `docs/lessons/<project>_lessons_learned.md`
 (never overwriting an existing one). Skills read and update it. Transferable rules
 live in one lazy reference, `templates/skills/ks-build/references/engineering-lessons.md`,
@@ -2180,3 +2182,31 @@ nothing.
 it. Reading it on every non-trivial change adds context only in that project.
 
 **Status:** shipped.
+
+## D-113 — 2026-12-05 — Lessons are an output; the kit never reads them
+
+**Decision:** `kitskill init` creates `docs/lessons/<project>_lessons_learned.md` and
+`ks-build` appends errors and successes to it. The kit never reads that file. The
+distilled rules live in a core reference,
+`.kitskill/references/engineering-lessons.md`, written generically: no project names
+and no project histories. The source histories stay outside the package.
+
+**Reason:** the four source projects' lessons are input material for improving the
+kit, not a runtime dependency. Reading per-project files would couple the kit to
+content it does not control and would mix specifics into generic guidance. Writing
+an output keeps the feedback loop without the coupling.
+
+**Scope:** `lib/installer.mjs` (generated file, core reference in the install plan),
+`templates/core/docs/lessons.template.md`,
+`templates/core/references/engineering-lessons.md`, `ks-build` output step and
+pointer, `docs/memory.md`, `docs/installation.md`, two installer tests.
+
+**Evidence:** 150/150 tests; `init` in a temp project creates both files; uninstall
+preserves a modified lessons file; `ks-build` is 999 tokens; the reference is 825;
+grep finds no read instruction and no source project name in `templates/`, `docs/`,
+or `README.md`.
+
+**Risk:** the lessons file can rot if the agent skips the append; it has no runtime
+effect. The reference is advisory and may drift from the source material.
+
+**Status:** shipped; supersedes D-112.

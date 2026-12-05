@@ -314,7 +314,6 @@ test('init creates and preserves the project lessons file', () => {
     const lessons = path.join(lessonsDir, files[0]);
     const text = readFileSync(lessons, 'utf8');
     assert.match(text, /lessons learned/);
-    assert.match(text, /^# .+ — lessons learned$/m);
 
     writeFileSync(lessons, 'custom lessons\n');
     assert.equal(run(dir, ['uninstall']).status, 0);

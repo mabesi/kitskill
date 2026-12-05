@@ -23,8 +23,6 @@ and prove it before editing; see Debugging.
 2. Confirm the acceptance criteria and the mode.
 3. Find the closest existing pattern and reuse it instead of inventing a new one.
 4. If the change alters a public contract, state the impact before editing.
-5. Read `docs/lessons/<project>_lessons_learned.md` when the change is non-trivial;
-   project history outranks generic advice.
 
 ## Procedure
 
@@ -56,15 +54,15 @@ and prove it before editing; see Debugging.
 - Model states (loading, empty, error, denied), not booleans.
 - Never swallow an error; fail closed on invalid state.
 
-Deeper transferable rules: `references/engineering-lessons.md`.
+Deeper transferable rules: `.kitskill/references/engineering-lessons.md`.
 
 ## Output
 
 - What changed and why.
 - Tests added or updated, with the command run.
 - Anything left `UNVERIFIED`.
-- When the fix taught something, append the lesson to
-  `docs/lessons/<project>_lessons_learned.md`: symptom, cause, rule, evidence.
+- When the task taught something, append it to
+  `docs/lessons/<project>_lessons_learned.md`: symptom or practice, cause, evidence.
 
 ## Exit criteria
 

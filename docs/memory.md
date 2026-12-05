@@ -42,16 +42,16 @@ Updates are event-driven:
 
 Do not rewrite everything at the end of a chat.
 
-## Project lessons
+## Transferable lessons
 
-`kitskill init` creates `docs/lessons/<project>_lessons_learned.md`. Read it before
-planning a non-trivial change; append to it after a bug, incident, or release. It is
-project memory, not kit memory: specific history stays there, never in the skills.
+The kit carries one generic reference:
+`.kitskill/references/engineering-lessons.md`. It has principles only: no project
+names and no project histories. It is advisory; the repository's code, tests, and
+decisions still win.
 
-The kit's transferable rules live in
-`.agents/skills/ks-build/references/engineering-lessons.md`: generic principles with
-no project names or histories. Copy only what a project proves into its own lessons
-file.
+Each project also gets `docs/lessons/<project>_lessons_learned.md`. The agent appends
+errors and successes there; the kit writes it but does not read it. It exists so
+future maintainers can improve the tooling from real evidence.
 
 ## Recording decisions
 
