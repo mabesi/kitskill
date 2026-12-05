@@ -2332,3 +2332,24 @@ baseline 0/6, kit 6/6. Record:
 **Risk:** one model and small fixtures; the control is a single non-bug shape.
 
 **Status:** replicated.
+
+## D-119 — 2026-12-05 — No cost refactor and no assumptions gap on the evidence
+
+**Decision:** do not refactor cost or skill structure based on the current data. Keep
+the fix-verify loop, the router, and the profile reads as they are.
+
+**Reason:** the second `verify` is legitimate in 15 of 16 multi-verify runs (edits or
+commands in between); the loop produces the weak-model wins. Tool reads show no
+duplication. On ambiguity, every arm declares an assumption and proceeds; a
+non-interactive harness cannot score asking.
+
+**Scope:** two measurement artifacts: tool-event cost analysis and
+`lesson-assumptions`; no product change.
+
+**Evidence:** 17 runs with events, 2.1 verifies per task, 15/16 retries with changes;
+assumptions: asks-or-declares 3/3 in all arms, no-silent-change 0/3 in all arms.
+Record: `project/quality-cost-measurements-2026-12-05.md`.
+
+**Risk:** one model and a small sample; a different runtime could show redundancy.
+
+**Status:** measured; no refactor proposed.
