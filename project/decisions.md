@@ -2292,3 +2292,24 @@ advisory and costs nothing unless read; forcing a read is a separate, unproven
 choice.
 
 **Status:** rules settled; D-115's open question closed.
+
+## D-117 — 2026-12-05 — Promote the regression-test rule to the always-visible block
+
+**Decision:** move `every bug fix gets a regression test` from `ks-build` into the
+always-visible install block. Keep the reference advisory; do not promote other rules
+without a measured gap.
+
+**Reason:** in the lesson screening, the bare model fixed the behavior but wrote no
+regression test in any run. On a Direct bug fix, `ks-build` never loads, so a rule
+inside it cannot apply; the block can.
+
+**Scope:** `lib/installer.mjs` block content; the screening record.
+
+**Evidence:** `glm-5.3-flash`, 3 runs per arm: baseline 0/3, kit 3/3, kit
+without the reference 3/3. Cost ~14.3k vs ~10.5k input for the same fix. Record:
+`project/lesson-application-screening-2026-12-05.md`.
+
+**Risk:** the block grows by one line for every install; the rule may add a test to
+trivial fixes. Both are acceptable versus a missing regression test.
+
+**Status:** shipped.

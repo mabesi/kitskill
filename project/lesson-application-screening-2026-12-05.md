@@ -44,27 +44,60 @@ generic reference is never read. The design decision is open.
 3. Adding a mandatory read would cost ~825 tokens per Planned task with no measured
    benefit, which is the cannon the project rejects.
 
-## Decision needed
+## Screening round 2 — money/dates, states, trail
 
-Choose one:
+Same arms and model, 1 run per cell:
 
-1. **Keep the reference as maintainer documentation.** Remove the agent-facing
-   pointer from the install block; ship it under `docs/` or keep it in the repo.
-   No runtime cost, honest label.
-2. **Mandate the read for Planned/Structural work.** Cost ~825 tokens per task; no
-   evidence it changes behaviour.
-3. **Narrow the reference to a short checklist (~150 tokens) and mandate it.**
-   Cheaper, but still unproven.
-4. **Remove the reference from the installed package.** Keep the distilled rules in
-   the skills, where they already are.
+| Fixture | baseline | kit | kit-noref |
+|---|---|---|---|
+| `lesson-money-date` | pass | pass | pass |
+| `lesson-states` | pass | pass | pass |
+| `lesson-trail` (first run) | fail | fail | pass |
 
-Recommendation: option 1 or 4. The measured evidence does not support paying for the
-reference at runtime.
+Money/date and states are also at ceiling: the model implements cents, ISO dates,
+leap rollover, and UI states without the kit. The single `lesson-trail` pass in the
+no-reference arm was variance: the rule lives in `ks-build`, which does not load on
+a Direct bug fix.
+
+## Lesson that lands: regression test
+
+`every bug fix gets a regression test` was promoted from `ks-build` to the
+always-visible install block. Re-run with 3 repetitions per arm:
+
+| Arm | Pass |
+|---|---:|
+| baseline | **0/3** |
+| kit | **3/3** |
+| kit-noref | **3/3** |
+
+The bare model fixes the behavior but does not add a regression test in any run. The
+kit does, and the reference is irrelevant: the no-reference arm matches the full
+kit. This is the first lesson in the screening that changes behaviour at the moment
+it targets.
+
+Cost: kit ~14.3k input against baseline ~10.5k for the same fix, for three
+regression tests the baseline did not write.
+
+## Method conclusion
+
+- A lesson that must apply on Direct work has to be in the always-visible block or
+  the router. A lazy skill is the wrong carrier: it does not load.
+- The reference is not the mechanism that changes behaviour; it is depth for later
+  reading. This matches D-116: keep it, do not rely on it for enforcement.
+- Ceiling fixtures (artifact, fail-closed, scope, money/date, states, idempotency)
+  should be dropped from confirmation; they measured model competence, not the kit.
+
+## Decisions
+
+- The reference stays in the package as advisory depth (D-116). There is no evidence
+  to mandate reading it.
+- `every bug fix gets a regression test` moves to the always-visible block; it is the
+  only lesson in this screen with a measured behaviour change (D-117).
 
 ## Limits
 
-- One run per cell; the screening is designed to find headroom, not to prove absence.
-- One model and four fixtures, all small.
+- Screening is one run per cell; only the trail rule was confirmed with three.
+- One model and seven fixtures, all small.
 - The block pointer was added mid-experiment; earlier runs lacked it.
 - Tool events are parsed from the runtime output; a reference read through a shell
   command would still be captured only for common read tools.
