@@ -76,7 +76,9 @@ precondition; `unverified` says what could not be checked.
 
 ## Rules
 
-- No finding without `file:line` and a failure scenario.
+- No finding without `file:line` and a failure scenario. If the scenario requires
+  violating a documented boundary guarantee, mark the check `n/a`; do not report it
+  as `low` or `suspected`.
 - Scope by data flow; mark `n/a` explicitly.
 - Smallest fix; no rewrite for a blocker.
 - A scanner is evidence, not a substitute for the authorization questions.

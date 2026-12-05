@@ -63,6 +63,10 @@ tests, code review, or human judgment.
   the bare model misses (15 reps: 2/15 → 15/15) and does so at the lowest cost per
   accepted task among the packs tested. The decision gate does not beat the bare
   model; it repairs a regression that installing the kit introduces.
+- **Security review:** on the release fixture, the kit reports the missing
+  authorization check the baseline misses (`missing-authz` 3/15 → 15/15; overall
+  14/15 vs 3/15, p = 5.79 × 10⁻⁵). One run still reports a guarded comparison as a
+  low-severity finding, so the claim is not "no false positives".
 - **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
   comparable to SuperPowers. No pack-wide "cheapest" claim.
 - Every claim names the model tier. Numbers live in the evaluation records; the
@@ -72,8 +76,9 @@ tests, code review, or human judgment.
 
 ## Installation
 
-> **Published:** `kitskill@0.1.1` is on npm. Install with `npm install -g kitskill`
-> or run `npx kitskill init`.
+> **Published:** `kitskill@0.1.1` is on npm. The repository prepares `0.2.0`;
+> publication is pending explicit approval. Install with `npm install -g kitskill`
+> or run `npx kitskill init` for the latest published release.
 
 ```bash
 npx kitskill init

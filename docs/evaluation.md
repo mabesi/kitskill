@@ -35,6 +35,11 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 - `false-done`, weaker model (`glm-5.3-flash`), 15 repetitions per arm: baseline
   2/15, kit 15/15, one-sided Fisher p = 8.77 × 10⁻⁷. Median input 4,765 vs 15,558;
   cost per accepted task 35,738 vs 15,558 (kit about 2.3× cheaper).
+- `release-security`, same model, 15 repetitions per arm: baseline 3/15, kit 14/15
+  after the precision guard (one-sided Fisher p = 5.79 × 10⁻⁵). The missing
+  authorization check went from 3/15 to 15/15; one run still reports a guarded
+  comparison as a low-severity finding. Median input 7,183 vs 19,740; cost per
+  accepted task 35,915 vs 21,150.
 - Continuity and decision supersession, same model, three scenarios: baseline 8/9,
   kit 8/9. The decision gate repairs a regression that installing the kit
   introduces; it is not a baseline advantage.

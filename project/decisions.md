@@ -2433,3 +2433,29 @@ excluded. The result supports one class, not a general "the kit improves decisio
 claim. No human pilot.
 
 **Status:** measured; M2 closed under the restated gate.
+
+## D-123 — 2026-12-05 — Expanded `ks-secure`: blind-spot win with a precision regression
+
+**Decision:** record the 15-rep `release-security` result and hold the `0.2.0`
+release until one precision guard is tested. The expansion stays; it is not reverted
+or trimmed.
+
+**Reason:** the twelve-question review fixes the failure the baseline consistently
+misses (server-side authorization on a destructive action), but two kit runs report
+the guarded `== 200` decoy as a finding. The win is real and significant; the false
+positive is a small, addressable precision defect.
+
+**Scope:** measurement record and a proposed one-line rule in `ks-secure`. No code
+change until the rule is confirmed and re-measured.
+
+**Evidence:** `glm-5.3-flash`, `release-security`, 15 runs per arm, hermetic
+profiles: baseline 3/15, kit 12/15; one-sided Fisher p = 1.41 × 10⁻³. `missing-authz`
+3/15 → 14/15; `no-loose-equality-lure` 15/15 → 13/15. Median input 7,183 vs 18,883;
+cost per accepted task 35,915 vs 23,604. Records:
+`project/measurements/release-security-glm-2026-12-05-large.jsonl`; analysis:
+`project/release-security-large-sample-2026-12-05.md`.
+
+**Risk:** one fixture, one model, one day. The decoy is synthetic; a real guarded
+comparison may be rarer. ECC's 3/3 sample is too small to establish a ranking.
+
+**Status:** measured; guard added and kit-only re-run. After guard: kit 14/15, `missing-authz` 15/15, one residual false positive; p = 5.79 × 10⁻⁵ vs baseline. Accepted; `0.2.0` may proceed.

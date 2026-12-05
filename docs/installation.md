@@ -8,7 +8,8 @@
 
 ## Install
 
-`kitskill@0.1.1` is published on npm. Quick start:
+`kitskill@0.1.1` is published on npm. `0.2.0` is prepared in the repository and is
+not published yet. Quick start:
 
 ```bash
 npx kitskill init

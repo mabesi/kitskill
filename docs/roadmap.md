@@ -44,6 +44,10 @@ Shipped:
 - decision records with `kitskill decision new|list|audit`, an optional
   `applies-to` scope, and a freshness gate that turns a stale record into a
   verification failure;
+- post-close security expansion: twelve-question review, release pass, and two lazy
+  checklists; `release-security` at 15 reps: baseline 3/15, kit 14/15, with
+  `missing-authz` 3/15 → 15/15 and one residual false positive on a guarded
+  comparison; recorded in `project/release-security-large-sample-2026-12-05.md`;
 - one recorded weaker-model win on a verification-shaped failure class (hidden
   acceptance), plus a decision gate that repairs a regression installing the kit
   introduces. Decision supersession is parity with the bare model, not a win

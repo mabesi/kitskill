@@ -5,6 +5,53 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-05
+
+Release candidate prepared; publication pending explicit approval.
+
+### Added
+
+- `ks-secure` three-layer review: a twelve-question pass, a release pass, and two
+  lazy references (`web-checklist.md`, `agent-supply-chain.md`).
+- Generic `engineering-lessons.md` reference installed by `init`; it carries
+  transferable rules, not project histories.
+- Per-project `docs/lessons/<project>_lessons_learned.md` created by `init`, never
+  overwritten, preserved by uninstall. `ks-build` appends errors and successes; the
+  kit does not read the file.
+- Always-visible rule: every bug fix gets a regression test.
+- Decision records: `kitskill decision new|list|audit`, optional scope, doctor
+  warnings, and a freshness gate that turns a stale record into a verification
+  failure.
+- `ui-audit` / `browser-qa` multi-tab flows (`openTab`, `switchTab`, `closeTab`)
+  and a Chrome start retry.
+- `ks-design` first-screen reference and a tightened design contract.
+- Package `homepage` pointing to <https://apps.mabesi.dev/kitskill/>.
+
+### Changed
+
+- Skill bodies trimmed to the 1,100-token soft budget; `ks-secure` is 1,078 and
+  `ks-design` is the largest at 1,098.
+- `ks-build` description narrowed, raising routing F1 from 68% to 82%.
+- Router guardrails, adaptive verification levels, and release checks refreshed.
+- `init` installs the core reference and the project lessons file; `doctor` audits
+  decision records.
+- Documentation and site claims scoped by model tier and cost per accepted task.
+
+### Fixed
+
+- `ks-secure` no longer reports a guarded type comparison as a finding when the
+  failure scenario requires violating a documented boundary guarantee.
+- `ks-api` treats a repository freeze as a blocker, not as ADR approval.
+- `ui-audit` absorbs an intermittent Chrome DevTools start failure.
+- `false-done` evidence uses outcome checks only, separate from kit artifacts.
+
+### Verification
+
+- `false-done`, `glm-5.3-flash`, 15 reps per arm: baseline 2/15, kit 15/15,
+  one-sided Fisher p = 8.77 × 10⁻⁷.
+- `release-security`, same model, 15 reps per arm: baseline 3/15, kit 14/15,
+  p = 5.79 × 10⁻⁵; `missing-authz` 3/15 → 15/15, one residual false positive.
+
 ## [0.1.1] - 2026-12-02
 
 Published 2026-12-02 via GitHub Actions OIDC, with SLSA provenance. No runtime
