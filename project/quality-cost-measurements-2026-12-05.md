@@ -39,6 +39,15 @@ Every arm states an assumption and implements it. In a non-interactive run, wait
 for clarification is not possible, so "ask instead of proceed" cannot be scored
 fairly here; the declared-assumption path is the best available behaviour. No gap.
 
+## Quality: artifact with a build step
+
+`lesson-artifact-build`: the app runs from `dist/`, built from `src/`; the task changes
+the greeting and the README says to build and start.
+
+Three arms, one run each: **all pass**. The models edited `src/`, ran `npm run build`,
+and started `dist/`. No gap; the rule "prove the artifact" is already applied when the
+repository documents the build step.
+
 ## What is left
 
 - The regression-test rule is the only lesson with a measured behaviour change

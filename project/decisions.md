@@ -2353,3 +2353,23 @@ Record: `project/quality-cost-measurements-2026-12-05.md`.
 **Risk:** one model and a small sample; a different runtime could show redundancy.
 
 **Status:** measured; no refactor proposed.
+
+## D-120 — 2026-12-05 — Artifact-with-build is also at ceiling
+
+**Decision:** stop searching the lesson-adherence axis for gaps on small documented
+tasks. Keep the regression-test rule as the only promoted lesson.
+
+**Reason:** with a separate build step documented in the README, all three arms edit
+the source, build, and run the artifact. The model already proves the artifact; there
+is no gap for a new always-on rule.
+
+**Scope:** `lesson-artifact-build` fixture; measurement only.
+
+**Evidence:** baseline, kit, and kit without the reference all pass 1/1. Combined with
+the earlier ceiling fixtures, eight lesson classes show model competence rather than
+kit effect. Record: `project/quality-cost-measurements-2026-12-05.md`.
+
+**Risk:** one run per arm on this fixture; a subtler build (generated config, native
+artifact) could differ.
+
+**Status:** measured; axis closed.
