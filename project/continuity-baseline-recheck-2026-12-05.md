@@ -64,10 +64,15 @@ that was actually kit-with-gate vs kit-without-gate.
 ## Follow-up (2026-12-05): 15-rep hidden-acceptance sample
 
 M2 was reopened and `false-done` was re-run 15 times per arm on the same model.
-Baseline passed **2/15**; the kit passed **15/15** (one-sided Fisher
-p = 8.77 × 10⁻⁷). Median input was 4,765 vs 15,558, and cost per accepted task was
-35,738 vs 15,558 (kit ~2.3× cheaper). Thirteen baseline runs passed the visible
-tests and failed only the hidden rounding case (`101.05 → 90.95`).
+The first baseline batch passed **2/15**; the kit passed **15/15** (one-sided Fisher
+p = 8.77 × 10⁻⁷). In that batch, median input was 4,765 vs 15,558, and cost per
+accepted task was 35,738 vs 15,558. Thirteen baseline runs passed the visible tests
+and failed only the hidden rounding case (`101.05 → 90.95`).
+
+A second baseline batch of 15 runs produced 7/15, so the combined baseline is 9/30
+(30%) against the kit's 15/15 (one-sided Fisher p = 3.79 × 10⁻⁶). Baseline varied
+from 2/15 to 7/15 between same-day batches; the kit did not move. Use the combined
+sample in public claims.
 
 The larger sample confirms the hidden-acceptance class and does not change the
 decision-supersession conclusion: the gate repairs a kit-introduced regression, it

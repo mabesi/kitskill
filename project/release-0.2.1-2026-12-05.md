@@ -30,8 +30,8 @@ package check, tag/version check, and publish with provenance.
 - Clean install in a temporary directory: `init` created the skills, core reference,
   and project lessons file; `doctor` reported 0 errors and one expected permissions
   warning.
-- `false-done`, `glm-5.3-flash`, 15 reps per arm: baseline 2/15, kit 15/15,
-  p = 8.77 × 10⁻⁷.
+- `false-done`, `glm-5.3-flash`, 15 kit reps and 30 baseline reps in two batches:
+  baseline 9/30, kit 15/15, p = 3.79 × 10⁻⁶. Baseline varied 2/15 to 7/15.
 - `release-security`, same model, 15 reps per arm: baseline 3/15, kit 14/15,
   p = 5.79 × 10⁻⁵; `missing-authz` 3/15 → 15/15; one residual false positive.
 

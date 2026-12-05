@@ -34,8 +34,9 @@ Shipped:
   enforcement, adaptive verification (D-048, D-051–D-053, D-057);
 - evidence: no outcome advantage on the strong model across engineering, hidden
   requirement, continuity, and competitor matrices; the gate helps a weaker model
-  on hidden acceptance (15 reps: 2/15 → 15/15, p = 8.8 × 10⁻⁷; earlier 0/3 → 3/3 at
-  2.05×); recorded in `project/false-done-large-sample-2026-12-05.md`;
+  on hidden acceptance (two baseline batches: 9/30 → 15/15, p = 3.8 × 10⁻⁶; baseline
+  varied 2/15 to 7/15); recorded in
+  `project/false-done-large-sample-2026-12-05.md`;
 - policy plugin verified with `--auto`: a `.env` read is blocked at the tool
   boundary;
 - final 36-run matrix with list pricing: functional acceptance 12/12 in every arm;

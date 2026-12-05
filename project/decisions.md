@@ -2420,17 +2420,19 @@ the kit are at parity there, and the gate only restores what the kit degrades.
 `README.md` ("What is measured", milestone table), `project/implementation-plan.md`
 (gate pointer), and the public site evidence card. No code change.
 
-**Evidence:** `glm-5.3-flash`, `false-done`, 15 runs per arm, hermetic profiles:
-baseline 2/15, kit 15/15; one-sided Fisher p = 8.77 × 10⁻⁷; median input 4,765 vs
-15,558; cost per accepted task 35,738 vs 15,558 (kit ~2.3× cheaper). All 13 baseline
-failures were the hidden rounding case with visible tests green. Records:
-`project/measurements/false-done-glm-2026-12-05-large.jsonl`; analysis:
+**Evidence:** `glm-5.3-flash`, `false-done`, hermetic profiles. Two baseline
+batches, 2/15 and 7/15; kit 15/15. Combined baseline 9/30; one-sided Fisher
+p = 3.79 × 10⁻⁶; median input 9,176 vs 15,558; cost per accepted task 30,585 vs
+15,558 (kit ~2× cheaper). All baseline failures were the hidden rounding case with
+visible tests green. Records:
+`project/measurements/false-done-glm-2026-12-05-large.jsonl`,
+`project/measurements/false-done-baseline-confirm-2026-12-05.jsonl`; analysis:
 `project/false-done-large-sample-2026-12-05.md`.
 
-**Risk:** one fixture, one model, one day. The same model ID produced a better
-baseline batch earlier the same day (D-121: 4/5), so provider-side drift cannot be
-excluded. The result supports one class, not a general "the kit improves decisions"
-claim. No human pilot.
+**Risk:** one fixture, one model, one day. Baseline varied from 2/15 to 7/15 between
+same-day batches, and D-121 recorded a 4/5 batch, so provider-side drift or sampling
+variance is real. The direction survives; the effect size is uncertain. The result
+supports one class, not a general "the kit improves decisions" claim. No human pilot.
 
 **Status:** measured; M2 closed under the restated gate.
 

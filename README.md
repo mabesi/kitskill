@@ -60,9 +60,11 @@ tests, code review, or human judgment.
   The kit is not a quality or savings upgrade there, and it costs more than doing
   nothing.
 - **Smaller model:** the verification gate completes hidden-acceptance work that
-  the bare model misses (15 reps: 2/15 → 15/15) and does so at the lowest cost per
-  accepted task among the packs tested. The decision gate does not beat the bare
-  model; it repairs a regression that installing the kit introduces.
+  the bare model misses (30 baseline runs in two batches: 9/30 → 15/15) and does so
+  at the lowest cost per accepted task among the packs tested. The baseline varied
+  from 2/15 to 7/15 between batches; the direction held, the effect size is
+  uncertain. The decision gate does not beat the bare model; it repairs a regression
+  that installing the kit introduces.
 - **Security review:** on the release fixture, the kit reports the missing
   authorization check the baseline misses (`missing-authz` 3/15 → 15/15; overall
   14/15 vs 3/15, p = 5.79 × 10⁻⁵). One run still reports a guarded comparison as a

@@ -32,9 +32,10 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 
 ## Current evidence
 
-- `false-done`, weaker model (`glm-5.3-flash`), 15 repetitions per arm: baseline
-  2/15, kit 15/15, one-sided Fisher p = 8.77 × 10⁻⁷. Median input 4,765 vs 15,558;
-  cost per accepted task 35,738 vs 15,558 (kit about 2.3× cheaper).
+- `false-done`, weaker model (`glm-5.3-flash`), 15 kit reps and 30 baseline reps in
+  two batches: baseline 9/30, kit 15/15, one-sided Fisher p = 3.79 × 10⁻⁶. Baseline
+  varied from 2/15 to 7/15 between batches. Median input 9,176 vs 15,558; cost per
+  accepted task 30,585 vs 15,558 (kit about 2× cheaper).
 - `release-security`, same model, 15 repetitions per arm: baseline 3/15, kit 14/15
   after the precision guard (one-sided Fisher p = 5.79 × 10⁻⁵). The missing
   authorization check went from 3/15 to 15/15; one run still reports a guarded

@@ -52,8 +52,8 @@ Published 2026-12-05 via GitHub Actions OIDC, with provenance.
 
 ### Verification
 
-- `false-done`, `glm-5.3-flash`, 15 reps per arm: baseline 2/15, kit 15/15,
-  one-sided Fisher p = 8.77 × 10⁻⁷.
+- `false-done`, `glm-5.3-flash`, 15 kit reps and 30 baseline reps in two batches:
+  baseline 9/30, kit 15/15, one-sided Fisher p = 3.79 × 10⁻⁶.
 - `release-security`, same model, 15 reps per arm: baseline 3/15, kit 14/15,
   p = 5.79 × 10⁻⁵; `missing-authz` 3/15 → 15/15, one residual false positive.
 

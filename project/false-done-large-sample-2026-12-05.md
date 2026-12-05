@@ -75,3 +75,25 @@ cheaper). The baseline's low median input reflects early stops on runs that fail
 - M2 closes on: one verified weaker-model class, no stronger-model regression, and
   a decision gate that prevents a kit-introduced regression. The "two classes"
   wording is withdrawn.
+
+## Confirmation batch: baseline varies, kit does not
+
+A second baseline batch of 15 runs was added to test the 2/15 result:
+
+| Batch | Baseline | Kit | Baseline median input | Baseline cost / accepted |
+|---|---:|---:|---:|---:|
+| first | 2/15 | 15/15 | 4,765 | 35,738 |
+| confirmation | 7/15 | — | 9,416 | 20,177 |
+| **combined** | **9/30 (30%)** | **15/15** | **9,176** | **30,585** |
+
+One-sided Fisher on the combined sample: **p = 3.79 × 10⁻⁶**. The kit's pass rate
+did not move; the baseline did. This is model/run variance, not a kit effect.
+
+Consequences:
+
+- Use the combined baseline (9/30), not the first 2/15 batch, in public claims.
+- The kit remains about 2× cheaper per accepted task on the combined sample
+  (15,558 vs 30,585), not the 2.3× from the first batch alone.
+- The direction and significance survive; the effect size is less certain.
+
+Record: `project/measurements/false-done-baseline-confirm-2026-12-05.jsonl`.
