@@ -60,3 +60,16 @@ statement.
 
 Recommendation: option 1 then 2. The public claim should not rest on a comparison
 that was actually kit-with-gate vs kit-without-gate.
+
+## Follow-up (2026-12-05): 15-rep hidden-acceptance sample
+
+M2 was reopened and `false-done` was re-run 15 times per arm on the same model.
+Baseline passed **2/15**; the kit passed **15/15** (one-sided Fisher
+p = 8.77 × 10⁻⁷). Median input was 4,765 vs 15,558, and cost per accepted task was
+35,738 vs 15,558 (kit ~2.3× cheaper). Thirteen baseline runs passed the visible
+tests and failed only the hidden rounding case (`101.05 → 90.95`).
+
+The larger sample confirms the hidden-acceptance class and does not change the
+decision-supersession conclusion: the gate repairs a kit-introduced regression, it
+is not a baseline advantage. M2 closes on one verified class plus that
+regression-repair statement. Record: `project/false-done-large-sample-2026-12-05.md`.

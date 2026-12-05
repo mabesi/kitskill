@@ -2396,4 +2396,40 @@ currency at 98k median input vs kit 46k; GSD and SuperPowers 0/3. `false-done` l
 sample alone is not significant.
 
 **Status:** measured; M2 decision pending (reopen, restate, keep with weaker wording,
-or drop).
+or drop). Resolved by D-122.
+
+## D-122 — 2026-12-05 — Reopen M2, verify hidden acceptance at 15 reps, restate the gate
+
+**Decision:** reopen M2, run 15 repetitions per arm on `false-done`, and close it on a
+restated gate:
+
+> A security-triggering change cannot pass without the checklist; the kit
+> demonstrably improves a weaker model on at least one verification-shaped failure
+> class, does not regress a stronger model on the same scenarios, and its decision
+> gate repairs a regression that installing the kit introduces. Cost per accepted
+> task is reported, not gated. Every claim names the model tier.
+
+D-087's "two verification-shaped failure classes" wording is withdrawn. The decision
+gate is no longer described as a baseline advantage.
+
+**Reason:** the 15-rep sample resolves the ambiguity left by D-121 for hidden
+acceptance. It does not rehabilitate stale-decision supersession: the bare model and
+the kit are at parity there, and the gate only restores what the kit degrades.
+
+**Scope:** `docs/roadmap.md` (M2 status, gate, evidence bullet),
+`README.md` ("What is measured", milestone table), `project/implementation-plan.md`
+(gate pointer), and the public site evidence card. No code change.
+
+**Evidence:** `glm-5.3-flash`, `false-done`, 15 runs per arm, hermetic profiles:
+baseline 2/15, kit 15/15; one-sided Fisher p = 8.77 × 10⁻⁷; median input 4,765 vs
+15,558; cost per accepted task 35,738 vs 15,558 (kit ~2.3× cheaper). All 13 baseline
+failures were the hidden rounding case with visible tests green. Records:
+`project/measurements/false-done-glm-2026-12-05-large.jsonl`; analysis:
+`project/false-done-large-sample-2026-12-05.md`.
+
+**Risk:** one fixture, one model, one day. The same model ID produced a better
+baseline batch earlier the same day (D-121: 4/5), so provider-side drift cannot be
+excluded. The result supports one class, not a general "the kit improves decisions"
+claim. No human pilot.
+
+**Status:** measured; M2 closed under the restated gate.

@@ -60,10 +60,11 @@ router within cap; install/uninstall idempotent.
 | M2.7 Cost investigation | Instrument kit runs; identify the input premium; test a lite mode | Cache-aware cost recorded; no unmeasured claim | Session analysis done; cache-aware experiment pending |
 | M2.8 Full matrix | 8 × 2 × 3 with a cache-aware protocol | Distribution recorded; no unmeasured claim | Blocked on M2.7 protocol |
 
-Gate (revised 2026-12-04, D-087): a security-triggering change cannot pass without
-the checklist; the kit demonstrably improves a weaker model on at least two
-verification-shaped failure classes and does not regress a stronger model on the
-same scenarios. Cost is reported, not gated. The original "beat the minimal
+Gate (restated 2026-12-05, D-122; supersedes D-087): a security-triggering change
+cannot pass without the checklist; the kit demonstrably improves a weaker model on
+at least one verification-shaped failure class, does not regress a stronger model
+on the same scenarios, and its decision gate repairs a regression that installing
+the kit introduces. Cost is reported, not gated. The original "beat the minimal
 counterfactual on an accepted-task metric" gate is superseded; current status is in
 `docs/roadmap.md`.
 

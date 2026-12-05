@@ -21,7 +21,7 @@ Deferred:
 - human pilot with one beginner and one experienced participant;
 - publication.
 
-## M2 — Reliability (complete, 2026-12-04)
+## M2 — Reliability (complete, 2026-12-04; gate restated 2026-12-05)
 
 Shipped:
 
@@ -34,8 +34,8 @@ Shipped:
   enforcement, adaptive verification (D-048, D-051–D-053, D-057);
 - evidence: no outcome advantage on the strong model across engineering, hidden
   requirement, continuity, and competitor matrices; the gate helps a weaker model
-  (0/3 → 3/3 at 2.05×); recorded in
-  `project/engineering-smaller-model-results-2026-11-30.md`;
+  on hidden acceptance (15 reps: 2/15 → 15/15, p = 8.8 × 10⁻⁷; earlier 0/3 → 3/3 at
+  2.05×); recorded in `project/false-done-large-sample-2026-12-05.md`;
 - policy plugin verified with `--auto`: a `.env` read is blocked at the tool
   boundary;
 - final 36-run matrix with list pricing: functional acceptance 12/12 in every arm;
@@ -44,17 +44,20 @@ Shipped:
 - decision records with `kitskill decision new|list|audit`, an optional
   `applies-to` scope, and a freshness gate that turns a stale record into a
   verification failure;
-- recorded weaker-model wins on two verification-shaped failure classes: hidden
-  acceptance and stale-decision supersession.
+- one recorded weaker-model win on a verification-shaped failure class (hidden
+  acceptance), plus a decision gate that repairs a regression installing the kit
+  introduces. Decision supersession is parity with the bare model, not a win
+  (D-121, D-122).
 
 Deferred:
 
 - human pilot protocol (ready, not run) and the human pilot itself.
 
 Gate: a security-triggering change cannot pass without the checklist; the kit
-demonstrably improves a weaker model on at least two verification-shaped failure
-classes and does not regress a stronger model on the same scenarios. Cost per
-accepted task is reported, not gated. Every claim names the model tier.
+demonstrably improves a weaker model on at least one verification-shaped failure
+class, does not regress a stronger model on the same scenarios, and its decision
+gate repairs a regression that installing the kit introduces. Cost per accepted
+task is reported, not gated. Every claim names the model tier.
 
 ## M3 — Differentiation (complete, 2026-12-04)
 

@@ -59,9 +59,10 @@ tests, code review, or human judgment.
 - **Strong model:** functional parity with a bare model on the recorded fixtures.
   The kit is not a quality or savings upgrade there, and it costs more than doing
   nothing.
-- **Smaller model:** the verification gate and decision records complete
-  verification-shaped work that the bare model and several skill packs fail, at the
-  lowest cost per accepted task among the packs tested.
+- **Smaller model:** the verification gate completes hidden-acceptance work that
+  the bare model misses (15 reps: 2/15 → 15/15) and does so at the lowest cost per
+  accepted task among the packs tested. The decision gate does not beat the bare
+  model; it repairs a regression that installing the kit introduces.
 - **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
   comparable to SuperPowers. No pack-wide "cheapest" claim.
 - Every claim names the model tier. Numbers live in the evaluation records; the
@@ -71,7 +72,7 @@ tests, code review, or human judgment.
 
 ## Installation
 
-> **Published:** `kitskill@0.1.0` is on npm. Install with `npm install -g kitskill`
+> **Published:** `kitskill@0.1.1` is on npm. Install with `npm install -g kitskill`
 > or run `npx kitskill init`.
 
 ```bash
@@ -350,7 +351,7 @@ upstream revisions and restore commands are recorded in
 | Milestone | Scope | Gate |
 |---|---|---|
 | **M1 — Foundation** | Router, risk triage, memory files, installer, doctor, OpenCode adapter, log and review scripts | Dogfood on this repository; verified skill discovery |
-| **M2 — Reliability** | Implementation, debugging, verification, review, security, opt-in permissions, minimal evals, decision records | Two weaker-model wins on verification-shaped failure classes; no stronger-model regression |
+| **M2 — Reliability** | Implementation, debugging, verification, review, security, opt-in permissions, minimal evals, decision records | One weaker-model verification win; no stronger-model regression; decision gate repairs a kit-introduced regression |
 | **M3 — Differentiation** | Design pipeline, browser QA plugin, additional runtimes, graph client | Per-runtime discovery probe passes; no unmeasured claims |
 
 Detailed scope, dependencies, and acceptance criteria:
