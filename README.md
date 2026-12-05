@@ -68,7 +68,9 @@ tests, code review, or human judgment.
   14/15 vs 3/15, p = 5.79 × 10⁻⁵). One run still reports a guarded comparison as a
   low-severity finding, so the claim is not "no false positives".
 - **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
-  comparable to SuperPowers. No pack-wide "cheapest" claim.
+  comparable to SuperPowers. On the `release-security` sample the kit has the highest
+  pass rate and the lowest cost per accepted task, but the pass-rate advantage over
+  SuperPowers is not significant at 10 reps. No pack-wide "cheapest" claim.
 - Every claim names the model tier. Numbers live in the evaluation records; the
   product copy stays qualitative.
 

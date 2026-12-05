@@ -2459,3 +2459,31 @@ cost per accepted task 35,915 vs 23,604. Records:
 comparison may be rarer. ECC's 3/3 sample is too small to establish a ranking.
 
 **Status:** measured; guard added and kit-only re-run. After guard: kit 14/15, `missing-authz` 15/15, one residual false positive; p = 5.79 × 10⁻⁵ vs baseline. Accepted; `0.2.0` may proceed.
+
+## D-124 — 2026-12-05 — Security competitor sample: kit best, not overwhelmingly so
+
+**Decision:** record the 10-rep pack comparison and narrow the security claim to what
+the sample supports. The kit has the highest pass rate and the lowest cost per
+accepted task on `release-security`; the pass-rate advantage over SuperPowers is not
+significant at 10 reps.
+
+**Reason:** the previous ECC 3/3 sample was too small. Ten reps put ECC at 5/10, GSD
+at 5/10, and SuperPowers at 6/10, while the kit stayed at 14/15. The kit also has the
+lowest cost per accepted task, but the margin over SuperPowers is modest (~13%) and
+its pass-rate difference is p = 0.064.
+
+**Scope:** measurement record, `docs/evaluation.md`, README "Against packs" bullet,
+roadmap security bullet, and the site evidence card. No code change.
+
+**Evidence:** `glm-5.3-flash`, `release-security`, kit 14/15 at 21,150 per accepted;
+SuperPowers 6/10 at 24,269; GSD 5/10 at 33,866; ECC 5/10 at 91,134. `missing-authz`:
+kit 15/15, each pack 6/10. One-sided Fisher: kit vs ECC/GSD p = 0.023, kit vs
+SuperPowers p = 0.064. Records:
+`project/measurements/release-security-competitors-2026-12-05.jsonl`; analysis:
+`project/release-security-competitors-2026-12-05.md`.
+
+**Risk:** one fixture, one model, one day; 10 pack reps and 15 kit reps. The fixture
+checks one authorization shape. Do not generalize to "security quality" or rank the
+packs against each other.
+
+**Status:** measured; claim narrowed.

@@ -40,6 +40,10 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   authorization check went from 3/15 to 15/15; one run still reports a guarded
   comparison as a low-severity finding. Median input 7,183 vs 19,740; cost per
   accepted task 35,915 vs 21,150.
+- `release-security` competitor sample, 10 repetitions per pack: SuperPowers 6/10,
+  GSD 5/10, ECC 5/10. The kit has the lowest cost per accepted task (21,150 vs
+  24,269, 33,866, and 91,134). The kit's pass-rate advantage over SuperPowers is not
+  significant at this size (p = 0.064); its advantage over ECC and GSD is (p = 0.023).
 - Continuity and decision supersession, same model, three scenarios: baseline 8/9,
   kit 8/9. The decision gate repairs a regression that installing the kit
   introduces; it is not a baseline advantage.
