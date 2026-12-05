@@ -21,7 +21,7 @@ Deferred:
 - human pilot with one beginner and one experienced participant;
 - publication.
 
-## M2 — Reliability (complete, 2026-12-04; gate restated 2026-12-05)
+## M2 — Reliability (complete, 2026-12-04; reopened and restated 2026-12-05)
 
 Shipped:
 
