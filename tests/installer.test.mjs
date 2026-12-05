@@ -303,6 +303,43 @@ test('doctor warns about a decision record without scope', () => {
   }
 });
 
+test('init creates and preserves the project lessons file', () => {
+  const dir = makeProject();
+  const lessonsDir = path.join(dir, 'docs/lessons');
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    const files = readdirSync(lessonsDir);
+    assert.equal(files.length, 1);
+    assert.match(files[0], /_lessons_learned\.md$/);
+    const lessons = path.join(lessonsDir, files[0]);
+    const text = readFileSync(lessons, 'utf8');
+    assert.match(text, /lessons learned/);
+    assert.match(text, /^# .+ — lessons learned$/m);
+
+    writeFileSync(lessons, 'custom lessons\n');
+    assert.equal(run(dir, ['uninstall']).status, 0);
+    assert.equal(readFileSync(lessons, 'utf8'), 'custom lessons\n');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('init does not overwrite an existing lessons file', () => {
+  const dir = makeProject();
+  const lessonsDir = path.join(dir, 'docs/lessons');
+  try {
+    const name = path.basename(dir).toLowerCase();
+    mkdirSync(lessonsDir, { recursive: true });
+    writeFileSync(path.join(lessonsDir, `${name}_lessons_learned.md`), '# mine\n');
+    assert.equal(run(dir, ['init']).status, 0);
+    const files = readdirSync(lessonsDir);
+    assert.equal(files.length, 1);
+    assert.equal(readFileSync(path.join(lessonsDir, files[0]), 'utf8'), '# mine\n');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('uninstall preserves modified files and state, and removes the block', () => {
   const dir = makeProject();
   try {

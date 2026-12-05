@@ -2151,3 +2151,32 @@ with the acceptance intact; the kit cost 2.1×.
 **Risk:** one task and one model; a task with ambiguous requirements could differ.
 
 **Status:** null result recorded.
+
+## D-112 — 2026-12-05 — Project lessons file; generic rules only in the kit
+
+**Decision:** `kitskill init` creates `docs/lessons/<project>_lessons_learned.md`
+(never overwriting an existing one). Skills read and update it. Transferable rules
+live in one lazy reference, `templates/skills/ks-build/references/engineering-lessons.md`,
+written generically: no project names, no project histories. The specific history of
+a project stays in that project's lessons file.
+
+**Reason:** four source projects contributed the same transferable discipline
+(prove the artifact, model states, money/date handling, fail closed, communicate
+assumptions), but their details are project-specific. Copying histories into skills
+would inflate context and mislead on other stacks; a generic reference plus a
+per-project file keeps both properties.
+
+**Scope:** `lib/installer.mjs` (generated file, manifest, preserve on uninstall),
+`templates/core/docs/lessons.template.md`, the generic reference, pointers and
+three rules in `ks-build`, one in `ks-plan`, `ks-data`, `ks-review`, plus docs.
+
+**Evidence:** 150/150 tests; `init` in a temp project created the expected lessons
+file and uninstall preserved a modified one; skill bodies remain ≤1,100 (build
+1,030, data 1,051, plan 877, review 631); the reference is 825 tokens; a grep for
+the four source project names in `templates/`, `docs/`, and `README.md` returns
+nothing.
+
+**Risk:** the lessons file is advisory and can rot; the template says when to update
+it. Reading it on every non-trivial change adds context only in that project.
+
+**Status:** shipped.

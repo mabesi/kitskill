@@ -50,7 +50,11 @@ project/
 │   ├── router.md
 │   ├── scripts/
 │   │   ├── shrink-output.mjs
-│   │   └── review-packet.mjs
+│   │   ├── review-packet.mjs
+│   │   ├── ui-audit.mjs
+│   │   ├── graph-client.mjs
+│   │   ├── verify.mjs
+│   │   └── decisions.mjs
 │   ├── state/STATE.md
 │   ├── memory/PROJECT.md
 │   ├── memory/decisions/ADR.template.md
@@ -60,10 +64,12 @@ project/
 │   ├── ks-build/SKILL.md
 │   ├── ks-review/SKILL.md
 │   ├── ks-secure/SKILL.md
-│   ├── ks-review/SKILL.md
-│   ├── ks-secure/SKILL.md
-│   └── ks-design/SKILL.md
-│       └── references/design-contract.md
+│   ├── ks-design/SKILL.md
+│   ├── ks-api/SKILL.md
+│   ├── ks-data/SKILL.md
+│   └── ks-deliver/SKILL.md
+├── docs/lessons/
+│   └── <project>_lessons_learned.md
 └── .claude/skills/ks-*        # only with the claude target (symlinks)
 ```
 

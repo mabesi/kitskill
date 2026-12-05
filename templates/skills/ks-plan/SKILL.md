@@ -22,8 +22,9 @@ Do not use for typos, copy changes, or isolated edits with an obvious result.
 
 1. **Restate the request** in one paragraph. State the user, the outcome, and the
    trigger. If the restatement is wrong, stop here.
-2. **Inspect the relevant code and contracts.** Find the current behavior, the
-   callers, the tests, and any prior decision. Never plan from assumption.
+2. **Inspect the relevant code, contracts, and lessons.** Find the current behavior,
+   the callers, the tests, any prior decision, and
+   `docs/lessons/<project>_lessons_learned.md`. Never plan from assumption.
 3. **Classify risk** on impact, risk, uncertainty, and reversibility. Apply the
    escalation floor from the router. Name the mode: Direct, Planned, or
    Structural.

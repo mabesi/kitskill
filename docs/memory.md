@@ -42,6 +42,17 @@ Updates are event-driven:
 
 Do not rewrite everything at the end of a chat.
 
+## Project lessons
+
+`kitskill init` creates `docs/lessons/<project>_lessons_learned.md`. Read it before
+planning a non-trivial change; append to it after a bug, incident, or release. It is
+project memory, not kit memory: specific history stays there, never in the skills.
+
+The kit's transferable rules live in
+`.agents/skills/ks-build/references/engineering-lessons.md`: generic principles with
+no project names or histories. Copy only what a project proves into its own lessons
+file.
+
 ## Recording decisions
 
 Do not hand-write an ADR. Use the command, which numbers the record, writes the

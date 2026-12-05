@@ -60,6 +60,7 @@ If there are no findings, say so and state what was reviewed.
 - Review the diff for Direct and Planned work; the full tree only for
   Structural or security-sensitive changes.
 - Do not trust a green suite; check what it covers.
+- Check the artifact the user runs, not only unit tests.
 - Do not ask for unrelated refactors.
 - Separate blockers from suggestions.
 - If the reviewer lacks context, ask for it instead of guessing.

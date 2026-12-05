@@ -57,6 +57,15 @@ Skip for a read-only query with no schema or persistence change.
 - Daily backup + tested restore; no sharding, data lake, or streaming pipeline
   unless the product needs it.
 
+## Data rules
+
+- Money in minor units; calendar dates as `YYYY-MM-DD`; never parse a locale
+  implicitly.
+- Serialize read-modify-write; treat retries and ordering with idempotency
+  together.
+- One source of truth for domain rules; derive state instead of duplicating it.
+- Invalidate derived state after import, restore, or delete.
+
 ## Output
 
 - Store choice and data model.
