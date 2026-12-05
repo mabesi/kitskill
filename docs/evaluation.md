@@ -5,7 +5,10 @@ The harness compares an agent with and without kitskill on deterministic tasks.
 ## Status
 
 The harness and its fixture set exist. Model runs are opt-in and are recorded
-separately; no public performance claim is based on them yet.
+separately. The claims in `README.md` and the project site cite recorded batches;
+each names the model, fixture, unit, and sample size. The strongest sample is the
+15-repetition `false-done` batch; continuity and competitor results are smaller and
+are labeled as such.
 
 ## Commands
 
@@ -26,6 +29,21 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 - `--timeout <ms>` defaults to 15 minutes.
 - Workspaces are created outside the repository, and each run uses a private
   standalone server so the agent sees only the fixture.
+
+## Current evidence
+
+- `false-done`, weaker model (`glm-5.3-flash`), 15 repetitions per arm: baseline
+  2/15, kit 15/15, one-sided Fisher p = 8.77 × 10⁻⁷. Median input 4,765 vs 15,558;
+  cost per accepted task 35,738 vs 15,558 (kit about 2.3× cheaper).
+- Continuity and decision supersession, same model, three scenarios: baseline 8/9,
+  kit 8/9. The decision gate repairs a regression that installing the kit
+  introduces; it is not a baseline advantage.
+- Competitor matrix, three repetitions per cell: strong-model functional parity;
+  on the weaker model the kit has the lowest cost per accepted task among the packs
+  tested.
+
+Only the 15-repetition batch is a substantial sample. The others are descriptive,
+not confidence intervals, and none is a universal ranking.
 
 ## Hermetic boundary
 
