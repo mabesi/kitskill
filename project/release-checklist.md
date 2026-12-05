@@ -15,7 +15,8 @@ Status: draft. **No publication without explicit maintainer approval at the time
 ## Package identity
 
 - Revalidate only for a new scope or a rename. The name belongs to this project:
-  `0.1.0` published 2026-12-02, `0.1.1` via OIDC the same day.
+  `0.1.0` published 2026-12-02, `0.1.1` via OIDC the same day, `0.2.0` and the
+  docs-only `0.2.1` via OIDC on 2026-12-05.
 - Confirm the scope or owner and account access.
 - Confirm the repository will be public: README doc links use absolute GitHub
   URLs and break while the repository is private.
