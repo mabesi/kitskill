@@ -76,9 +76,8 @@ tests, code review, or human judgment.
 
 ## Installation
 
-> **Published:** `kitskill@0.1.1` is on npm. The repository prepares `0.2.0`;
-> publication is pending explicit approval. Install with `npm install -g kitskill`
-> or run `npx kitskill init` for the latest published release.
+> **Published on npm.** Install with `npm install -g kitskill` or run
+> `npx kitskill init` for the latest release.
 
 ```bash
 npx kitskill init
