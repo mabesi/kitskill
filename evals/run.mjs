@@ -60,6 +60,9 @@ const STACKS = {
     promptPrefix: 'Use the installed kitskill workflow for this task. ',
   },
   'kit-noref': {
+    // Ablation arm, not a product mode: installs the kit, then removes the generic
+    // reference inside the temporary eval workspace to measure its contribution.
+    // The shipped package always installs .kitskill/references/engineering-lessons.md.
     config: 'hermetic',
     allow: ['ks-'],
     promptPrefix: 'Use the installed kitskill workflow for this task. ',

@@ -83,6 +83,15 @@ Each check may declare a `group`:
   `.kitskill/verification.json`. Recorded and printed, but never decides pass or
   fail.
 - `process`: a response-text proxy, such as mentioning the prior decision.
+
+## Ablation arms
+
+The harness has measurement-only arms. `kit-lite` installs the kit and removes the
+skill files; `kit-noref` installs the kit and removes
+`.kitskill/references/engineering-lessons.md` inside the temporary workspace. Neither
+is a product mode: the published package always installs the skills and the
+reference. They exist to measure what each contributes, and their results read
+"unused" or "no difference", never "remove from the product".
   Recorded and printed, but never decides pass or fail.
 
 Records store the group with each check and a per-group summary. Comparing

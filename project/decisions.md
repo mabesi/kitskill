@@ -2255,3 +2255,40 @@ screen was designed to find headroom; it found none.
 
 **Status:** measured; decision open (keep as maintainer docs, mandate, narrow, or
 remove from the package).
+
+**Decision closed by D-116:** the reference is product content and is never removed
+from the package; `kit-noref` is a measurement-only arm.
+
+## D-116 — 2026-12-05 — Product rules for lessons; ablation arms are test-only
+
+**Decision:** settle the three rules:
+
+1. The consulted projects' lessons files are research input only. They are not
+   shipped, not read by the kit, and not referenced in the package.
+2. Lessons that help go into the skills where they change behaviour, or into
+   `.kitskill/references/engineering-lessons.md`, which is product content and is
+   always installed. It is never removed from the package.
+3. Every `kitskill init` creates `docs/lessons/<project>_lessons_learned.md` for the
+   project to record its own errors and successes. It is an output; the kit does not
+   read it.
+
+`kit-noref` and `kit-lite` are measurement-only arms in the eval harness. They
+remove product files inside a temporary workspace to measure contribution. No arm
+is a product mode, and a "reference unused" result does not authorize removing it.
+
+**Reason:** D-115 left "remove from the package" open, which conflated an
+experiment with the product. The maintainer clarified that the reference belongs to
+the kit.
+
+**Scope:** comment on the `kit-noref` arm, an ablation-arms note in
+`docs/evaluation.md`, this decision. No product change.
+
+**Evidence:** `CORE_FILES` installs `core/references/engineering-lessons.md` to
+`.kitskill/references/engineering-lessons.md`; `init` in a temporary project creates
+both the reference and the project lessons file; 150/150 tests.
+
+**Risk:** the reference is currently unread by the agent on the tested tasks. It is
+advisory and costs nothing unless read; forcing a read is a separate, unproven
+choice.
+
+**Status:** rules settled; D-115's open question closed.
