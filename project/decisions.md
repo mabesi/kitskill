@@ -2210,3 +2210,22 @@ or `README.md`.
 effect. The reference is advisory and may drift from the source material.
 
 **Status:** shipped; supersedes D-112.
+
+## D-114 — 2026-12-05 — Test plan for lesson application
+
+**Decision:** adopt the three-arm test plan (bare model, full kit, kit without the
+generic reference) with separate measures for activation, adherence, moment, and
+non-interference. Instrument tool events before claiming any "reference read" or
+"acted before done" result.
+
+**Reason:** the kit currently measures outcomes, not whether the lesson knowledge was
+used at the trigger it targets. Without the C arm and ordering data, a pass cannot be
+attributed to the reference, and a mention of a rule could be mistaken for behaviour.
+
+**Scope:** plan only; nine fixtures, seven of them new. Record:
+`project/lesson-application-test-plan-2026-12-05.md`.
+
+**Risk:** fixtures may be too easy, and tool-event parsing may not expose paths; the
+plan includes a screening step and a timestamp fallback.
+
+**Status:** adopted; execution pending.
