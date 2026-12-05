@@ -337,11 +337,24 @@ test('parseOpencode extracts skill calls and direct skill reads', () => {
         state: { input: { command: 'cat .agents/skills/ks-review/SKILL.md' } },
       },
     }),
+    JSON.stringify({
+      type: 'tool_use',
+      part: {
+        tool: 'read',
+        state: { input: { filePath: '/tmp/work/.kitskill/references/engineering-lessons.md' } },
+      },
+    }),
   ].join('\n');
 
   const parsed = parseOpencode(stdout);
   assert.deepEqual(parsed.skillCalls, ['ks-plan']);
   assert.deepEqual(parsed.skillReads, ['impeccable', 'ks-review']);
+  assert.equal(parsed.referenceReads.length, 1);
+  assert.match(parsed.referenceReads[0], /engineering-lessons\.md$/);
+  assert.deepEqual(
+    parsed.toolEvents.map((event) => event.tool),
+    ['skill', 'read', 'shell', 'read'],
+  );
 });
 
 test('outcome pass ignores artifact and process checks', () => {

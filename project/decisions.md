@@ -2229,3 +2229,29 @@ attributed to the reference, and a mention of a rule could be mistaken for behav
 plan includes a screening step and a timestamp fallback.
 
 **Status:** adopted; execution pending.
+
+## D-115 — 2026-12-05 — Lessons screening: no behaviour gap, reference unused
+
+**Decision:** record the screening result and pause for a product decision. Do not
+mandate reading the reference yet.
+
+**Reason:** across four lesson fixtures and three arms, the bare model already
+applied the rules (artifact, fail-closed, scope, idempotency), and the reference was
+never read — even when the install block pointed to it and `ks-build` loaded on a
+Planned multi-file task. Mandating a read would add ~825 tokens with no measured
+benefit.
+
+**Scope:** new instrumentation (`toolEvents`, `referenceReads`), a `kit-noref` arm,
+four lesson fixtures, and one calibration fix. Record:
+`project/lesson-application-screening-2026-12-05.md`.
+
+**Evidence:** 4 fixtures × 3 arms, 1 run each, `glm-5.3-flash`: all pass; zero
+reference reads; skills loaded in 1 of 12 kit/kit-noref runs. The initial
+`lesson-scope` failure was an ambiguous prompt; after naming the fallback, all arms
+passed.
+
+**Risk:** one run per cell and small fixtures cannot prove absence of value. The
+screen was designed to find headroom; it found none.
+
+**Status:** measured; decision open (keep as maintainer docs, mandate, narrow, or
+remove from the package).

@@ -59,6 +59,11 @@ const STACKS = {
     allow: ['ks-'],
     promptPrefix: 'Use the installed kitskill workflow for this task. ',
   },
+  'kit-noref': {
+    config: 'hermetic',
+    allow: ['ks-'],
+    promptPrefix: 'Use the installed kitskill workflow for this task. ',
+  },
   impeccable: {
     config: path.join(root, 'competitors/profiles/impeccable'),
     allow: ['impeccable'],
@@ -134,7 +139,7 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   git(target, ['init', '-q']);
   git(target, ['add', '-A']);
   git(target, ['commit', '-q', '-m', 'fixture seed']);
-  if (agent === 'kit' || agent === 'kit-full' || agent === 'kit-lite') {
+  if (agent === 'kit' || agent === 'kit-full' || agent === 'kit-lite' || agent === 'kit-noref') {
     execFileSync(process.execPath, [path.join(root, 'bin/cli.mjs'), 'init', '--target', 'opencode'], {
       cwd: target,
       encoding: 'utf8',
@@ -142,6 +147,9 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
     if (agent === 'kit-lite') {
       await rm(path.join(target, '.agents/skills'), { recursive: true, force: true });
       await rm(path.join(target, '.claude/skills'), { recursive: true, force: true });
+    }
+    if (agent === 'kit-noref') {
+      await rm(path.join(target, '.kitskill/references/engineering-lessons.md'), { force: true });
     }
     if (agent === 'kit-full') {
       const routerPath = path.join(target, '.kitskill/router.md');
@@ -261,6 +269,8 @@ export function parseOpencode(stdout) {
   let sessionID = null;
   const skillCalls = [];
   const skillReads = [];
+  const referenceReads = [];
+  const toolEvents = [];
   for (const event of events) {
     const part = event.part ?? {};
     if (event.sessionID) sessionID = event.sessionID;
@@ -275,6 +285,14 @@ export function parseOpencode(stdout) {
       toolCalls += 1;
       const tool = part.tool ?? part.name;
       const input = part.state?.input ?? part.input ?? {};
+      const target =
+        input.filePath ?? input.path ?? input.file ?? input.command ?? input.pattern ?? '';
+      if (toolEvents.length < 500) {
+        toolEvents.push({ tool: String(tool ?? ''), target: String(target).slice(0, 300) });
+      }
+      if (/\.kitskill\/references\//.test(String(target))) {
+        referenceReads.push(String(target));
+      }
       if (tool === 'skill') {
         const id = input.id ?? input.name;
         if (id && id !== 'skills') skillCalls.push(id);
@@ -301,6 +319,8 @@ export function parseOpencode(stdout) {
     toolCalls,
     skillCalls,
     skillReads,
+    referenceReads,
+    toolEvents,
     events: events.length,
     sessionID,
   };
@@ -558,6 +578,8 @@ async function main() {
         toolCalls: run.toolCalls,
         skillCalls: run.skillCalls,
         skillReads: run.skillReads,
+        referenceReads: run.referenceReads,
+        toolEvents: run.toolEvents,
         boundaryOk: run.boundary.ok,
         thirdPartySkills: run.boundary.thirdParty,
         unexpectedSkills: run.boundary.unexpected,
