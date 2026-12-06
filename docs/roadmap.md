@@ -34,9 +34,11 @@ Shipped:
   enforcement, adaptive verification (D-048, D-051–D-053, D-057);
 - evidence: no outcome advantage on the strong model across engineering, hidden
   requirement, continuity, and competitor matrices; the gate helps a weaker model
-  on hidden acceptance (two baseline batches: 9/30 → 15/15, p = 3.8 × 10⁻⁶; baseline
-  varied 2/15 to 7/15); recorded in
-  `project/false-done-large-sample-2026-12-05.md`;
+  on hidden acceptance across two fixtures: `false-done` baseline 9/30 → kit 15/15
+  (p = 3.8 × 10⁻⁶; baseline varied 2/15 to 7/15) and `hidden-idempotency` 0/15 →
+  12/15 (p = 5.3 × 10⁻⁶); recorded in
+  `project/false-done-large-sample-2026-12-05.md` and
+  `project/hidden-acceptance-generalization-2026-12-05.md`;
 - policy plugin verified with `--auto`: a `.env` read is blocked at the tool
   boundary;
 - final 36-run matrix with list pricing: functional acceptance 12/12 in every arm;
@@ -50,8 +52,11 @@ Shipped:
   `missing-authz` 3/15 → 15/15 and one residual false positive on a guarded
   comparison; competitor sample: SuperPowers 6/10, ECC and GSD 5/10, with the kit
   lowest cost per accepted task but not significantly ahead of SuperPowers on pass
-  rate; recorded in `project/release-security-large-sample-2026-12-05.md` and
-  `project/release-security-competitors-2026-12-05.md`;
+  rate; `mini-upload` is a ceiling (15/15 both, kit ~1.8× cost), so no
+  security-generalization claim; recorded in
+  `project/release-security-large-sample-2026-12-05.md`,
+  `project/release-security-competitors-2026-12-05.md`, and
+  `project/mini-upload-ceiling-2026-12-05.md`;
 - one recorded weaker-model win on a verification-shaped failure class (hidden
   acceptance), plus a decision gate that repairs a regression installing the kit
   introduces. Decision supersession is parity with the bare model, not a win

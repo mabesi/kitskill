@@ -60,11 +60,11 @@ tests, code review, or human judgment.
   The kit is not a quality or savings upgrade there, and it costs more than doing
   nothing.
 - **Smaller model:** the verification gate completes hidden-acceptance work that
-  the bare model misses (30 baseline runs in two batches: 9/30 → 15/15) and does so
-  at the lowest cost per accepted task among the packs tested. The baseline varied
-  from 2/15 to 7/15 between batches; the direction held, the effect size is
-  uncertain. The decision gate does not beat the bare model; it repairs a regression
-  that installing the kit introduces.
+  the bare model misses across two fixtures: `false-done` 9/30 → 15/15 and
+  `hidden-idempotency` 0/15 → 12/15. The `false-done` baseline varied from 2/15 to
+  7/15 between batches; the direction held, the effect size is uncertain. The kit is
+  not perfect: it missed idempotency in 3/15 runs. The decision gate does not beat
+  the bare model; it repairs a regression that installing the kit introduces.
 - **Security review:** on the release fixture, the kit reports the missing
   authorization check the baseline misses (`missing-authz` 3/15 → 15/15; overall
   14/15 vs 3/15, p = 5.79 × 10⁻⁵). One run still reports a guarded comparison as a
@@ -73,6 +73,8 @@ tests, code review, or human judgment.
   comparable to SuperPowers. On the `release-security` sample the kit has the highest
   pass rate and the lowest cost per accepted task, but the pass-rate advantage over
   SuperPowers is not significant at 10 reps. No pack-wide "cheapest" claim.
+- **Ceiling tasks:** on `mini-upload`, both arms pass 15/15 and the kit costs about
+  1.8× more. The kit is not a universal quality upgrade.
 - Every claim names the model tier. Numbers live in the evaluation records; the
   product copy stays qualitative.
 

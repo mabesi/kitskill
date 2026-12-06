@@ -2489,3 +2489,33 @@ checks one authorization shape. Do not generalize to "security quality" or rank 
 packs against each other.
 
 **Status:** measured; claim narrowed.
+
+## D-125 — 2026-12-05 — Hidden acceptance generalizes; upload security does not
+
+**Decision:** extend the hidden-acceptance claim to a second fixture. Keep the
+security claim on `release-security` only. Record `mini-upload` as a ceiling case
+where the kit costs more without an outcome gain.
+
+**Reason:** `hidden-idempotency` reproduces the tests-green/hidden-check-fails shape
+in a different domain: baseline 0/15, kit 12/15. That is the same class, now with two
+fixtures. `mini-upload` is the opposite: both arms pass 15/15, while the kit invokes
+`ks-build`, `ks-secure`, and `ks-api` and costs ~1.8× more. The security skill helps a
+review, not every implementation.
+
+**Scope:** README "What is measured", `docs/evaluation.md`, roadmap evidence,
+`CHANGELOG.md` under Unreleased, and the site evidence card. No code change.
+
+**Evidence:** `glm-5.3-flash`, 15 reps per arm. `hidden-idempotency`: baseline 0/15,
+kit 12/15, one-sided Fisher p = 5.26 × 10⁻⁶; kit median input 11,524, cost per
+accepted 14,405. `mini-upload`: 15/15 both; median input 9,564 vs 17,487; kit invoked
+`ks-build`, `ks-secure`, `ks-api`. Records:
+`project/measurements/hidden-idempotency-glm-2026-12-05.jsonl` and
+`project/measurements/mini-upload-glm-2026-12-05.jsonl`; analyses:
+`project/hidden-acceptance-generalization-2026-12-05.md` and
+`project/mini-upload-ceiling-2026-12-05.md`.
+
+**Risk:** one model, one day; the idempotency kit missed 3/15. `mini-upload` is one
+well-specified task; a subtler security implementation could differ. Do not convert
+either result into a universal claim.
+
+**Status:** measured; claims adjusted.

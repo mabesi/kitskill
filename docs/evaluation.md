@@ -36,6 +36,13 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   two batches: baseline 9/30, kit 15/15, one-sided Fisher p = 3.79 × 10⁻⁶. Baseline
   varied from 2/15 to 7/15 between batches. Median input 9,176 vs 15,558; cost per
   accepted task 30,585 vs 15,558 (kit about 2× cheaper).
+- `hidden-idempotency`, same model, 15 repetitions per arm: baseline 0/15, kit
+  12/15, one-sided Fisher p = 5.26 × 10⁻⁶. The kit missed the second-call check in
+  3/15 runs; median input 11,524, cost per accepted 14,405.
+- `mini-upload` ceiling, same model, 15 repetitions per arm: both arms pass 15/15.
+  The kit used `ks-build`, `ks-secure`, and `ks-api`, with median input 17,487 vs
+  9,564 and median time 61.6 s vs 31.2 s. No outcome gain; the kit is not a
+  universal security upgrade.
 - `release-security`, same model, 15 repetitions per arm: baseline 3/15, kit 14/15
   after the precision guard (one-sided Fisher p = 5.79 × 10⁻⁵). The missing
   authorization check went from 3/15 to 15/15; one run still reports a guarded
@@ -52,8 +59,9 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   on the weaker model the kit has the lowest cost per accepted task among the packs
   tested.
 
-Only the 15-repetition batch is a substantial sample. The others are descriptive,
-not confidence intervals, and none is a universal ranking.
+The 15-repetition batches are substantial. The 10-repetition pack sample and the
+3-repetition continuity sample are descriptive, not confidence intervals, and none is
+a universal ranking.
 
 ## Hermetic boundary
 

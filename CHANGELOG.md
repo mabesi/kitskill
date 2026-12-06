@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Verification
+
+- Hidden acceptance across two fixtures: `false-done` 9/30 → 15/15
+  (p = 3.79 × 10⁻⁶); `hidden-idempotency` 0/15 → 12/15 (p = 5.26 × 10⁻⁶).
+- `release-security` competitor sample: kit 14/15, SuperPowers 6/10, ECC and GSD
+  5/10. The kit has the lowest cost per accepted task; its pass-rate advantage over
+  SuperPowers is not significant at 10 reps (p = 0.064).
+- `mini-upload` ceiling: both arms 15/15; the kit costs about 1.8× more with no
+  outcome gain. No security-generalization claim.
+
 ## [0.2.1] - 2026-12-05
 
 Documentation-only patch. The published README no longer names a stale release
