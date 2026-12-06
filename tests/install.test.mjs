@@ -24,6 +24,7 @@ test('init installs the core, the router, and the runtime block', async () => {
     assert.ok(result.actions.some((item) => item.type === 'create'));
     assert.equal(await pathExists(path.join(root, '.kitskill/router.md')), true);
     assert.equal(await pathExists(path.join(root, '.kitskill/scripts/verify.mjs')), true);
+    assert.equal(await pathExists(path.join(root, '.agents/skills/ks-secure/SKILL.md')), true);
     assert.equal(await pathExists(path.join(root, 'state/STATE.md')), true);
 
     const manifest = JSON.parse(await read(root, '.kitskill/manifest.json'));

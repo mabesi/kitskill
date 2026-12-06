@@ -26,7 +26,7 @@ test('block targets are defined for runtime shims', () => {
   assert.equal(Object.keys(BLOCK_FILE).length, 4);
 });
 
-test('core entries include the router, every script, and project memory', () => {
+test('core entries include the router, every script, project memory, and skills', () => {
   const entries = coreEntries();
   const targets = entries.map((entry) => entry.target);
   assert.ok(targets.includes('.kitskill/router.md'));
@@ -37,6 +37,8 @@ test('core entries include the router, every script, and project memory', () => 
   assert.ok(targets.includes('memory/PROJECT.md'));
   assert.ok(targets.includes('memory/decisions/ADR-0000-template.md'));
   assert.ok(targets.includes('docs/lessons/lessons.template.md'));
+  assert.ok(targets.includes('.agents/skills/ks-secure/SKILL.md'));
+  assert.ok(targets.includes('.agents/skills/ks-secure/references/web-checklist.md'));
 });
 
 test('memory entries are preserved and managed entries are not', () => {

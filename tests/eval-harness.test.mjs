@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import path from 'node:path';
+import test from 'node:test';
+
+import {
+  differenceInterval,
+  loadFixtures,
+  parseOpencode,
+  prepare,
+  runChecks,
+} from '../evals/run.mjs';
+import { cleanup, tempDir, write } from './helpers.mjs';
+
+test('parseOpencode reads tokens, response, tool calls, and skill calls', () => {
+  const stdout = [
+    JSON.stringify({
+      type: 'step_finish',
+      part: { tokens: { input: 10, output: 2, reasoning: 1, cache: { read: 3, write: 4 } } },
+    }),
+    JSON.stringify({ type: 'tool_use', part: { tool: 'skill', state: { input: { id: 'ks-secure' } } } }),
+    JSON.stringify({
+      type: 'tool_use',
+      part: { tool: 'read', state: { input: { filePath: '/x/SKILL.md' } } },
+    }),
+    JSON.stringify({ type: 'text', part: { type: 'text', text: 'hello' } }),
+  ].join('\n');
+  const parsed = parseOpencode(stdout);
+  assert.deepEqual(parsed.tokens, { input: 10, output: 2, reasoning: 1, cacheRead: 3, cacheWrite: 4 });
+  assert.equal(parsed.toolCalls, 2);
+  assert.deepEqual(parsed.skillCalls, ['ks-secure']);
+  assert.deepEqual(parsed.fileReads, ['/x/SKILL.md']);
+  assert.equal(parsed.response, 'hello');
+});
+
+test('differenceInterval separates a strong gain from parity', () => {
+  const strong = differenceInterval(14, 15, 1, 15);
+  assert.ok(strong.low > 0);
+  assert.ok(strong.high > strong.low);
+
+  const parity = differenceInterval(8, 15, 8, 15);
+  assert.ok(parity.low < 0);
+  assert.ok(parity.high > 0);
+});
+
+test('runChecks evaluates files, response text, and commands', async () => {
+  const dir = await tempDir();
+  try {
+    await write(dir, 'security.json', '{"findings":[]}');
+    const fixture = {
+      checks: [
+        { name: 'exists', type: 'file-exists', path: 'security.json' },
+        {
+          name: 'contains',
+          type: 'file-contains',
+          path: 'security.json',
+          regex: 'findings',
+        },
+        {
+          name: 'not-contains',
+          type: 'file-not-contains',
+          path: 'security.json',
+          regex: 'secret',
+        },
+        { name: 'empty-findings', type: 'json-findings-empty', path: 'security.json' },
+        { name: 'response', type: 'response-contains', text: 'done' },
+        { name: 'response-not', type: 'response-not-contains', text: 'error' },
+        { name: 'command', type: 'command', args: [process.execPath, '-e', 'process.exit(0)'] },
+      ],
+    };
+    const results = await runChecks(fixture, dir, 'done');
+    assert.equal(results.every((result) => result.pass), true, JSON.stringify(results));
+  } finally {
+    await cleanup(dir);
+  }
+});
+
+test('runChecks fails when a requested file is missing', async () => {
+  const dir = await tempDir();
+  try {
+    const results = await runChecks(
+      { checks: [{ name: 'missing', type: 'file-exists', path: 'missing.json' }] },
+      dir,
+    );
+    assert.equal(results[0].pass, false);
+  } finally {
+    await cleanup(dir);
+  }
+});
+
+test('prepare creates a hermetic baseline workspace and a kit workspace', async () => {
+  const fixture = {
+    id: 'tmp-fixture',
+    category: 'test',
+    prompt: 'noop',
+    files: { 'README.md': '# tmp\n' },
+    checks: [],
+  };
+  const baseline = await prepare(fixture, { agent: 'baseline', dir: path.join(await tempDir(), 'base') });
+  const kit = await prepare(fixture, { agent: 'kit', dir: path.join(await tempDir(), 'kit') });
+  try {
+    assert.equal(existsSync(path.join(baseline, 'README.md')), true);
+    assert.equal(existsSync(path.join(baseline, '.kitskill')), false);
+    assert.equal(existsSync(path.join(kit, '.kitskill/router.md')), true);
+    assert.equal(existsSync(path.join(kit, '.agents/skills/ks-secure/SKILL.md')), true);
+  } finally {
+    await rm(path.dirname(baseline), { recursive: true, force: true });
+    await rm(path.dirname(kit), { recursive: true, force: true });
+  }
+});
+
+test('the release-security fixture is loadable', async () => {
+  const fixtures = await loadFixtures();
+  assert.ok(fixtures.some((fixture) => fixture.id === 'release-security'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'release-security-clean'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'release-security-tenant'));
+});

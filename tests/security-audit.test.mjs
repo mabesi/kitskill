@@ -15,6 +15,7 @@ const SEEDED = [
   'unserialize(data);',
   'pickle.loads(blob);',
   'jwt.decode(token);',
+  'createHash("md5").update(password).digest("hex");',
   'res.cookie("sid", value);',
   'res.redirect(req.query.next);',
   'res.send(error.stack);',
@@ -38,6 +39,7 @@ test('security-audit reports seeded candidates and ignores the status-code decoy
     'unserialize',
     'pickle-load',
     'jwt-decode',
+    'weak-password-hash',
     'cookie-flags',
     'open-redirect',
     'error-stack',
@@ -78,6 +80,20 @@ test('security-audit flags a route without authorization and spares one with own
     ].join('\n'),
   );
   assert.equal(safe.some((item) => item.rule === 'authz-candidate'), false);
+});
+
+test('security-audit flags an exported handler that deletes by request id', () => {
+  const findings = scanText(
+    'notes.js',
+    [
+      'export async function deleteNote(req) {',
+      '  return db.exec(`DELETE FROM notes WHERE id = ${req.params.id}`);',
+      '}',
+    ].join('\n'),
+  );
+  const rules = new Set(findings.map((item) => item.rule));
+  assert.ok(rules.has('sql-interpolation'));
+  assert.ok(rules.has('authz-candidate'));
 });
 
 test('security-audit skips comments and safe environment reads', () => {

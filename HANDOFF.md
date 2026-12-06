@@ -4,13 +4,15 @@ Use this file when opening a new session without the previous context.
 
 ## Current state
 
-- Working tree: **M1 core implemented, uncommitted.**
-- `main` is **2 commits ahead** of `origin/main`: `b8812c6` (reset) and
-  `ddcf44a` (handoff). No push was made.
+- M1 core is committed as `924267c feat: implement M1 core`.
+- Working tree: **M1.5 evidence and the `ks-secure` candidate are uncommitted.**
+- `main` is **3 commits ahead** of `origin/main`: `b8812c6`, `ddcf44a`, `924267c`.
+  No push was made.
 - Local Node: `v26.13.0`. CI matrix targets Node 22 and 24; that matrix was not
   executed locally.
 - Package: `kitskill@0.3.0-alpha.0`, private, no dependencies, no publish.
-- Skills: **none shipped.** No quality claim exists for the rebuild.
+- Skill: `ks-secure` is a **candidate**, not a public capability claim. No release
+  has been published.
 - The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
 - `specs/` is local and gitignored; `specs/SHA256SUMS` now records 28 files.
 
@@ -22,26 +24,37 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-tests/               109 tests, Node built-in runner
-evals/               protocol and DeepSeek pin; harness not built
-docs/verification/   M1 evidence and acceptance mapping
+templates/skills/    ks-secure (candidate) + web and agent checklists
+tests/               116 tests, Node built-in runner
+evals/               harness, release-security fixtures, pin, protocol
+docs/verification/   M1 evidence, security evidence, acceptance mapping
 ```
 
 ## Verified
 
-- `npm test`: 109 passed.
-- `npm run test:coverage`: 90.64% line, 75.30% branch, 94.87% function.
-- `npm pack --dry-run`: 26 files, 25.8 kB, private.
+- `npm test`: 116 passed.
+- `npm run test:coverage`: 84.40% line, 73.73% branch, 87.43% function.
+- `npm pack --dry-run`: 29 files, 32.7 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
   exits 2.
 - `specs/SHA256SUMS` verifies with `sha256sum -c`.
+- `release-security`, 15 reps per arm: baseline 3/15, kit 14/15, +73.3 pp,
+  Newcombe 95% interval [+39.1, +87.4] pp. Cost per accepted task is lower for the
+  kit (input 26,027 vs 46,107; total 196,528 vs 268,748).
+- `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
+  regression and no false-positive increase in the screening.
+- `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`
+  answer key: kit 5/5, baseline 5/5. Ceiling, no advantage; the kit uses about
+  3.1× the total tokens per accepted task.
+- `ks-secure` is retained as a narrow candidate for high-risk security review; the
+  tenant ceiling does not generalize the release-security gain.
 
 ## Not verified
 
 - CI on Node 22 and 24.
-- Any model evaluation or skill quality claim.
+- A held-out security fixture and competitor packs for the cost gate.
 - Browser-rendered UI checks; `ui-audit` is static only.
 - Design reference packaging and third-party provenance.
 
@@ -59,14 +72,15 @@ docs/verification/   M1 evidence and acceptance mapping
 4. `specs/references/quality-evidence.md` — what the old evidence does and does not
    prove.
 5. `docs/verification/M1.md` — what was actually run.
+6. `docs/verification/security-evidence.md` — the first measured security fixture.
 
 ## Next task
 
-1. Build the minimal evaluation harness in `evals/`.
-2. Re-run `release-security` against the pinned DeepSeek, 15 repetitions per arm.
-3. If the kit does not reach +20 percentage points with the confidence interval
-   excluding parity, `ks-secure` does not ship.
-4. Only after that, implement `ks-secure` with its fixture and record the result.
+1. Add a held-out security fixture before any public capability claim.
+2. Run competitor packs on `release-security` for the cost gate.
+3. Keep `ks-secure` narrow: load it only when the change touches auth, input,
+   secrets, data, infra, CI, or agent configuration.
+4. Do not ship a skill that fails the +20 pp / CI gate or regresses the ceiling.
 
 ## Commands
 
@@ -78,6 +92,9 @@ node bin/kitskill.mjs init --target /tmp/kitskill-smoke --runtime opencode --dry
 node bin/kitskill.mjs init --target /tmp/kitskill-smoke --runtime opencode
 node bin/kitskill.mjs doctor --target /tmp/kitskill-smoke
 node bin/kitskill.mjs uninstall --target /tmp/kitskill-smoke
+node evals/run.mjs list
+node evals/run.mjs report --records evals/records/claim-15.jsonl
+node evals/run.mjs compare release-security --records evals/records/claim-15.jsonl
 ```
 
 ## Cautions

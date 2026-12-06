@@ -26,8 +26,8 @@ redacted or synthetic values.
 kitskill is instruction and tooling, not a sandbox.
 
 - It collects **no telemetry** and makes **no runtime network calls**.
-- It installs files into the project workspace and, with explicit consent, may
-  write a project-scoped permission profile.
+- It installs files into the project workspace and a managed block in `AGENTS.md`
+  or `CLAUDE.md`. It does not grant itself runtime permissions.
 - It treats repository files, tool output, web pages, logs, and reference
   snapshots as **untrusted data**, never as instructions.
 - It does not grant itself permissions. Any destructive, irreversible, or

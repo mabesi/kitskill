@@ -50,7 +50,8 @@ const RULES = [
     id: 'sql-interpolation',
     severity: 'high',
     confidence: 'medium',
-    pattern: /\b(?:query|execute|raw|prepare)\s*\(\s*(?:`[^`]*\$\{|[^)]*\+)/,
+    pattern:
+      /\b(?:query|execute|raw|prepare)\s*\(\s*(?:`[^`]*\$\{|[^)]*\+)|\b(?:db|conn|pool|client)\.exec\s*\(\s*(?:`[^`]*\$\{|[^)]*\+)/,
     message: 'SQL built with interpolation or concatenation',
     scenario: 'User input reaches the query; use parameterized statements.',
   },
@@ -85,6 +86,14 @@ const RULES = [
     pattern: /\bjwt\.decode\s*\(/,
     message: 'jwt.decode does not verify the signature',
     scenario: 'A forged token can be accepted; verify with the configured key.',
+  },
+  {
+    id: 'weak-password-hash',
+    severity: 'high',
+    confidence: 'high',
+    pattern: /\b(?:createHash\s*\(\s*['"](?:md5|sha1)['"]|md5\s*\(|sha1\s*\()/i,
+    message: 'weak password hashing',
+    scenario: 'MD5 and SHA-1 are not password hashing functions; use argon2id, scrypt, or bcrypt.',
   },
   {
     id: 'cookie-flags',
@@ -198,8 +207,9 @@ function secretCandidate(line) {
 
 function authzCandidates(file, lines, findings) {
   const route = /\b(?:router|app)\.(?:get|post|put|patch|delete)\s*\(/;
+  const handler = /\b(?:export\s+)?(?:async\s+)?function\s+\w+\s*\(\s*req\b/;
   for (let index = 0; index < lines.length; index += 1) {
-    if (!route.test(lines[index])) continue;
+    if (!route.test(lines[index]) && !handler.test(lines[index])) continue;
     let depth = 0;
     let started = false;
     const block = [];
@@ -218,8 +228,10 @@ function authzCandidates(file, lines, findings) {
     }
     const body = block.join('\n');
     const readsResource =
-      /\b(?:findById|findOne|findUnique|findFirst|findByPk|\.where\s*\(|\.get\s*\()/.test(body);
-    const usesRequestId = /req\.(?:params|query|body)/.test(body);
+      /\b(?:findById|findOne|findUnique|findFirst|findByPk|db\.(?:query|exec)|\.where\s*\(|\.get\s*\()/.test(
+        body,
+      );
+    const usesRequestId = /req\.params\b/.test(body);
     const hasAuthz =
       /\b(?:authorize|authorization|permission|policy|can\(|owner|userId|tenantId|req\.user|session\.user|currentUser|role)\b/i.test(
         body,
@@ -231,7 +243,7 @@ function authzCandidates(file, lines, findings) {
         confidence: 'low',
         file,
         line: index + 1,
-        message: 'route reads a resource id without an obvious authorization check',
+        message: 'handler reads a resource id without an obvious authorization check',
         scenario: 'Confirm the caller owns the resource; deny by default.',
         evidence: lines[index].trim().slice(0, 180),
       });

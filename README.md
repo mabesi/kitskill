@@ -23,6 +23,8 @@ the npm tarball.
   `memory/decisions/ADR-*.md`, and `docs/lessons/`.
 - Six deterministic scripts under `.kitskill/scripts/`.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
+- A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
+  evaluation. It is not a shipped claim until the evidence gate passes.
 - Tests with the Node built-in test runner and zero dependencies.
 
 ## Usage
@@ -49,6 +51,9 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/ui-audit.mjs
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
+.agents/skills/ks-secure/SKILL.md
+.agents/skills/ks-secure/references/web-checklist.md
+.agents/skills/ks-secure/references/agent-supply-chain.md
 state/STATE.md
 memory/PROJECT.md
 memory/decisions/ADR-0000-template.md
@@ -70,9 +75,21 @@ docs/lessons/lessons.template.md
 ## Evidence state
 
 The historical numbers in `CHANGELOG.md` are archived evidence, not rebuild claims.
-The rebuild protocol is in `evals/`; the first target is to re-run
-`release-security` against the pinned DeepSeek baseline before writing `ks-secure`.
-A skill without a measured advantage over pure DeepSeek does not ship.
+
+The first rebuild fixture is `release-security`:
+
+- baseline 3/15, kit 14/15;
+- +73.3 percentage points, Newcombe 95% interval [+39.1, +87.4] pp;
+- clean ceiling: kit 5/5, baseline 4/5;
+- tenant ceiling: kit 5/5, baseline 5/5;
+- total tokens per accepted task on `release-security`: 196,528 for the kit vs
+  268,748 for the baseline. On ceiling tasks the kit is overhead (1.7×–3.1× total
+  per accepted).
+
+`ks-secure` remains a narrow candidate: the tenant ceiling shows no advantage, and
+a held-out fixture plus competitor packs are still unverified. Full record:
+`docs/verification/security-evidence.md`. A skill without a measured advantage over
+pure DeepSeek does not ship.
 
 ## Current release state
 
