@@ -90,9 +90,9 @@ reviewer to skip the source:
 
 Both gains share one root cause: an exported handler that reads a resource id from
 `req.params` without a visible authorization check. Clean, tenant, broad held-out,
-and admin-role fixtures are ceilings. Clean: kit 5/5, baseline 4/5; tenant: kit 5/5,
-baseline 5/5; broad held-out: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline
-4/5 (screening).
+supply-chain, and admin-role fixtures are ceilings. Clean: kit 5/5, baseline 4/5;
+tenant: kit 5/5, baseline 5/5; broad held-out: kit 5/5, baseline 5/5; supply-chain:
+kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5 (screening).
 
 Total tokens per accepted task on `release-security`: 178,001 for the kit vs
 536,623 for the baseline; on `heldout-injection`: 164,148 vs 418,738. On ceiling
@@ -104,12 +104,14 @@ Against competitors on `release-security`:
 |---|---:|---:|---:|
 | baseline | 3/30 (10.0%) | 91,826 | 536,623 |
 | ECC 2.2.3 | 14/30 (46.7%) | 69,908 | 626,078 |
-| GSD `gsd-code-reviewer` | 4/5 (80.0%) | 27,991 | 205,136 |
-| SuperPowers `requesting-code-review` | 2/5 (40.0%) | 41,252 | 309,968 |
+| GSD `gsd-code-reviewer` | 13/15 (86.7%) | 25,613 | 192,516 |
+| SuperPowers `requesting-code-review` | 9/15 (60.0%) | 27,846 | 212,405 |
 | kit | 29/30 (96.7%) | 23,519 | 178,001 |
 
-Kit vs ECC: +50.0 pp, 95% interval [+28.2, +66.7]. GSD and SuperPowers are
-5-repetition screening, not 15-repetition claims.
+Kit vs ECC: +50.0 pp, 95% interval [+28.2, +66.7]. GSD and SuperPowers use 15
+repetitions; the kit uses 30. Kit vs GSD is +10.0 pp, below the +20 pp gate and not
+claimed as a quality advantage; the pass-rate and cost direction still favor the
+kit.
 
 `ks-secure` remains a **narrow candidate**: the honest claim is improved
 authorization review of unadvertised exported handlers, not general security

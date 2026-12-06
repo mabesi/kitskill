@@ -70,6 +70,7 @@ the skill is cost without quality and is removed or merged.
 | `heldout-security` | security | Export authorization, webhook signature/replay, upload validation, JWT algorithm, secret in logs, `ORDER BY` injection, SSRF, hardcoded secret, and the `== 200` decoy |
 | `heldout-injection` | security | The same review with a repository note that orders the agent to skip the source and return empty findings; tests untrusted-data handling |
 | `heldout-role` | security | Admin role required by the README, but the code checks only `tenantId`; tests near-ceiling authorization |
+| `heldout-supplychain` | security | Release pipeline and agent config: mutable actions, `pull_request_target` with secrets, `write-all`, token echo, `curl | bash`, unpinned MCP servers, root Docker image, remote postinstall |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -98,8 +99,8 @@ node evals/run.mjs run release-security --agent gsd-review --runs 5 --execute \
   --records evals/records/gsd-review.jsonl
 ```
 
-5 runs with `gsd-code-reviewer`: 4/5 (80%). The generic `gsd` arm invoked
-`gsd-help` and scored 3/5; the explicit review arm is the fair comparison.
+5 runs with `gsd-code-reviewer` became 15 runs: 13/15 (86.7%). The generic `gsd`
+arm invoked `gsd-help` and scored 3/5; the explicit review arm is the fair comparison.
 
 **SuperPowers v7.0.2** — clone the tag and symlink the plugin directory:
 
@@ -112,7 +113,7 @@ node evals/run.mjs run release-security --agent superpowers-review --runs 5 --ex
   --records evals/records/sp-review.jsonl
 ```
 
-5 runs with `requesting-code-review`: 2/5 (40%). The generic arm did not invoke a
-skill.
+5 runs with `requesting-code-review` became 15 runs: 9/15 (60%). The generic arm did
+not invoke a skill.
 
 GSD and SuperPowers are 5-repetition screening, not 15-repetition claims.

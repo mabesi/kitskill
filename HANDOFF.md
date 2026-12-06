@@ -33,7 +33,7 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 85.31% line, 73.80% branch, 87.43% function.
+- `npm run test:coverage`: 85.83% line, 73.84% branch, 87.43% function.
 - `npm pack --dry-run`: 29 files, 33.3 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
@@ -52,24 +52,27 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`
   answer key: kit 5/5, baseline 5/5. Ceiling, no advantage.
 - `heldout-security`, 5 reps per arm: kit 5/5, baseline 5/5. Ceiling, no advantage.
+- `heldout-supplychain`, 5 reps per arm: kit 5/5, baseline 5/5. Ceiling, no
+  advantage; the baseline wrote 17 findings and covered the pipeline and agent
+  configuration.
 - `heldout-role`, 5 reps per arm: kit 5/5, baseline 4/5. Near-ceiling screening.
 - The two gains share one mechanism: an exported handler that reads `req.params`
   and has no visible authorization check.
 - ECC 2.2.3, 30 reps on `release-security`: 14/30 (46.7%) vs kit 29/30 (96.7%),
   +50.0 pp, 95% interval [+28.2, +66.7]. Kit input per accepted 23,519 vs 69,908;
   total per accepted 178,001 vs 626,078.
-- GSD Core 1.23.0 with `gsd-code-reviewer`, 5 reps: 4/5 (80%). Input per accepted
-  27,991; total 205,136.
-- SuperPowers v7.0.2 with `requesting-code-review`, 5 reps: 2/5 (40%). Input per
-  accepted 41,252; total 309,968.
+- GSD Core 1.23.0 with `gsd-code-reviewer`, 15 reps: 13/15 (86.7%). Input per
+  accepted 25,613; total 192,516.
+- SuperPowers v7.0.2 with `requesting-code-review`, 15 reps: 9/15 (60%). Input per
+  accepted 27,846; total 212,405.
 - `ks-secure` is retained as a narrow candidate for authorization review; it is not
   a general security-review claim.
 
 ## Not verified
 
 - CI on Node 22 and 24.
-- GSD and SuperPowers at 15 repetitions; their 5-rep arms are screening only.
 - A held-out fixture where the baseline fails on a different mechanism.
+- Public capability claim beyond the narrow authorization result.
 - Browser-rendered UI checks; `ui-audit` is static only.
 - Design reference packaging and third-party provenance.
 

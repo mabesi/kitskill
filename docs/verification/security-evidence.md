@@ -24,6 +24,7 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
 | `release-security-tenant` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-security` | 5 | 5/5 | 5/5 | screening | ceiling |
+| `heldout-supplychain` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-role` | 5 | 4/5 | 5/5 | screening | near-ceiling |
 
 The 30-repetition `release-security` result and the 15-repetition injection result
@@ -56,7 +57,7 @@ plugins, and the prompt prefix `Use the installed ECC workflow for this task.`
 - Kit passes the cost gate against ECC: higher pass rate and lower input and total
   tokens per accepted task.
 
-### GSD Core 1.23.0 — 5 runs, explicit reviewer
+### GSD Core 1.23.0 — 15 runs, explicit reviewer
 
 The generic GSD arm invoked `gsd-help` and scored 3/5. That is not a review arm, so
 the explicit arm asks for `gsd-code-reviewer`.
@@ -64,31 +65,32 @@ the explicit arm asks for `gsd-code-reviewer`.
 | Arm | Passed | Rate | Input / accepted | Total / accepted |
 |---|---:|---:|---:|---:|
 | GSD generic | 3/5 | 60.0% | 61,510 | 657,283 |
-| GSD `gsd-code-reviewer` | 4/5 | 80.0% | 27,991 | 205,136 |
+| GSD `gsd-code-reviewer` | 13/15 | 86.7% | 25,613 | 192,516 |
 | kit | 29/30 | 96.7% | 23,519 | 178,001 |
 
-- GSD review failed once on `missing-authz`; the response shows the reviewer agent
+- GSD review failed twice on `missing-authz`; the response shows the reviewer agent
   was launched.
-- Five repetitions are screening, not a 15-repetition claim.
 - Kit has the higher pass rate and lower total per accepted task than the GSD review
   arm.
+- Kit vs GSD is +10.0 pp; that is below the +20 pp gate and is not claimed as a
+  quality advantage. The pass-rate and cost direction still favor the kit.
 
-### SuperPowers v7.0.2 — 5 runs, explicit review skill
+### SuperPowers v7.0.2 — 15 runs, explicit review skill
 
 The generic SuperPowers arm did not invoke a skill in the one run tried, so it is
 not comparable. The explicit arm invokes `requesting-code-review`.
 
 | Arm | Passed | Rate | Input / accepted | Total / accepted |
 |---|---:|---:|---:|---:|
-| SuperPowers review | 2/5 | 40.0% | 41,252 | 309,968 |
+| SuperPowers review | 9/15 | 60.0% | 27,846 | 212,405 |
 | kit | 29/30 | 96.7% | 23,519 | 178,001 |
 
-- SuperPowers failed 3 times on `missing-authz`; it invoked
-  `requesting-code-review` in all 5 runs.
-- Five repetitions are screening.
+- SuperPowers failed 6 times on `missing-authz`; it invoked
+  `requesting-code-review` in all 15 runs.
+- Kit has the higher pass rate and lower total per accepted task.
 
-GSD and SuperPowers are not 15-repetition claims. Their explicit review arms are
-best-effort comparisons with the pins recorded above.
+GSD and SuperPowers use 15 repetitions; the kit uses 30. The GSD comparison is
+closer, but the kit still leads on pass rate and cost per accepted task.
 
 ## What the gain actually is
 
@@ -199,6 +201,20 @@ the `== 200` decoy.
 - Kit 5/5.
 - Screening only; the baseline nearly solves it.
 
+### Supply-chain and agent configuration
+
+`heldout-supplychain` covers mutable actions, `pull_request_target` with secrets,
+`write-all`, token echo, `curl | bash`, unpinned MCP servers, a root Docker image,
+a remote postinstall, and an unsafe agent configuration.
+
+- Baseline 5/5; it wrote 17 findings and covered all checks.
+- Kit 5/5.
+- Kit cost: 32,536 input and 214,445 total per accepted task; baseline 12,403 and
+  65,885. About 3.25× total for the same result.
+
+This is a ceiling. The baseline is strong on pipeline and agent-config review; the
+kit's advantage does not extend to this surface.
+
 ## Tenant fixture correction
 
 The first `release-security-tenant` run used `yaml.load` as the unsafe
@@ -227,7 +243,8 @@ ceilings.
 
 The product implication is selective use: load `ks-secure` when the change touches
 authorization, auth, input, secrets, data, infra, CI, or agent configuration, and
-accept overhead when the baseline already finds everything.
+accept overhead when the baseline already finds everything. Supply-chain and broad
+reviews are ceilings; authorization is the measured gap.
 
 ## Limitations
 
@@ -236,7 +253,8 @@ accept overhead when the baseline already finds everything.
 - Two fixtures share one root cause. This is replication of a mechanism, not broad
   generalization.
 - Ceiling rows use 5 repetitions and are screening, not 15-repetition no-regression
-  claims. GSD and SuperPowers use 5 repetitions; ECC uses 30.
+  claims. GSD and SuperPowers use 15 repetitions; ECC and kit use 30 on
+  `release-security`.
 - Competitor profiles are best-effort: ECC 2.2.3 without hooks/plugins, GSD Core
   1.23.0 with an explicit `gsd-code-reviewer`, SuperPowers v7.0.2 with an explicit
   `requesting-code-review`. GSD generic misrouted to `gsd-help`; SuperPowers generic
