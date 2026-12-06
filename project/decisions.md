@@ -2644,3 +2644,26 @@ analysis appended to `project/hidden-acceptance-generalization-2026-12-05.md`.
 hidden requirement could differ. Do not turn "model-specific" into "never helps".
 
 **Status:** measured; cross-model matrix closed.
+
+## D-131 — 2026-12-05 — Name the cost unit; total tokens can reverse the pack order
+
+**Decision:** call the published metric "uncached input tokens per accepted task". Keep
+the pack comparisons, but state that they exclude cache reads and output. Make no
+dollar-cost claim without provider-reported pricing.
+
+**Reason:** the records contain cache reads, and including them changes the security
+pack ordering: SuperPowers is lower in total tokens per accepted task (100,430 vs
+137,721) even though the kit is lower in uncached input (21,150 vs 24,270). The old
+label "cost" was ambiguous.
+
+**Scope:** measurement record, README "Against packs", `docs/evaluation.md`, site
+labels/chart/card, and `CHANGELOG.md` under Unreleased. No code change.
+
+**Evidence:** `project/token-accounting-2026-12-05.md`, aggregated from the recorded
+JSONL. Medians over each arm; total = input + cache read. Cache-read pricing is not
+recorded, so total tokens are not dollars.
+
+**Risk:** cache-read prices vary by provider and plan. A true cost experiment still
+requires the controlled protocol in `project/cost-experiment-plan.md`.
+
+**Status:** measured; wording corrected.

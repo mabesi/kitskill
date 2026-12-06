@@ -56,6 +56,8 @@ tests, code review, or human judgment.
 
 ### What is measured
 
+- **Unit:** "cost per accepted task" means median uncached input tokens divided by
+  pass rate. Cache reads and output are recorded separately; no dollar claim.
 - **Strong model:** functional parity with a bare model on the recorded fixtures.
   The kit is not a quality or savings upgrade there, and it costs more than doing
   nothing.
@@ -75,8 +77,10 @@ tests, code review, or human judgment.
   finding, so the claim is not "no false positives".
 - **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
   comparable to SuperPowers. On the `release-security` sample the kit has the highest
-  pass rate and the lowest cost per accepted task, but the pass-rate advantage over
-  SuperPowers is not significant at 10 reps. No pack-wide "cheapest" claim.
+  pass rate and the lowest uncached input per accepted task, but counting cache reads
+  SuperPowers is lower (100,430 vs 137,721 total tokens per accepted). The pass-rate
+  advantage over SuperPowers is not significant at 10 reps. No pack-wide "cheapest"
+  claim and no dollar claim.
 - **Second model:** on `deepseek-v4.1-flash`, `false-done` is at ceiling (15/15
   both) and `hidden-idempotency` is near ceiling (14/15 baseline, 15/15 kit); the kit
   costs 3.1× and 3.8× more. Both hidden-acceptance gains are specific to the weaker

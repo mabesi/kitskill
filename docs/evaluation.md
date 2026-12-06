@@ -60,9 +60,11 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   input 8,654 vs 23,176; cost per accepted task 129,810 vs 31,604. The security gain
   replicates across models.
 - `release-security` competitor sample, 10 repetitions per pack: SuperPowers 6/10,
-  GSD 5/10, ECC 5/10. The kit has the lowest cost per accepted task (21,150 vs
-  24,269, 33,866, and 91,134). The kit's pass-rate advantage over SuperPowers is not
-  significant at this size (p = 0.064); its advantage over ECC and GSD is (p = 0.023).
+  GSD 5/10, ECC 5/10. The kit has the lowest uncached input per accepted task
+  (21,150 vs 24,269, 33,866, and 91,134). Counting cache reads, SuperPowers is lower
+  (100,430 vs 137,721 total tokens per accepted), so the ordering depends on the
+  unit. The kit's pass-rate advantage over SuperPowers is not significant at this
+  size (p = 0.064); its advantage over ECC and GSD is (p = 0.023).
 - Continuity/decision: a three-scenario, 3-rep sample had baseline 8/9 and kit 8/9.
   On the decision fixture at 10 reps: baseline 9/10, kit 8/10, kit without the gate
   2/10. Gate repair p = 0.0115; baseline vs kit p = 0.50. Cost per accepted task

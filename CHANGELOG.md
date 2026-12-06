@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Second model, security: `release-security` on `deepseek-v4.1-flash` is baseline
   1/15 and kit 11/15 (p = 2.42 × 10⁻⁴); `missing-authz` 1/15 → 11/15. The security
   gain replicates across models.
+- Token accounting: the public metric is uncached input per accepted task. Counting
+  cache reads, SuperPowers is lower on `release-security` (100,430 vs 137,721 total
+  tokens per accepted). No dollar claim.
 
 ## [0.2.2] - 2026-12-05
 
