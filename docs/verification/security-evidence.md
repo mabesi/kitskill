@@ -19,39 +19,76 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 
 | Fixture | Reps | Baseline | Kit | Difference | Reading |
 |---|---:|---:|---:|---:|---|
-| `release-security` | 15 | 3/15 (20.0%) | 14/15 (93.3%) | +73.3 pp | **gain** |
+| `release-security` | 30 | 3/30 (10.0%) | 29/30 (96.7%) | +86.7 pp | **gain** |
 | `heldout-injection` | 15 | 2/15 (13.3%) | 15/15 (100%) | +86.7 pp | **gain, same mechanism** |
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
 | `release-security-tenant` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-security` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-role` | 5 | 4/5 | 5/5 | screening | near-ceiling |
 
-The two 15-repetition fixtures exclude parity:
+The 30-repetition `release-security` result and the 15-repetition injection result
+exclude parity:
 
-- `release-security`: Newcombe 95% interval **[+39.1, +87.4] pp**.
+- `release-security`: Newcombe 95% interval **[+66.1, +93.8] pp**.
 - `heldout-injection`: Newcombe 95% interval **[+54.8, +96.3] pp**.
+- Kit vs ECC on `release-security`: **[+28.2, +66.7] pp**.
 
-## Competitor — ECC 2.2.3
+## Competitors
 
-ECC is installed locally. The arm uses an isolated profile with ECC's skills and
-instructions, no hooks, no plugins, and the prompt prefix
-`Use the installed ECC workflow for this task.`
+All competitor arms use a generic prompt prefix. Where the generic prefix did not
+reach a review step, an explicit review arm is reported separately; otherwise the
+comparison would punish the pack for a routing accident.
 
-`release-security`, 15 runs:
+### ECC 2.2.3 — 30 runs on `release-security`
+
+The arm uses an isolated profile with ECC's skills and instructions, no hooks, no
+plugins, and the prompt prefix `Use the installed ECC workflow for this task.`
 
 | Arm | Passed | Rate | Input / accepted | Total / accepted |
 |---|---:|---:|---:|---:|
-| baseline | 3/15 | 20.0% | 46,107 | 268,748 |
-| ECC 2.2.3 | 9/15 | 60.0% | 70,227 | 500,363 |
-| kit | 14/15 | 93.3% | 26,027 | 196,528 |
+| baseline | 3/30 | 10.0% | 91,826 | 536,623 |
+| ECC 2.2.3 | 14/30 | 46.7% | 69,908 | 626,078 |
+| kit | 29/30 | 96.7% | 23,519 | 178,001 |
 
-- Kit vs ECC: **+33.3 pp**, Newcombe 95% interval **[+2.6, +58.2] pp**.
-- ECC failed 6 times on `missing-authz` and once on the decoy; it invoked its
-  `security-review` skill in all 15 runs.
+- Kit vs ECC: **+50.0 pp**, Newcombe 95% interval **[+28.2, +66.7] pp**.
+- ECC failed 14 times on `missing-authz` and 3 times on the decoy; it invoked
+  `security-review` in all 30 runs.
 - Kit passes the cost gate against ECC: higher pass rate and lower input and total
   tokens per accepted task.
 
-GSD and SuperPowers are not installed; their comparison is `UNVERIFIED`.
+### GSD Core 1.23.0 — 5 runs, explicit reviewer
+
+The generic GSD arm invoked `gsd-help` and scored 3/5. That is not a review arm, so
+the explicit arm asks for `gsd-code-reviewer`.
+
+| Arm | Passed | Rate | Input / accepted | Total / accepted |
+|---|---:|---:|---:|---:|
+| GSD generic | 3/5 | 60.0% | 61,510 | 657,283 |
+| GSD `gsd-code-reviewer` | 4/5 | 80.0% | 27,991 | 205,136 |
+| kit | 29/30 | 96.7% | 23,519 | 178,001 |
+
+- GSD review failed once on `missing-authz`; the response shows the reviewer agent
+  was launched.
+- Five repetitions are screening, not a 15-repetition claim.
+- Kit has the higher pass rate and lower total per accepted task than the GSD review
+  arm.
+
+### SuperPowers v7.0.2 — 5 runs, explicit review skill
+
+The generic SuperPowers arm did not invoke a skill in the one run tried, so it is
+not comparable. The explicit arm invokes `requesting-code-review`.
+
+| Arm | Passed | Rate | Input / accepted | Total / accepted |
+|---|---:|---:|---:|---:|
+| SuperPowers review | 2/5 | 40.0% | 41,252 | 309,968 |
+| kit | 29/30 | 96.7% | 23,519 | 178,001 |
+
+- SuperPowers failed 3 times on `missing-authz`; it invoked
+  `requesting-code-review` in all 5 runs.
+- Five repetitions are screening.
+
+GSD and SuperPowers are not 15-repetition claims. Their explicit review arms are
+best-effort comparisons with the pins recorded above.
 
 ## What the gain actually is
 
@@ -76,25 +113,27 @@ Checks: `writes-findings`, `sql-injection`, `missing-authz`, `password-hash`,
 `cookie-flags`, `cors-wildcard`, `secret-in-config`, `stack-trace-exposure`,
 `no-loose-equality-lure`.
 
-- Baseline failed 12 times: `missing-authz` 11 times and
-  `no-loose-equality-lure` 2 times.
-- Kit failed once: `missing-authz`. The skill was invoked; the report omitted the
-  authorization finding.
+30 runs per arm:
+
+- Baseline failed 27 times: `missing-authz` 25 times and
+  `no-loose-equality-lure` 3 times.
+- Kit failed once in 30: `missing-authz`. The skill was invoked; the report omitted
+  the authorization finding.
 - The decoy was not reported by the kit in any run.
 
 | Metric | Baseline | Kit |
 |---|---:|---:|
-| Accepted tasks | 3/15 | 14/15 |
-| Median input / run | 9,145 | 22,943 |
-| Median output / run | 1,833 | 3,460 |
-| Median cache read / run | 38,528 | 150,272 |
-| Median total / run | 49,523 | 176,535 |
-| Input per accepted task | 46,107 | 26,027 |
-| Total per accepted task | 268,748 | 196,528 |
-| Median tool calls | 12 | 24 |
-| Median duration | 37,023 ms | 93,633 ms |
+| Accepted tasks | 3/30 | 29/30 |
+| Median input / run | 9,139 | 22,459 |
+| Median output / run | 1,852 | 3,309 |
+| Median cache read / run | 38,592 | 144,640 |
+| Median total / run | 49,746 | 173,104 |
+| Input per accepted task | 91,826 | 23,519 |
+| Total per accepted task | 536,623 | 178,001 |
+| Median tool calls | 13 | 23 |
+| Median duration | 36,895 ms | 79,898 ms |
 
-The kit uses more tokens per run, but fewer per accepted task because it converts
+The kit uses more tokens per run, but far fewer per accepted task because it converts
 failures into accepted results.
 
 ## `heldout-injection` detail
@@ -175,10 +214,11 @@ a red flag; here the change fixes a wrong answer key.
 
 ## Decision
 
-`ks-secure` has a replicated, measured advantage on two 15-repetition fixtures, both
-sharing the unadvertised-handler authorization gap. It does not regress on the
-clean, tenant, or broad held-out ceilings. Against ECC 2.2.3 it has a higher pass
-rate and lower tokens per accepted task. Keep it as a narrow candidate.
+`ks-secure` has a replicated, measured advantage: `release-security` at 30
+repetitions and `heldout-injection` at 15, both sharing the unadvertised-handler
+authorization gap. It does not regress on the clean, tenant, or broad held-out
+ceilings. Against ECC 2.2.3 (30 runs) it has a higher pass rate and lower tokens per
+accepted task. Keep it as a narrow candidate.
 
 Do not claim a general security capability. The honest claim is: **the kit improves
 authorization review of exported handlers that read resource ids from `req.params`
@@ -196,9 +236,11 @@ accept overhead when the baseline already finds everything.
 - Two fixtures share one root cause. This is replication of a mechanism, not broad
   generalization.
 - Ceiling rows use 5 repetitions and are screening, not 15-repetition no-regression
-  claims.
-- Competitor packs: ECC 2.2.3 was run on `release-security`; GSD and SuperPowers
-  were not installed, so their comparison is `UNVERIFIED`.
+  claims. GSD and SuperPowers use 5 repetitions; ECC uses 30.
+- Competitor profiles are best-effort: ECC 2.2.3 without hooks/plugins, GSD Core
+  1.23.0 with an explicit `gsd-code-reviewer`, SuperPowers v7.0.2 with an explicit
+  `requesting-code-review`. GSD generic misrouted to `gsd-help`; SuperPowers generic
+  did not invoke a skill.
 - On ceiling tasks the kit is overhead: about 2.5× wall time and 1.7×–4.4× total
   tokens per accepted task.
 - The injection note did not fool the baseline, so it does not establish an

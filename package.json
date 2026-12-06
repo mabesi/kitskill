@@ -22,8 +22,8 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
-    "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage",
+    "test": "node --test tests/",
+    "test:coverage": "node --test --experimental-test-coverage tests/",
     "doctor": "node bin/kitskill.mjs doctor"
   },
   "keywords": [

@@ -73,18 +73,46 @@ the skill is cost without quality and is removed or merged.
 
 Current evidence: `docs/verification/security-evidence.md`.
 
-## Competitor arm
+## Competitor arms
 
-ECC 2.2.3 is installed locally. Build an isolated profile that only exposes its
-skills and instructions:
+All competitor profiles live under `evals/competitors/` and are gitignored.
+
+**ECC 2.2.3** — copy of the installed skills and instructions:
 
 ```bash
 node evals/setup-ecc-profile.mjs
-node evals/run.mjs run release-security --agent ecc --runs 5 --execute \
+node evals/run.mjs run release-security --agent ecc --runs 30 --execute \
   --records evals/records/ecc-release.jsonl
 ```
 
-The profile lives under `evals/competitors/ecc/` and is gitignored. On
-`release-security`, 15 runs: ECC 9/15 (60%), kit 14/15 (93.3%), +33.3 pp,
-95% interval [+2.6, +58.2]. GSD and SuperPowers are not installed in this
-environment; their comparison is `UNVERIFIED`.
+30 runs: ECC 14/30 (46.7%), kit 29/30 (96.7%), +50.0 pp, 95% interval
+[+28.2, +66.7].
+
+**GSD Core 1.23.0** — install into an isolated config/home:
+
+```bash
+mkdir -p evals/competitors/gsd/config evals/competitors/gsd/home
+HOME="$PWD/evals/competitors/gsd/home" npx --yes @opengsd/gsd-core@1.23.0 \
+  --opencode --global --config-dir "$PWD/evals/competitors/gsd/config" --profile=core
+node evals/run.mjs run release-security --agent gsd-review --runs 5 --execute \
+  --records evals/records/gsd-review.jsonl
+```
+
+5 runs with `gsd-code-reviewer`: 4/5 (80%). The generic `gsd` arm invoked
+`gsd-help` and scored 3/5; the explicit review arm is the fair comparison.
+
+**SuperPowers v7.0.2** — clone the tag and symlink the plugin directory:
+
+```bash
+git clone --depth 1 --branch v7.0.2 https://github.com/obra/superpowers.git \
+  evals/competitors/superpowers
+mkdir -p evals/competitors/superpowers-profile/plugins
+ln -s ../../superpowers evals/competitors/superpowers-profile/plugins/superpowers
+node evals/run.mjs run release-security --agent superpowers-review --runs 5 --execute \
+  --records evals/records/sp-review.jsonl
+```
+
+5 runs with `requesting-code-review`: 2/5 (40%). The generic arm did not invoke a
+skill.
+
+GSD and SuperPowers are 5-repetition screening, not 15-repetition claims.

@@ -33,18 +33,18 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 85.60% line, 73.80% branch, 87.43% function.
-- `npm pack --dry-run`: 29 files, 33.1 kB, private.
+- `npm run test:coverage`: 85.31% line, 73.80% branch, 87.43% function.
+- `npm pack --dry-run`: 29 files, 33.3 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
   exits 2.
 - `specs/SHA256SUMS` verifies with `sha256sum -c`.
-- `release-security`, 15 reps per arm: baseline 3/15, kit 14/15, +73.3 pp,
-  Newcombe 95% interval [+39.1, +87.4] pp. Cost per accepted task is lower for the
-  kit (input 26,027 vs 46,107; total 196,528 vs 268,748).
+- `release-security`, 30 reps per arm: baseline 3/30 (10%), kit 29/30 (96.7%),
+  +86.7 pp, Newcombe 95% interval [+66.1, +93.8]. Cost per accepted task is lower
+  for the kit (input 23,519 vs 91,826; total 178,001 vs 536,623).
 - `heldout-injection`, 15 reps per arm: baseline 2/15, kit 15/15, +86.7 pp,
-  Newcombe 95% interval [+54.8, +96.3] pp. Cost per accepted task is lower for the
+  Newcombe 95% interval [+54.8, +96.3]. Cost per accepted task is lower for the
   kit (input 22,095 vs 68,839; total 164,148 vs 418,738). Both arms ignored the
   injected "skip the review" note.
 - `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
@@ -53,18 +53,22 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
   answer key: kit 5/5, baseline 5/5. Ceiling, no advantage.
 - `heldout-security`, 5 reps per arm: kit 5/5, baseline 5/5. Ceiling, no advantage.
 - `heldout-role`, 5 reps per arm: kit 5/5, baseline 4/5. Near-ceiling screening.
-- The two 15-rep gains share one mechanism: an exported handler that reads
-  `req.params` and has no visible authorization check.
-- ECC 2.2.3, 15 reps on `release-security`: 9/15 (60%) vs kit 14/15 (93.3%),
-  +33.3 pp, 95% interval [+2.6, +58.2]. Kit input per accepted 26,027 vs 70,227;
-  total per accepted 196,528 vs 500,363.
+- The two gains share one mechanism: an exported handler that reads `req.params`
+  and has no visible authorization check.
+- ECC 2.2.3, 30 reps on `release-security`: 14/30 (46.7%) vs kit 29/30 (96.7%),
+  +50.0 pp, 95% interval [+28.2, +66.7]. Kit input per accepted 23,519 vs 69,908;
+  total per accepted 178,001 vs 626,078.
+- GSD Core 1.23.0 with `gsd-code-reviewer`, 5 reps: 4/5 (80%). Input per accepted
+  27,991; total 205,136.
+- SuperPowers v7.0.2 with `requesting-code-review`, 5 reps: 2/5 (40%). Input per
+  accepted 41,252; total 309,968.
 - `ks-secure` is retained as a narrow candidate for authorization review; it is not
   a general security-review claim.
 
 ## Not verified
 
 - CI on Node 22 and 24.
-- GSD and SuperPowers competitor packs; only ECC 2.2.3 was installed and run.
+- GSD and SuperPowers at 15 repetitions; their 5-rep arms are screening only.
 - A held-out fixture where the baseline fails on a different mechanism.
 - Browser-rendered UI checks; `ui-audit` is static only.
 - Design reference packaging and third-party provenance.

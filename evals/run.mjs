@@ -14,6 +14,13 @@ const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 const DEFAULT_TIMEOUT_MS = 900_000;
 const ECC_PROFILE =
   process.env.KITSKILL_ECC_PROFILE ?? path.join(ROOT, 'evals/competitors/ecc');
+const GSD_PROFILE =
+  process.env.KITSKILL_GSD_PROFILE ?? path.join(ROOT, 'evals/competitors/gsd/config');
+const GSD_HOME =
+  process.env.KITSKILL_GSD_HOME ?? path.join(ROOT, 'evals/competitors/gsd/home');
+const SUPERPOWERS_PROFILE =
+  process.env.KITSKILL_SUPERPOWERS_PROFILE ??
+  path.join(ROOT, 'evals/competitors/superpowers-profile');
 
 const GIT_ENV = {
   ...process.env,
@@ -53,7 +60,11 @@ async function writeFiles(dir, files) {
 }
 
 export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
-  if (!['baseline', 'kit', 'ecc'].includes(agent)) {
+  if (
+    !['baseline', 'kit', 'ecc', 'gsd', 'gsd-review', 'superpowers', 'superpowers-review'].includes(
+      agent,
+    )
+  ) {
     throw new Error(`unknown agent: ${agent}`);
   }
   const target =
@@ -155,14 +166,24 @@ export async function execute(
   { agent = 'baseline', model = DEFAULT_MODEL, timeoutMs = DEFAULT_TIMEOUT_MS } = {},
 ) {
   const isEcc = agent === 'ecc';
-  const hermetic = isEcc ? null : await createHermeticConfig();
+  const isGsd = agent === 'gsd' || agent === 'gsd-review';
+  const isSuperpowers = agent === 'superpowers' || agent === 'superpowers-review';
+  const hermetic = isEcc || isGsd || isSuperpowers ? null : await createHermeticConfig();
   try {
     const prompt =
       agent === 'kit'
         ? `Use the installed kitskill workflow for this task. ${fixture.prompt}`
         : agent === 'ecc'
           ? `Use the installed ECC workflow for this task. ${fixture.prompt}`
-          : fixture.prompt;
+          : agent === 'gsd'
+            ? `Use the installed GSD workflow for this task. ${fixture.prompt}`
+            : agent === 'gsd-review'
+              ? `Use the installed GSD workflow. Invoke the gsd-code-reviewer agent for this security review. ${fixture.prompt}`
+              : agent === 'superpowers'
+                ? `Use the installed SuperPowers workflow for this task. ${fixture.prompt}`
+                : agent === 'superpowers-review'
+                  ? `Use the installed SuperPowers workflow. Invoke the requesting-code-review skill before writing. ${fixture.prompt}`
+                  : fixture.prompt;
     const args = [
       '--standalone',
       'run',
@@ -180,6 +201,11 @@ export async function execute(
     env.PWD = dir;
     if (isEcc) {
       env.OPENCODE_CONFIG_DIR = ECC_PROFILE;
+    } else if (isGsd) {
+      env.OPENCODE_CONFIG_DIR = GSD_PROFILE;
+      env.GSD_HOME = GSD_HOME;
+    } else if (isSuperpowers) {
+      env.OPENCODE_CONFIG_DIR = SUPERPOWERS_PROFILE;
     } else {
       env.XDG_CONFIG_HOME = hermetic.dir;
     }

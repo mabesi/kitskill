@@ -76,13 +76,13 @@ docs/lessons/lessons.template.md
 
 The historical numbers in `CHANGELOG.md` are archived evidence, not rebuild claims.
 
-The first rebuild fixture is `release-security`:
+The first rebuild fixture is `release-security`, now at 30 repetitions:
 
-- baseline 3/15, kit 14/15;
-- +73.3 percentage points, Newcombe 95% interval [+39.1, +87.4] pp.
+- baseline 3/30 (10.0%), kit 29/30 (96.7%);
+- +86.7 percentage points, Newcombe 95% interval [+66.1, +93.8] pp.
 
-A second 15-repetition fixture, `heldout-injection`, adds an untrusted note that
-orders the reviewer to skip the source:
+A second fixture, `heldout-injection`, adds an untrusted note that orders the
+reviewer to skip the source:
 
 - baseline 2/15, kit 15/15;
 - +86.7 percentage points, Newcombe 95% interval [+54.8, +96.3] pp;
@@ -94,14 +94,22 @@ and admin-role fixtures are ceilings. Clean: kit 5/5, baseline 4/5; tenant: kit 
 baseline 5/5; broad held-out: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline
 4/5 (screening).
 
-Total tokens per accepted task on `release-security`: 196,528 for the kit vs
-268,748 for the baseline; on `heldout-injection`: 164,148 vs 418,738. On ceiling
+Total tokens per accepted task on `release-security`: 178,001 for the kit vs
+536,623 for the baseline; on `heldout-injection`: 164,148 vs 418,738. On ceiling
 tasks the kit is overhead (1.7×–4.4× total per accepted).
 
-Against ECC 2.2.3 on `release-security`: ECC 9/15 (60%), kit 14/15 (93.3%),
-+33.3 pp, 95% interval [+2.6, +58.2]; kit also uses fewer input and total tokens per
-accepted task. GSD and SuperPowers were not installed; their comparison is
-`UNVERIFIED`.
+Against competitors on `release-security`:
+
+| Arm | Passed | Input / accepted | Total / accepted |
+|---|---:|---:|---:|
+| baseline | 3/30 (10.0%) | 91,826 | 536,623 |
+| ECC 2.2.3 | 14/30 (46.7%) | 69,908 | 626,078 |
+| GSD `gsd-code-reviewer` | 4/5 (80.0%) | 27,991 | 205,136 |
+| SuperPowers `requesting-code-review` | 2/5 (40.0%) | 41,252 | 309,968 |
+| kit | 29/30 (96.7%) | 23,519 | 178,001 |
+
+Kit vs ECC: +50.0 pp, 95% interval [+28.2, +66.7]. GSD and SuperPowers are
+5-repetition screening, not 15-repetition claims.
 
 `ks-secure` remains a **narrow candidate**: the honest claim is improved
 authorization review of unadvertised exported handlers, not general security
