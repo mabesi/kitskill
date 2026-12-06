@@ -47,7 +47,8 @@ Do not rewrite everything at the end of a chat.
 The kit carries one generic reference:
 `.kitskill/references/engineering-lessons.md`. It has principles only: no project
 names and no project histories. It is advisory; the repository's code, tests, and
-decisions still win.
+decisions still win. A 2026-12-05 ablation found no reads in 60 recorded kit runs on
+two fixtures; its contribution is unverified. It remains lazy product content.
 
 Each project also gets `docs/lessons/<project>_lessons_learned.md`. The agent appends
 errors and successes there; the kit writes it but does not read it. It exists so

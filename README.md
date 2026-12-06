@@ -78,6 +78,8 @@ tests, code review, or human judgment.
   SuperPowers is not significant at 10 reps. No pack-wide "cheapest" claim.
 - **Ceiling tasks:** on `mini-upload`, both arms pass 15/15 and the kit costs about
   1.8× more. The kit is not a universal quality upgrade.
+- **Unverified:** the generic reference's contribution; it was not read in the
+  recorded `false-done` and `release-security` runs.
 - Every claim names the model tier. Numbers live in the evaluation records; the
   product copy stays qualitative.
 

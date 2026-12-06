@@ -2545,3 +2545,30 @@ the ceiling limits how much a repair can show. The fixture covers one decision s
 (currency scope).
 
 **Status:** measured; claim confirmed and bounded.
+
+## D-127 — 2026-12-05 — Reference ablation: no measured contribution
+
+**Decision:** keep `engineering-lessons.md` as lazy product content (D-116), but stop
+implying that it is a measured quality lever. Record that it was not read in the
+measured runs.
+
+**Reason:** across 60 kit runs on `false-done` and `release-security`, the agent never
+opened the reference. Kit and `kit-noref` produced identical `false-done` results
+(15/15 each); the security difference (14/15 vs 12/15) is p = 0.30 and cannot be
+attributed to a file that was never read. The always-on regression rule and the skill
+procedures carry the observed outcomes.
+
+**Scope:** measurement record, `docs/memory.md`, `docs/evaluation.md`, roadmap
+evidence, and `CHANGELOG.md` under Unreleased. No code or template change.
+
+**Evidence:** 15 reps per arm; `false-done` 15/15 vs 15/15 (median input 15,558 vs
+15,033); `release-security` 14/15 vs 12/15 (21,150 vs 25,034 per accepted; p = 0.30).
+Reference reads: 0/15 in every measured kit arm. Records:
+`project/measurements/false-done-kit-noref-2026-12-05.jsonl`,
+`project/measurements/release-security-kit-noref-2026-12-05.jsonl`; analysis:
+`project/reference-ablation-2026-12-05.md`.
+
+**Risk:** two fixtures, one model. The reference could matter on a task where an agent
+chooses to read it. Absence of reads is not proof of zero value.
+
+**Status:** measured; value unverified; reference retained by product decision.

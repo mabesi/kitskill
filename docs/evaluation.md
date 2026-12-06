@@ -260,4 +260,6 @@ descriptive, not a confidence interval.
   model provider and credentials. It measures the project-level install, not a
   different model or provider.
 - Visual quality needs screenshots and human or calibrated review.
+- The generic reference was not read in the measured `false-done` and
+  `release-security` runs; its contribution is unverified.
 - No public number without repeated runs and recorded environment metadata.

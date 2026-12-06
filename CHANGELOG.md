@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Decision continuity at 10 reps: baseline 9/10, kit 8/10, kit without the gate
   2/10. The gate repairs the regression (p = 0.0115) but does not beat the bare
   model; the kit costs about 2.7× per accepted task.
+- Reference ablation: `engineering-lessons.md` was not read in 60 kit runs on
+  `false-done` and `release-security`. Kit vs `kit-noref`: `false-done` 15/15 each;
+  `release-security` 14/15 vs 12/15 (p = 0.30). Contribution unverified.
 
 ## [0.2.2] - 2026-12-05
 
