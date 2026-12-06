@@ -50,7 +50,7 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   The kit used `ks-build`, `ks-secure`, and `ks-api`, with median input 17,487 vs
   9,564 and median time 61.6 s vs 31.2 s. No outcome gain; the kit is not a
   universal security upgrade.
-- Cost experiment, 5 fixtures × 2 arms × 3 reps, all 30 pass: the kit uses
+- Cost experiment, 8 fixtures × 2 arms × 3 reps, all 48 pass: the kit uses
   1.11×–3.80× the input and 1.78×–4.03× the total tokens. No quality difference;
   the premium is the procedure.
 - `release-security`, same model, 15 repetitions per arm: baseline 3/15, kit 14/15

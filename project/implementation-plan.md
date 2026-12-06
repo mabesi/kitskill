@@ -54,11 +54,11 @@ router within cap; install/uninstall idempotent.
 | M2.1 Skills | `ak-plan`, `ak-build`, `ak-review`, `ak-secure`, `ak-api`, `ak-data`, `ak-design`, `ak-deliver` | Each has a trigger, procedure, exit criteria, under budget | Shipped |
 | M2.2 Permissions | `init --apply-permissions` (opencode target) | Project-scoped, backed up, diff printed, no silent change | Shipped |
 | M2.3 Verification records | `STATE.md` verification section | Criterion → command → result, `UNVERIFIED` supported |
-| M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | Coverage 16/16 pass; kit input higher in 8/8; full 48 pending |
+| M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | Coverage 48/48 pass; kit input higher in 8/8 |
 | M2.5 Router tuning | Direct fast path, memory-first, soft exploration budget, UI stop condition | Re-run shows fewer timeouts and no check regressions | Direct fixed (3/3); bounded UI 6/6; coverage 16/16 |
 | M2.6 Regression guard | baseline comparison | A deliberate regression is detected | Deliberate regression: visible tests pass, acceptance fails |
-| M2.7 Cost investigation | Instrument kit runs; identify the input premium; test a lite mode | Cache-aware cost recorded; no unmeasured claim | Session analysis done; cache-aware experiment pending |
-| M2.8 Full matrix | 8 × 2 × 3 with a cache-aware protocol | Distribution recorded; no unmeasured claim | Blocked on M2.7 protocol |
+| M2.7 Cost investigation | Instrument kit runs; identify the input premium; test a lite mode | Cache-aware cost recorded; no unmeasured claim | Cost experiment recorded; provider pricing pending |
+| M2.8 Full matrix | 8 × 2 × 3 with a cache-aware protocol | Distribution recorded; no unmeasured claim | Complete 2026-12-06; 48/48 pass, kit input higher 8/8 |
 
 Gate (restated 2026-12-05, D-122; supersedes D-087): a security-triggering change
 cannot pass without the checklist; the kit demonstrably improves a weaker model on

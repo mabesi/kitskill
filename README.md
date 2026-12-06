@@ -85,7 +85,7 @@ tests, code review, or human judgment.
   both) and `hidden-idempotency` is near ceiling (14/15 baseline, 15/15 kit); the kit
   costs 3.1× and 3.8× more. Both hidden-acceptance gains are specific to the weaker
   model tested.
-- **Ceiling tasks:** on `mini-upload` and a five-fixture cost experiment, both arms
+- **Ceiling tasks:** on `mini-upload` and an eight-fixture, 48-run cost matrix, both arms
   pass; the kit uses 1.1–3.8× more input (1.8–4.0× total tokens). The kit is not a
   universal quality or savings upgrade.
 - **Unverified:** the generic reference's contribution; it was not read in the

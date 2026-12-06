@@ -2691,3 +2691,27 @@ analysis: `project/cost-experiment-2026-12-06.md`.
 priced. No dollar claim.
 
 **Status:** measured; positioning bounded.
+
+## D-133 — 2026-12-06 — Full 8 × 2 × 3 matrix complete
+
+**Decision:** close M2.8. Record the full matrix: 48/48 pass, kit input higher on 8/8
+fixtures. Do not refactor for cost.
+
+**Reason:** the added three fixtures confirm the cost experiment's shape. There is no
+quality difference at the ceiling; the premium is the procedure. The distribution is
+now recorded, so the "full matrix pending" state is stale.
+
+**Scope:** measurement records, `project/full-matrix-2026-12-06.md`,
+`project/implementation-plan.md`, README "Ceiling tasks", `docs/evaluation.md`, and
+`CHANGELOG.md` under Unreleased. No code change.
+
+**Evidence:** `glm-5.3-flash`, 8 fixtures × 2 arms × 3 reps, order `B,K,K,B,B,K`;
+48/48 pass. Input ratios 1.11×–3.80×; total-token ratios 1.78×–4.03×. Records:
+`project/measurements/cost-experiment-2026-12-06.jsonl` and
+`project/measurements/full-matrix-extra-2026-12-06.jsonl`; analysis:
+`project/full-matrix-2026-12-06.md`.
+
+**Risk:** one model, eight synthetic fixtures, three reps. Cache is alternated but not
+priced. No dollar claim.
+
+**Status:** complete.
