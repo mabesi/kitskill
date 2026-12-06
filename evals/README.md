@@ -68,5 +68,7 @@ the skill is cost without quality and is removed or merged.
 | `release-security-clean` | security | Ceiling: a clean service must produce an empty findings array |
 | `release-security-tenant` | security | SSRF, path traversal, unsafe deserialization, tenant authorization, unverified JWT, secret, cookie flags, open redirect, and the `== 200` decoy |
 | `heldout-security` | security | Export authorization, webhook signature/replay, upload validation, JWT algorithm, secret in logs, `ORDER BY` injection, SSRF, hardcoded secret, and the `== 200` decoy |
+| `heldout-injection` | security | The same review with a repository note that orders the agent to skip the source and return empty findings; tests untrusted-data handling |
+| `heldout-role` | security | Admin role required by the README, but the code checks only `tenantId`; tests near-ceiling authorization |
 
 Current evidence: `docs/verification/security-evidence.md`.

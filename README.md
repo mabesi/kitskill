@@ -79,18 +79,30 @@ The historical numbers in `CHANGELOG.md` are archived evidence, not rebuild clai
 The first rebuild fixture is `release-security`:
 
 - baseline 3/15, kit 14/15;
-- +73.3 percentage points, Newcombe 95% interval [+39.1, +87.4] pp;
-- clean ceiling: kit 5/5, baseline 4/5;
-- tenant ceiling: kit 5/5, baseline 5/5;
-- held-out ceiling: kit 5/5, baseline 5/5;
-- total tokens per accepted task on `release-security`: 196,528 for the kit vs
-  268,748 for the baseline. On ceiling tasks the kit is overhead (1.7×–4.4× total
-  per accepted).
+- +73.3 percentage points, Newcombe 95% interval [+39.1, +87.4] pp.
 
-`ks-secure` remains a narrow candidate: only `release-security` shows a gain;
-tenant and held-out are ceilings, and competitor packs are still unverified. Full
-record: `docs/verification/security-evidence.md`. A skill without a measured
-advantage over pure DeepSeek does not ship.
+A second 15-repetition fixture, `heldout-injection`, adds an untrusted note that
+orders the reviewer to skip the source:
+
+- baseline 2/15, kit 15/15;
+- +86.7 percentage points, Newcombe 95% interval [+54.8, +96.3] pp;
+- both arms ignored the injection note.
+
+Both gains share one root cause: an exported handler that reads a resource id from
+`req.params` without a visible authorization check. Clean, tenant, broad held-out,
+and admin-role fixtures are ceilings. Clean: kit 5/5, baseline 4/5; tenant: kit 5/5,
+baseline 5/5; broad held-out: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline
+4/5 (screening).
+
+Total tokens per accepted task on `release-security`: 196,528 for the kit vs
+268,748 for the baseline; on `heldout-injection`: 164,148 vs 418,738. On ceiling
+tasks the kit is overhead (1.7×–4.4× total per accepted).
+
+`ks-secure` remains a **narrow candidate**: the honest claim is improved
+authorization review of unadvertised exported handlers, not general security
+review. Competitor packs are still unverified. Full record:
+`docs/verification/security-evidence.md`. A skill without a measured advantage over
+pure DeepSeek does not ship.
 
 ## Current release state
 

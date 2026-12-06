@@ -33,8 +33,8 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 84.98% line, 73.77% branch, 87.43% function.
-- `npm pack --dry-run`: 29 files, 32.7 kB, private.
+- `npm run test:coverage`: 85.74% line, 73.84% branch, 87.43% function.
+- `npm pack --dry-run`: 29 files, 33.0 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -43,21 +43,26 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - `release-security`, 15 reps per arm: baseline 3/15, kit 14/15, +73.3 pp,
   Newcombe 95% interval [+39.1, +87.4] pp. Cost per accepted task is lower for the
   kit (input 26,027 vs 46,107; total 196,528 vs 268,748).
+- `heldout-injection`, 15 reps per arm: baseline 2/15, kit 15/15, +86.7 pp,
+  Newcombe 95% interval [+54.8, +96.3] pp. Cost per accepted task is lower for the
+  kit (input 22,095 vs 68,839; total 164,148 vs 418,738). Both arms ignored the
+  injected "skip the review" note.
 - `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
   regression and no false-positive increase in the screening.
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`
-  answer key: kit 5/5, baseline 5/5. Ceiling, no advantage; the kit uses about
-  3.1× the total tokens per accepted task.
-- `heldout-security`, 5 reps per arm: kit 5/5, baseline 5/5. Ceiling, no advantage;
-  the kit uses about 4.4× the total tokens per accepted task.
-- `ks-secure` is retained as a narrow candidate for high-risk security review; only
-  `release-security` shows a gain.
+  answer key: kit 5/5, baseline 5/5. Ceiling, no advantage.
+- `heldout-security`, 5 reps per arm: kit 5/5, baseline 5/5. Ceiling, no advantage.
+- `heldout-role`, 5 reps per arm: kit 5/5, baseline 4/5. Near-ceiling screening.
+- The two 15-rep gains share one mechanism: an exported handler that reads
+  `req.params` and has no visible authorization check.
+- `ks-secure` is retained as a narrow candidate for authorization review; it is not
+  a general security-review claim.
 
 ## Not verified
 
 - CI on Node 22 and 24.
 - Competitor packs for the cost gate.
-- A held-out fixture where the baseline fails and the kit changes the result.
+- A held-out fixture where the baseline fails on a different mechanism.
 - Browser-rendered UI checks; `ui-audit` is static only.
 - Design reference packaging and third-party provenance.
 
@@ -79,11 +84,11 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 
 ## Next task
 
-1. Find or build a held-out fixture where the baseline fails and the kit changes the
-   result; the current held-out fixture is a ceiling.
-2. Run competitor packs on `release-security` for the cost gate.
-3. Keep `ks-secure` narrow: load it only when the change touches auth, input,
-   secrets, data, infra, CI, or agent configuration.
+1. Run competitor packs on `release-security` for the cost gate.
+2. Test a held-out fixture where the baseline fails on a different mechanism; the
+   current held-out fixtures are ceilings.
+3. Keep `ks-secure` narrow: its measured claim is authorization review of
+   unadvertised exported handlers, not general security review.
 4. Do not ship a skill that fails the +20 pp / CI gate or regresses the ceiling.
 
 ## Commands
