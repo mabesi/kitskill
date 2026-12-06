@@ -1,39 +1,13 @@
 {
   "name": "kitskill",
   "version": "0.2.2",
-  "description": "Kit Skill — lightweight engineering skills that make AI coding agents think before they type.",
+  "private": true,
+  "description": "Kit Skill — a single, lean skill package for solo developers and small teams. Rebuild in progress.",
   "author": "Plinio Mabesi",
   "license": "MIT",
   "type": "module",
-  "bin": {
-    "kitskill": "bin/cli.mjs"
-  },
-  "files": [
-    "bin/",
-    "lib/",
-    "templates/",
-    "README.md",
-    "LICENSE",
-    "THIRD-PARTY-NOTICES.md",
-    "logo.png",
-    "logohead.png",
-    "banner.jpeg"
-  ],
   "engines": {
     "node": ">=22"
-  },
-  "scripts": {
-    "test": "node --test \"tests/*.test.mjs\"",
-    "tokens": "node scripts/measure-tokens.mjs",
-    "tokens:append": "node scripts/measure-tokens.mjs --append --if-changed",
-    "tokens:chart": "node scripts/plot-tokens.mjs",
-    "audit:context": "node scripts/audit-context.mjs",
-    "eval": "node evals/run.mjs",
-    "eval:report": "node evals/run.mjs report",
-    "eval:screen": "node evals/run-screen-decisions.mjs",
-    "eval:screen:report": "node evals/report-screen-decisions.mjs",
-    "eval:compare": "node scripts/compare-evals.mjs",
-    "eval:behavior": "node evals/run-behavior-probe.mjs"
   },
   "keywords": [
     "ai-agents",

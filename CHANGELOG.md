@@ -28,6 +28,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cost experiment: 8 fixtures × 2 arms × 3 reps, 48/48 pass; the kit uses
   1.11×–3.80× the input and 1.78×–4.03× the total tokens. No quality difference.
 
+## [Unreleased]
+
+### Changed
+
+- Repository reset for the `kitskill` rebuild. The previous implementation and local
+  evaluation artifacts were removed; the old tree is preserved in the local branch
+  `archive/pre-rebuild-2026-12-06`.
+- New specification and references live in `specs/` (local reference material).
+- `package.json` is private in this rebuild tree; published npm remains `0.2.2`.
+- Graphify/graph client removed; no measured gain.
+
 ## [0.2.2] - 2026-12-05
 
 Documentation and evidence update; no runtime change.

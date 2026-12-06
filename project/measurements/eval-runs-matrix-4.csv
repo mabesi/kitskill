@@ -1,3 +1,0 @@
-fixture,agent,runs,completed,timeouts,pass_rate,checks_rate,median_input,median_output,median_cache_read,median_cache_write,median_tools
-ui-settings,baseline,3,3,0,1.000,1.000,86848,8748,403840,0,6
-ui-settings,kit,3,3,0,1.000,1.000,137102,15498,994816,0,17

@@ -2,8 +2,9 @@
 
 ## Supported versions
 
-The project has not published a release yet. Once releases begin, the latest
-minor line will receive security fixes.
+The published npm line is `0.2.2`. The current tree is a rebuild scaffold and is
+not publishable (`package.json` is private). Once the rebuild ships, the latest minor
+line will receive security fixes.
 
 ## Reporting a vulnerability
 

@@ -20,11 +20,9 @@ jobs:
         with:
           node-version: 24
 
-      - name: Test suite
-        run: npm test
-
-      - name: Token footprint
-        run: npm run tokens
-
-      - name: Package contents
-        run: npm pack --dry-run
+      - name: Scaffold check
+        run: |
+          test -f package.json
+          test -f README.md
+          test -f LICENSE
+          test -f SECURITY.md
