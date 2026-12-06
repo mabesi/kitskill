@@ -2595,3 +2595,28 @@ Record: `project/measurements/false-done-deepseek-2026-12-05.jsonl`; analysis:
 on other models or tasks; it shows the `false-done` gain is not cross-model.
 
 **Status:** measured; claim narrowed.
+
+## D-129 — 2026-12-05 — Security gain replicates on a second model
+
+**Decision:** state the `release-security` result as cross-model: `glm-5.3-flash` and
+`deepseek-v4.1-flash`. Keep the claim scoped to this fixture and note the remaining
+misses.
+
+**Reason:** unlike `false-done`, the security fixture is not at ceiling on the second
+model. The bare model still misses the server-side authorization check; the kit
+raises it from 1/15 to 11/15. The effect is not a one-model artifact.
+
+**Scope:** measurement record, README "Security review", `docs/evaluation.md`,
+roadmap evidence, `CHANGELOG.md` under Unreleased, and the site security card. No code
+change.
+
+**Evidence:** `deepseek-v4.1-flash`, `release-security`, 15 reps per arm: baseline
+1/15, kit 11/15; one-sided Fisher p = 2.42 × 10⁻⁴. `missing-authz` 1/15 → 11/15;
+median input 8,654 vs 23,176; cost per accepted task 129,810 vs 31,604. Record:
+`project/measurements/release-security-deepseek-2026-12-05.jsonl`; analysis appended
+to `project/release-security-large-sample-2026-12-05.md`.
+
+**Risk:** one fixture, two models; the kit still misses 4/15 on the second model. Do
+not generalize to other security surfaces or call it complete coverage.
+
+**Status:** measured; claim extended across two models.

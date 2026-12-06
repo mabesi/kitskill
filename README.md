@@ -70,8 +70,9 @@ tests, code review, or human judgment.
   does not beat the bare model, and the kit costs about 2.7× per accepted task.
 - **Security review:** on the release fixture, the kit reports the missing
   authorization check the baseline misses (`missing-authz` 3/15 → 15/15; overall
-  14/15 vs 3/15, p = 5.79 × 10⁻⁵). One run still reports a guarded comparison as a
-  low-severity finding, so the claim is not "no false positives".
+  14/15 vs 3/15, p = 5.79 × 10⁻⁵; on `deepseek-v4.1-flash`, 11/15 vs 1/15,
+  p = 2.42 × 10⁻⁴). One run still reports a guarded comparison as a low-severity
+  finding, so the claim is not "no false positives".
 - **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
   comparable to SuperPowers. On the `release-security` sample the kit has the highest
   pass rate and the lowest cost per accepted task, but the pass-rate advantage over

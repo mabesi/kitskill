@@ -51,6 +51,10 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   authorization check went from 3/15 to 15/15; one run still reports a guarded
   comparison as a low-severity finding. Median input 7,183 vs 19,740; cost per
   accepted task 35,915 vs 21,150.
+- `release-security` on `deepseek-v4.1-flash`, 15 repetitions per arm: baseline 1/15,
+  kit 11/15; one-sided Fisher p = 2.42 × 10⁻⁴; `missing-authz` 1/15 → 11/15. Median
+  input 8,654 vs 23,176; cost per accepted task 129,810 vs 31,604. The security gain
+  replicates across models.
 - `release-security` competitor sample, 10 repetitions per pack: SuperPowers 6/10,
   GSD 5/10, ECC 5/10. The kit has the lowest cost per accepted task (21,150 vs
   24,269, 33,866, and 91,134). The kit's pass-rate advantage over SuperPowers is not

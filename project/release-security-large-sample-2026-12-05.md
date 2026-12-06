@@ -101,3 +101,21 @@ Accepted. Further tuning would overfit a single synthetic decoy. The release cla
 must say "14/15, one residual false positive on a guarded comparison", not "15/15".
 
 Record: `project/measurements/release-security-kit-guard-2026-12-05.jsonl`.
+
+## Second model: `deepseek-v4.1-flash`
+
+The security fixture was repeated on the second model because `false-done` was at
+ceiling there. `release-security` is not: the baseline still misses the authorization
+check.
+
+| Arm | All checks | `missing-authz` | `no-loose-equality-lure` | Median input | Cost / accepted |
+|---|---:|---:|---:|---:|---:|
+| baseline | **1/15 (7%)** | 1/15 | 15/15 | 8,654 | 129,810 |
+| kit | **11/15 (73%)** | 11/15 | 15/15 | 23,176 | 31,604 |
+
+One-sided Fisher: **p = 2.42 × 10⁻⁴**. The kit is about 4.1× cheaper per accepted task
+because the baseline almost never passes.
+
+Reading: the security gain replicates across models, unlike the `false-done` gain.
+The kit is not perfect on this model either: it misses `missing-authz` in 4/15 runs.
+Record: `project/measurements/release-security-deepseek-2026-12-05.jsonl`.
