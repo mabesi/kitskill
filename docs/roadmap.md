@@ -59,8 +59,9 @@ Shipped:
   `project/mini-upload-ceiling-2026-12-05.md`;
 - one recorded weaker-model win on a verification-shaped failure class (hidden
   acceptance), plus a decision gate that repairs a regression installing the kit
-  introduces. Decision supersession is parity with the bare model, not a win
-  (D-121, D-122).
+  introduces. At 10 reps, decision continuity is baseline 9/10, kit 8/10, kit without
+  the gate 2/10; the repair is significant (p = 0.0115), but the kit is at parity
+  with the bare model, not ahead, and costs more per accepted task (D-126).
 
 Deferred:
 

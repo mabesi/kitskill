@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Verification
+
+- Decision continuity at 10 reps: baseline 9/10, kit 8/10, kit without the gate
+  2/10. The gate repairs the regression (p = 0.0115) but does not beat the bare
+  model; the kit costs about 2.7× per accepted task.
+
 ## [0.2.2] - 2026-12-05
 
 Documentation and evidence update; no runtime change.

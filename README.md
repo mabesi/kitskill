@@ -65,6 +65,9 @@ tests, code review, or human judgment.
   7/15 between batches; the direction held, the effect size is uncertain. The kit is
   not perfect: it missed idempotency in 3/15 runs. The decision gate does not beat
   the bare model; it repairs a regression that installing the kit introduces.
+- **Decision continuity:** on the decision fixture at 10 reps, baseline 9/10 and kit
+  8/10; kit without the gate 2/10. The gate repairs the regression (p = 0.012) but
+  does not beat the bare model, and the kit costs about 2.7× per accepted task.
 - **Security review:** on the release fixture, the kit reports the missing
   authorization check the baseline misses (`missing-authz` 3/15 → 15/15; overall
   14/15 vs 3/15, p = 5.79 × 10⁻⁵). One run still reports a guarded comparison as a

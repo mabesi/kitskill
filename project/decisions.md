@@ -2519,3 +2519,29 @@ well-specified task; a subtler security implementation could differ. Do not conv
 either result into a universal claim.
 
 **Status:** measured; claims adjusted.
+
+## D-126 — 2026-12-05 — Decision gate at 10 reps: repair confirmed, no baseline win
+
+**Decision:** keep the claim that the decision gate repairs a regression introduced by
+the kit. Do not claim a decision-quality improvement over the bare model, and report
+the cost premium.
+
+**Reason:** the 10-rep sample confirms the shape seen with 3 reps. The gate-off kit
+falls to 2/10; the gate restores 8/10; the baseline is 9/10. The gate repair is
+significant, the baseline-vs-kit difference is not, and the kit costs more.
+
+**Scope:** measurement record, README "What is measured", `docs/evaluation.md`,
+roadmap evidence, and `CHANGELOG.md` under Unreleased. No code change.
+
+**Evidence:** `glm-5.3-flash`, `continuity-decision`, 10 reps per arm, three sessions
+each: baseline 9/10, kit + gate 8/10, kit without gate 2/10. Gate vs no-gate p = 0.0115;
+baseline vs gate p = 0.50; baseline vs no-gate p = 0.0027. Median input 13,173 / 31,171
+/ 30,020; cost per accepted task 14,637 / 38,964 / 150,100. Record:
+`project/measurements/continuity-decision-10rep-2026-12-05.jsonl`; analysis:
+`project/continuity-decision-10rep-2026-12-05.md`.
+
+**Risk:** one fixture, one model, one day. The baseline is already strong (9/10), so
+the ceiling limits how much a repair can show. The fixture covers one decision shape
+(currency scope).
+
+**Status:** measured; claim confirmed and bounded.

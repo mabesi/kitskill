@@ -52,9 +52,11 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   GSD 5/10, ECC 5/10. The kit has the lowest cost per accepted task (21,150 vs
   24,269, 33,866, and 91,134). The kit's pass-rate advantage over SuperPowers is not
   significant at this size (p = 0.064); its advantage over ECC and GSD is (p = 0.023).
-- Continuity and decision supersession, same model, three scenarios: baseline 8/9,
-  kit 8/9. The decision gate repairs a regression that installing the kit
-  introduces; it is not a baseline advantage.
+- Continuity/decision: a three-scenario, 3-rep sample had baseline 8/9 and kit 8/9.
+  On the decision fixture at 10 reps: baseline 9/10, kit 8/10, kit without the gate
+  2/10. Gate repair p = 0.0115; baseline vs kit p = 0.50. Cost per accepted task
+  14,637 vs 38,964; without the gate 150,100. The gate repairs a kit-introduced
+  regression; it is not a baseline advantage.
 - Competitor matrix, three repetitions per cell: strong-model functional parity;
   on the weaker model the kit has the lowest cost per accepted task among the packs
   tested.
