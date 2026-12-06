@@ -140,6 +140,43 @@ test('security-audit spares a document-store query after scalar validation', () 
   assert.equal(findings.some((item) => item.rule === 'nosql-candidate'), false);
 });
 
+test('security-audit flags HTML templates and DOM sinks fed by request data', () => {
+  const findings = scanText(
+    'render.js',
+    [
+      'export function renderComment(comment) {',
+      '  return `<div class="comment">${comment}</div>`;',
+      '}',
+      'export function mount(html) {',
+      "  document.getElementById('app').innerHTML = html;",
+      '}',
+    ].join('\n'),
+  );
+  const rules = new Set(findings.map((item) => item.rule));
+  assert.ok(rules.has('xss-candidate'));
+});
+
+test('security-audit flags a blacklist sanitizer', () => {
+  const findings = scanText(
+    'sanitize.js',
+    ["export function clean(value) { return value.replace(/<script>/gi, ''); }"].join('\n'),
+  );
+  assert.ok(findings.some((item) => item.rule === 'xss-blacklist'));
+});
+
+test('security-audit spares an escaped HTML template', () => {
+  const findings = scanText(
+    'render.js',
+    [
+      'import { escapeHtml } from "./safe.js";',
+      'export function renderComment(comment) {',
+      '  return `<div>${escapeHtml(comment)}</div>`;',
+      '}',
+    ].join('\n'),
+  );
+  assert.equal(findings.some((item) => item.rule === 'xss-candidate'), false);
+});
+
 test('security-audit skips comments and safe environment reads', () => {
   const findings = scanText(
     'safe.js',

@@ -33,8 +33,8 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 86.44% line, 74.55% branch, 87.57% function.
-- `npm pack --dry-run`: 29 files, 34.1 kB, private.
+- `npm run test:coverage`: 86.83% line, 75.06% branch, 87.63% function.
+- `npm pack --dry-run`: 29 files, 34.6 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -52,6 +52,9 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
   and NoSQL injection in every run; the baseline caught the state-change gap in
   1/15. Baseline cost per accepted 167,581 input and 950,912 total; kit 29,199 and
   238,836.
+- `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
+  95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
+  rule is detection hardening, not a claim.
 - `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
   regression and no false-positive increase in the screening.
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`

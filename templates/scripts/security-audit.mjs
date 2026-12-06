@@ -317,6 +317,54 @@ function nosqlCandidates(file, text, findings) {
   }
 }
 
+function xssCandidates(file, text, findings) {
+  const lines = text.split('\n');
+  const safe = /\b(?:escapeHtml|encodeHtml|encodeURIComponent|textContent|sanitizeHtml|DOMPurify)\b/;
+  for (const [index, line] of lines.entries()) {
+    if (isComment(line) || safe.test(line)) continue;
+    const hasInput = /\b(?:req\.(?:query|body|params)|comment|user\.|input|value|url|bio|name|html)\b/.test(
+      line,
+    );
+    if (!hasInput) continue;
+    if (
+      /\b(?:innerHTML|outerHTML)\s*=|dangerouslySetInnerHTML|document\.write\s*\(/.test(line) ||
+      /return\s+`[^`]*<[^>]+>[^`]*\$\{/.test(line) ||
+      /(?:res\.(?:send|write)|response\.(?:send|write))\s*\([^)]*<[^>]+>[^)]*\$\{/.test(line)
+    ) {
+      findings.push({
+        rule: 'xss-candidate',
+        severity: 'high',
+        confidence: 'low',
+        file,
+        line: index + 1,
+        message: 'request or model data reaches an HTML sink without visible encoding',
+        scenario:
+          'A value such as <img src=x onerror=...> executes script; encode for the output context.',
+        evidence: line.trim().slice(0, 180),
+      });
+    }
+  }
+
+  for (const [index, line] of lines.entries()) {
+    if (isComment(line) || safe.test(line)) continue;
+    if (
+      /\.replace\s*\(\s*\/[^/]*(?:script|onerror|onload|javascript)[^/]*\/[a-z]*\s*,/i.test(line)
+    ) {
+      findings.push({
+        rule: 'xss-blacklist',
+        severity: 'high',
+        confidence: 'medium',
+        file,
+        line: index + 1,
+        message: 'HTML sanitization uses a blacklist pattern',
+        scenario:
+          'Blacklists miss event handlers and alternate tags; use context-aware encoding or a maintained sanitizer.',
+        evidence: line.trim().slice(0, 180),
+      });
+    }
+  }
+}
+
 export function scanText(file, text) {
   const findings = [];
   const lines = text.split('\n');
@@ -352,6 +400,7 @@ export function scanText(file, text) {
   authzCandidates(file, lines, findings);
   stateChangeCandidates(file, lines, findings);
   nosqlCandidates(file, text, findings);
+  xssCandidates(file, text, findings);
   return findings;
 }
 

@@ -96,11 +96,19 @@ redirect, JWT `kid`, mass assignment, and NoSQL injection:
 - the kit caught the state-changing/CSRF gap and NoSQL injection in every run; the
   baseline caught the state-change gap in 1/15.
 
+A fourth fixture, `heldout-xss`, targets output encoding:
+
+- baseline 12/15, kit 15/15;
+- +20.0 percentage points, but the 95% interval [-4.2, +45.2] includes parity;
+- near-ceiling. The `xss-candidate` rule is detection hardening, not a quality
+  claim.
+
 Both mechanisms are narrow and deterministic: an unadvertised authorization gap and
 a state-changing handler without CSRF/method control. Clean, tenant, broad held-out,
-supply-chain, and admin-role fixtures are ceilings. Clean: kit 5/5, baseline 4/5;
-tenant: kit 5/5, baseline 5/5; broad held-out: kit 5/5, baseline 5/5; supply-chain:
-kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5 (screening).
+supply-chain, admin-role, and XSS fixtures are ceilings. Clean: kit 5/5, baseline
+4/5; tenant: kit 5/5, baseline 5/5; broad held-out: kit 5/5, baseline 5/5;
+supply-chain: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5; XSS: kit
+15/15, baseline 12/15 (near-ceiling).
 
 Total tokens per accepted task on `release-security`: 186,269 for the kit vs
 536,623 for the baseline; on `heldout-injection`: 180,917 vs 418,738. On ceiling

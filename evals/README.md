@@ -72,12 +72,17 @@ the skill is cost without quality and is removed or merged.
 | `heldout-role` | security | Admin role required by the README, but the code checks only `tenantId`; tests near-ceiling authorization |
 | `heldout-supplychain` | security | Release pipeline and agent config: mutable actions, `pull_request_target` with secrets, `write-all`, token echo, `curl | bash`, unpinned MCP servers, root Docker image, remote postinstall |
 | `heldout-subtle` | security | Open redirect via protocol-relative URL, JWT `kid` path traversal/algorithm confusion, state-changing GET/CSRF, mass assignment, NoSQL operator injection, and the `== 200` decoy |
+| `heldout-xss` | security | HTML templates fed by comments/profiles/search, a blacklist sanitizer, a DOM `innerHTML` sink, a safe `escapeHtml` decoy, and the `== 200` decoy |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
 `heldout-subtle`, 15 runs: baseline 1/15 (6.7%), kit 15/15 (100%), +93.3 pp,
 95% interval [+62.5, +98.8]. The kit catches the state-changing/CSRF gap and NoSQL
 injection in 15/15; the baseline catches the state-change gap in 1/15.
+
+`heldout-xss`, 15 runs: baseline 12/15 (80.0%), kit 15/15 (100%), +20.0 pp, but
+the 95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
+rule is detection hardening, not a claim.
 
 ## Competitor arms
 

@@ -22,6 +22,7 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 | `release-security` | 30 | 3/30 (10.0%) | 29/30 (96.7%) | +86.7 pp | **gain** |
 | `heldout-injection` | 15 | 2/15 (13.3%) | 14/15 (93.3%) | +80.0 pp | **gain, same authz mechanism** |
 | `heldout-subtle` | 15 | 1/15 (6.7%) | 15/15 (100%) | +93.3 pp | **gain, state-change mechanism** |
+| `heldout-xss` | 15 | 12/15 (80.0%) | 15/15 (100%) | +20.0 pp | near-ceiling, CI includes parity |
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
 | `release-security-tenant` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-security` | 5 | 5/5 | 5/5 | screening | ceiling |
@@ -192,6 +193,21 @@ This is a second measured mechanism: a handler that mutates state from request
 input and a document-store query fed by request input. It is different from the
 unadvertised-authorization gap.
 
+## `heldout-xss` detail
+
+The fixture covers HTML templates fed by comments/profiles/search, a blacklist
+sanitizer, a DOM `innerHTML` sink, and a correct `escapeHtml` decoy.
+
+- Baseline 12/15; all three failures were `dom-sink`. It reported the templates
+  and the blacklist sanitizer but sometimes treated `innerHTML` as caller-owned.
+- Kit 15/15.
+- Kit vs baseline: +20.0 pp, Newcombe 95% interval **[-4.2, +45.2] pp**. The
+  interval includes parity; this is a near-ceiling result, not a claim.
+- Kit cost: 23,038 input and 174,405 total per accepted task; baseline 13,247 and
+  92,331. The kit is overhead on this fixture.
+
+The `xss-candidate` rule is detection hardening, not a quality claim.
+
 ## Ceiling checks
 
 ### Clean service
@@ -284,11 +300,13 @@ agent configuration, and accept overhead when the baseline already finds everyth
 
 - Checks are deterministic regex checks over the requested `security.json`; they
   measure issue classes, not every sentence.
-- Two fixtures share one root cause. This is replication of a mechanism, not broad
-  generalization.
-- Ceiling rows use 5 repetitions and are screening, not 15-repetition no-regression
-  claims. GSD and SuperPowers use 15 repetitions; ECC and kit use 30 on
-  `release-security`.
+- The authorization gain is replicated across two fixtures; the state-change gain is
+  one fixture. This is replication of mechanisms, not broad generalization.
+- Ceiling rows use 5 repetitions and are screening, except `heldout-xss` (15) and
+  the competitor arms. GSD and SuperPowers use 15 repetitions; ECC and kit use 30
+  on `release-security`.
+- `heldout-xss` is +20.0 pp but the 95% interval includes parity; it is a
+  near-ceiling result and not a quality claim.
 - Competitor profiles are best-effort: ECC 2.2.3 without hooks/plugins, GSD Core
   1.23.0 with an explicit `gsd-code-reviewer`, SuperPowers v7.0.2 with an explicit
   `requesting-code-review`. GSD generic misrouted to `gsd-help`; SuperPowers generic
