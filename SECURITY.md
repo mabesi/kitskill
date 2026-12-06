@@ -2,9 +2,9 @@
 
 ## Supported versions
 
-The published npm line is `0.2.2`. The current tree is a rebuild scaffold and is
-not publishable (`package.json` is private). Once the rebuild ships, the latest minor
-line will receive security fixes.
+The published npm line is `0.2.2`. The current tree is a private rebuild
+(`0.3.0-alpha.0`) and is not publishable (`package.json` is private). Once the
+rebuild ships, the latest minor line will receive security fixes.
 
 ## Reporting a vulnerability
 
@@ -42,5 +42,5 @@ Report runtime-level vulnerabilities to the runtime vendor.
   enforceable layer.
 - Zero third-party dependencies removes transitive dependency risk. It does not
   eliminate vulnerabilities in this project or in the npm distribution chain.
-- Reference snapshots under `examples/` are third-party code. They are not
+- Reference snapshots under `specs/references/` are local material. They are not
   executed by kitskill and are excluded from the published package.

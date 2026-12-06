@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+> Rebuild note: the entries below describe the archived implementation and its
+> measurements. They are historical evidence, not claims for the rebuilt package.
+> The rebuild starts at `0.3.0-alpha.0` and has no skill quality claim yet.
+
 ### Verification
 
 - Decision continuity at 10 reps: baseline 9/10, kit 8/10, kit without the gate

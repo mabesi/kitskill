@@ -1,83 +1,89 @@
 # Handoff — kitskill rebuild
 
-Use este arquivo ao abrir uma nova sessão sem o contexto anterior.
+Use this file when opening a new session without the previous context.
 
-## Estado atual
+## Current state
 
-- Working tree: scaffold do rebuild, sem `bin/`, `lib/`, `templates/`, `tests/`,
-  `evals/`, `docs/` ou `project/`.
-- Commit local: `b8812c6 refactor!: reset repository for kitskill rebuild`.
-- `main` está **1 commit à frente** de `origin/main`; não foi feito push.
-- Estado antigo preservado na branch local `archive/pre-rebuild-2026-12-06`
-  (`453ae33`).
-- npm publicado: `kitskill@0.2.2`; o `package.json` atual é **private**.
-- `specs/` é material local (gitignored): especificação + 28 arquivos de referência.
-- Graphify e `graph-client` foram removidos; não reintroduzir sem ganho medido.
+- Working tree: **M1 core implemented, uncommitted.**
+- `main` is **2 commits ahead** of `origin/main`: `b8812c6` (reset) and
+  `ddcf44a` (handoff). No push was made.
+- Local Node: `v26.13.0`. CI matrix targets Node 22 and 24; that matrix was not
+  executed locally.
+- Package: `kitskill@0.3.0-alpha.0`, private, no dependencies, no publish.
+- Skills: **none shipped.** No quality claim exists for the rebuild.
+- The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
+- `specs/` is local and gitignored; `specs/SHA256SUMS` now records 28 files.
 
-## Leia primeiro
-
-1. `AGENTS.md` — contrato do rebuild.
-2. `specs/kitskill.md` — especificação do produto.
-3. `specs/references/README.md` — índice das referências.
-4. `specs/references/quality-evidence.md` — o que foi verificado e o que não claimar.
-5. `specs/references/design/` — referências de design que a skill precisa carregar.
-
-## Prompt para a nova sessão
-
-Copie e cole:
+## What exists
 
 ```text
-Estamos reconstruindo o kitskill do zero. Leia AGENTS.md, HANDOFF.md,
-specs/kitskill.md, specs/references/README.md e
-specs/references/quality-evidence.md antes de propor qualquer coisa.
-
-Não escreva código ainda. Primeiro:
-1. confirme o estado atual do repositório;
-2. liste contradições, riscos e decisões abertas na especificação;
-3. proponha o plano do M1 (router, instalador, memória, verify e scripts
-   determinísticos) com critérios de aceitação e testes;
-4. espere aprovação antes de implementar.
-
-Regras: baseline é DeepSeek puro; nenhuma skill entra sem fixture e evidência;
-custo é tokens contra packs, não dólares; sem grafo; sem telemetria; não publicar
-nem fazer push sem aprovação explícita.
+bin/kitskill.mjs
+lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, tokens
+templates/core/      router, state, project memory, ADR, lessons
+templates/scripts/   shrink-output, review-packet, verify, ui-audit,
+                     security-audit, scope-guard
+tests/               109 tests, Node built-in runner
+evals/               protocol and DeepSeek pin; harness not built
+docs/verification/   M1 evidence and acceptance mapping
 ```
 
-## Primeira tarefa recomendada
+## Verified
 
-Revisar a especificação, não implementar. O agente deve:
+- `npm test`: 109 passed.
+- `npm run test:coverage`: 90.64% line, 75.30% branch, 94.87% function.
+- `npm pack --dry-run`: 26 files, 25.8 kB, private.
+- Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
+  cap 900, not a provider tokenizer).
+- `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
+  exits 2.
+- `specs/SHA256SUMS` verifies with `sha256sum -c`.
 
-- apontar onde a spec está ambígua ou contraditória;
-- confirmar quais skills entram no primeiro release;
-- propor fixtures mínimos por skill;
-- propor o M1 com arquivos, testes e comandos.
+## Not verified
 
-## O que está pronto
+- CI on Node 22 and 24.
+- Any model evaluation or skill quality claim.
+- Browser-rendered UI checks; `ui-audit` is static only.
+- Design reference packaging and third-party provenance.
 
-- Especificação completa.
-- Referências por assunto, incluindo design.
-- Evidência histórica e lições.
-- Protocolo do piloto individual.
-- Scaffold npm/GitHub (README, AGENTS, LICENSE, SECURITY, CONTRIBUTING, workflows,
-  imagens).
+## Removed
 
-## O que não existe
+- `publish-skillrunner.yml` and `publish-skilltool.yml` were removed because
+  `packages/skillrunner` and `packages/skilltool` no longer exist. `publish.yml`
+  remains for the rebuilt package.
 
-- Código, testes, fixtures, CLI, instalador, skills.
-- Documentação de produto nova.
-- Pacote npm do rebuild.
+## Read first
 
-## Decisões pendentes
+1. `AGENTS.md` — rebuild contract.
+2. `specs/kitskill.md` — product specification.
+3. `specs/references/README.md` — reference index.
+4. `specs/references/quality-evidence.md` — what the old evidence does and does not
+   prove.
+5. `docs/verification/M1.md` — what was actually run.
 
-- Versionar `specs/` no GitHub ou manter local.
-- Pin exato do DeepSeek para os experimentos.
-- Quais skills entram no primeiro release; todas precisam de evidência.
-- Primeira frente de fixture: review, API, contexto ou design.
-- Auditor de segurança determinístico: próprio ou externo.
+## Next task
 
-## Cuidados
+1. Build the minimal evaluation harness in `evals/`.
+2. Re-run `release-security` against the pinned DeepSeek, 15 repetitions per arm.
+3. If the kit does not reach +20 percentage points with the confidence interval
+   excluding parity, `ks-secure` does not ship.
+4. Only after that, implement `ks-secure` with its fixture and record the result.
 
-- `specs/` não está no git. Faça backup ou versione antes de trocar de máquina.
-- Não delete a branch `archive/pre-rebuild-2026-12-06`.
-- Não publique o `package.json` private.
-- Não reintroduza uma skill sem fixture onde o DeepSeek puro falha.
+## Commands
+
+```bash
+npm test
+npm run test:coverage
+npm pack --dry-run
+node bin/kitskill.mjs init --target /tmp/kitskill-smoke --runtime opencode --dry-run
+node bin/kitskill.mjs init --target /tmp/kitskill-smoke --runtime opencode
+node bin/kitskill.mjs doctor --target /tmp/kitskill-smoke
+node bin/kitskill.mjs uninstall --target /tmp/kitskill-smoke
+```
+
+## Cautions
+
+- Do not delete `archive/pre-rebuild-2026-12-06`.
+- Do not publish the private package or push without explicit approval.
+- Do not cite historical quality numbers as rebuild claims.
+- Do not reintroduce a graph client without a measured gain.
+- Do not reintroduce a skill without a fixture where pure DeepSeek fails.

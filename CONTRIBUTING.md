@@ -1,7 +1,8 @@
 # Contributing to kitskill
 
-The project is in a clean rebuild. The most useful contribution right now is
-specification and reference review, not code.
+The project is in a clean rebuild. The M1 core exists; skills wait for measured
+evidence. The most useful contribution right now is a fixture where pure DeepSeek
+fails, followed by a spec-backed implementation change.
 
 ## Read first
 

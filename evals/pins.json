@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "provider": "opencode-go",
+    "model": "deepseek-v4.1-flash",
+    "pinnedAt": "2026-12-06",
+    "notes": "Rebuild baseline. Re-record the date and provider if the backing build changes. Do not inherit claims from the archived implementation."
+  },
+  "protocol": {
+    "claimReps": 15,
+    "screenReps": 5,
+    "costReps": 10,
+    "arms": ["baseline", "kit"],
+    "design": "paired, alternating order",
+    "unit": "tokens per accepted task",
+    "qualityGate": "absolute +20 percentage points with a 95% confidence interval excluding parity",
+    "costGate": "pass rate at least the best pack and total tokens per accepted task at most 1.5x the best pack"
+  },
+  "claims": []
+}

@@ -1,13 +1,30 @@
 {
   "name": "kitskill",
-  "version": "0.2.2",
+  "version": "0.3.0-alpha.0",
   "private": true,
-  "description": "Kit Skill — a single, lean skill package for solo developers and small teams. Rebuild in progress.",
+  "description": "A single, lean skill package for solo developers and small teams. Rebuild in progress.",
   "author": "Plinio Mabesi",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
+  },
+  "bin": {
+    "kitskill": "./bin/kitskill.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "templates/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "doctor": "node bin/kitskill.mjs doctor"
   },
   "keywords": [
     "ai-agents",
