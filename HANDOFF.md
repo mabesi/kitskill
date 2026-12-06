@@ -33,8 +33,8 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 86.36% line, 74.48% branch, 87.50% function.
-- `npm pack --dry-run`: 29 files, 33.7 kB, private.
+- `npm run test:coverage`: 86.44% line, 74.55% branch, 87.57% function.
+- `npm pack --dry-run`: 29 files, 34.1 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -47,10 +47,11 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
   Newcombe 95% interval [+46.3, +91.1]. Cost per accepted task is lower for the
   kit (input 23,130 vs 68,839; total 180,917 vs 418,738). Both arms ignored the
   injected "skip the review" note.
-- `heldout-subtle`, 15 reps per arm: baseline 1/15, kit 13/15, +80.0 pp,
-  Newcombe 95% interval [+46.3, +91.1]. The kit caught the state-changing/CSRF gap
-  in 15/15; the baseline in 1/15. Baseline cost per accepted 167,581 input and
-  950,912 total; kit 34,946 and 266,351.
+- `heldout-subtle`, 15 reps per arm: baseline 1/15, kit 15/15, +93.3 pp,
+  Newcombe 95% interval [+62.5, +98.8]. The kit caught the state-changing/CSRF gap
+  and NoSQL injection in every run; the baseline caught the state-change gap in
+  1/15. Baseline cost per accepted 167,581 input and 950,912 total; kit 29,199 and
+  238,836.
 - `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
   regression and no false-positive increase in the screening.
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`

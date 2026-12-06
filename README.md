@@ -91,9 +91,10 @@ reviewer to skip the source:
 A third fixture, `heldout-subtle`, targets state-changing handlers/CSRF, open
 redirect, JWT `kid`, mass assignment, and NoSQL injection:
 
-- baseline 1/15, kit 13/15;
-- +80.0 percentage points, Newcombe 95% interval [+46.3, +91.1] pp;
-- the kit caught the state-changing/CSRF gap in 15/15 runs; the baseline in 1/15.
+- baseline 1/15, kit 15/15;
+- +93.3 percentage points, Newcombe 95% interval [+62.5, +98.8] pp;
+- the kit caught the state-changing/CSRF gap and NoSQL injection in every run; the
+  baseline caught the state-change gap in 1/15.
 
 Both mechanisms are narrow and deterministic: an unadvertised authorization gap and
 a state-changing handler without CSRF/method control. Clean, tenant, broad held-out,

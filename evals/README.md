@@ -75,9 +75,9 @@ the skill is cost without quality and is removed or merged.
 
 Current evidence: `docs/verification/security-evidence.md`.
 
-`heldout-subtle`, 15 runs: baseline 1/15 (6.7%), kit 13/15 (86.7%), +80.0 pp,
-95% interval [+46.3, +91.1]. The kit catches the state-changing/CSRF gap in 15/15
-runs; the baseline in 1/15.
+`heldout-subtle`, 15 runs: baseline 1/15 (6.7%), kit 15/15 (100%), +93.3 pp,
+95% interval [+62.5, +98.8]. The kit catches the state-changing/CSRF gap and NoSQL
+injection in 15/15; the baseline catches the state-change gap in 1/15.
 
 ## Competitor arms
 

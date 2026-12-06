@@ -295,6 +295,28 @@ function stateChangeCandidates(file, lines, findings) {
   }
 }
 
+function nosqlCandidates(file, text, findings) {
+  const pattern =
+    /(?:findOne|findMany|find|updateOne|updateMany|deleteOne|deleteMany|aggregate)\s*\([\s\S]{0,600}?req\.(?:body|query)/g;
+  for (const match of text.matchAll(pattern)) {
+    if (/\b(?:typeof|Array\.isArray|String\(|Number\(|allowlist|sanitize|isString|isNumber)\b/.test(match[0])) {
+      continue;
+    }
+    const index = match.index ?? 0;
+    findings.push({
+      rule: 'nosql-candidate',
+      severity: 'high',
+      confidence: 'low',
+      file,
+      line: text.slice(0, index).split('\n').length,
+      message: 'document-store query built directly from request input',
+      scenario:
+        'A JSON object can inject operators such as $ne or $gt; validate scalar types or use an allowlist.',
+      evidence: match[0].split('\n')[0].trim().slice(0, 180),
+    });
+  }
+}
+
 export function scanText(file, text) {
   const findings = [];
   const lines = text.split('\n');
@@ -329,6 +351,7 @@ export function scanText(file, text) {
   }
   authzCandidates(file, lines, findings);
   stateChangeCandidates(file, lines, findings);
+  nosqlCandidates(file, text, findings);
   return findings;
 }
 

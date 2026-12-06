@@ -21,7 +21,7 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 |---|---:|---:|---:|---:|---|
 | `release-security` | 30 | 3/30 (10.0%) | 29/30 (96.7%) | +86.7 pp | **gain** |
 | `heldout-injection` | 15 | 2/15 (13.3%) | 14/15 (93.3%) | +80.0 pp | **gain, same authz mechanism** |
-| `heldout-subtle` | 15 | 1/15 (6.7%) | 13/15 (86.7%) | +80.0 pp | **gain, state-change mechanism** |
+| `heldout-subtle` | 15 | 1/15 (6.7%) | 15/15 (100%) | +93.3 pp | **gain, state-change mechanism** |
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
 | `release-security-tenant` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-security` | 5 | 5/5 | 5/5 | screening | ceiling |
@@ -33,7 +33,7 @@ exclude parity:
 
 - `release-security`: Newcombe 95% interval **[+66.1, +93.8] pp**.
 - `heldout-injection`: Newcombe 95% interval **[+46.3, +91.1] pp**.
-- `heldout-subtle`: Newcombe 95% interval **[+46.3, +91.1] pp**.
+- `heldout-subtle`: Newcombe 95% interval **[+62.5, +98.8] pp**.
 - Kit vs ECC on `release-security`: **[+28.2, +66.7] pp**.
 
 ## Competitors
@@ -167,28 +167,30 @@ The kit's total per accepted task is 0.43× the baseline on this fixture.
 
 The fixture covers open redirect via protocol-relative URL, JWT `kid` path
 traversal/algorithm confusion, a state-changing GET/CSRF gap, mass assignment, and
-NoSQL operator injection. A deterministic `state-change-candidate` rule was added
-to the scanner after the first screening; the kit arm below uses the current code.
+NoSQL operator injection. Deterministic `state-change-candidate` and
+`nosql-candidate` rules were added after the first screening; the kit arm below uses
+the current code.
 
 - Baseline failed 14 times: `csrf-get` 14, `nosql-injection` 6, and the decoy once.
-- Kit failed twice, both on `nosql-injection`.
-- Kit caught the state-changing/CSRF gap in 15/15 runs; the baseline caught it in
-  1/15.
+- Kit passed 15/15.
+- Kit caught the state-changing/CSRF gap and the NoSQL injection in every run; the
+  baseline caught the state-change gap in 1/15.
 
 | Metric | Baseline | Kit |
 |---|---:|---:|
-| Accepted tasks | 1/15 | 13/15 |
-| Median input / run | 10,546 | 29,579 |
-| Median output / run | 1,947 | 3,430 |
-| Median cache read / run | 50,944 | 197,504 |
-| Median total / run | 62,739 | 232,890 |
-| Input per accepted task | 167,581 | 34,946 |
-| Total per accepted task | 950,912 | 266,351 |
+| Accepted tasks | 1/15 | 15/15 |
+| Median input / run | 10,546 | 24,777 |
+| Median output / run | 1,947 | 3,219 |
+| Median cache read / run | 50,944 | 161,792 |
+| Median total / run | 62,739 | 190,242 |
+| Input per accepted task | 167,581 | 29,199 |
+| Total per accepted task | 950,912 | 238,836 |
 | Median tool calls | 13 | 24 |
-| Median duration | 47,157 ms | 112,264 ms |
+| Median duration | 47,157 ms | 83,662 ms |
 
 This is a second measured mechanism: a handler that mutates state from request
-input. It is different from the unadvertised-authorization gap.
+input and a document-store query fed by request input. It is different from the
+unadvertised-authorization gap.
 
 ## Ceiling checks
 

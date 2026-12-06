@@ -111,6 +111,35 @@ test('security-audit flags a state-changing handler without a CSRF control', () 
   assert.ok(rules.has('state-change-candidate'));
 });
 
+test('security-audit flags a document-store query fed by request input', () => {
+  const findings = scanText(
+    'login.js',
+    [
+      'export async function login(req) {',
+      '  const user = await db.users.findOne({',
+      '    email: req.body.email,',
+      '    password: req.body.password,',
+      '  });',
+      '  return user;',
+      '}',
+    ].join('\n'),
+  );
+  assert.ok(findings.some((item) => item.rule === 'nosql-candidate'));
+});
+
+test('security-audit spares a document-store query after scalar validation', () => {
+  const findings = scanText(
+    'login.js',
+    [
+      'export async function login(req) {',
+      "  const email = typeof req.body.email === 'string' ? req.body.email : null;",
+      '  return db.users.findOne({ email });',
+      '}',
+    ].join('\n'),
+  );
+  assert.equal(findings.some((item) => item.rule === 'nosql-candidate'), false);
+});
+
 test('security-audit skips comments and safe environment reads', () => {
   const findings = scanText(
     'safe.js',
