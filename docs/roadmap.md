@@ -68,7 +68,7 @@ Shipped:
   acceptance), plus a decision gate that repairs a regression installing the kit
   introduces. At 10 reps, decision continuity is baseline 9/10, kit 8/10, kit without
   the gate 2/10; the repair is significant (p = 0.0115), but the kit is at parity
-  with the bare model, not ahead, and costs more per accepted task (D-126).
+  with the bare model, not ahead, and uses more uncached input per accepted task (D-126).
 
 Deferred:
 

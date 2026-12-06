@@ -75,7 +75,7 @@ tests, code review, or human judgment.
   14/15 vs 3/15, p = 5.79 × 10⁻⁵; on `deepseek-v4.1-flash`, 11/15 vs 1/15,
   p = 2.42 × 10⁻⁴). One run still reports a guarded comparison as a low-severity
   finding, so the claim is not "no false positives".
-- **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
+- **Against packs:** less uncached input than ECC and GSD on the recorded strong-model fixtures,
   comparable to SuperPowers. On the `release-security` sample the kit has the highest
   pass rate and the lowest uncached input per accepted task, but counting cache reads
   SuperPowers is lower (100,430 vs 137,721 total tokens per accepted). The pass-rate

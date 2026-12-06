@@ -35,7 +35,7 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 - `false-done`, weaker model (`glm-5.3-flash`), 15 kit reps and 30 baseline reps in
   two batches: baseline 9/30, kit 15/15, one-sided Fisher p = 3.79 × 10⁻⁶. Baseline
   varied from 2/15 to 7/15 between batches. Median input 9,176 vs 15,558; cost per
-  accepted task 30,585 vs 15,558 (kit about 2× cheaper).
+  accepted task 30,585 vs 15,558 (kit about 2× less uncached input).
 - `hidden-idempotency`, same model, 15 repetitions per arm: baseline 0/15, kit
   12/15, one-sided Fisher p = 5.26 × 10⁻⁶. The kit missed the second-call check in
   3/15 runs; median input 11,524, cost per accepted 14,405.
