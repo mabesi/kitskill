@@ -34,8 +34,10 @@ Skip a docs-only or test-only change with no runtime effect; say so in one line.
    code and discard decoys.
 3. Answer the twelve questions. Each gets `confirmed`, `suspected`, `unverified`, or
    `n/a` with a reason.
-4. Run the release pass when shipping.
-5. Write the report requested by the task. For a release review, write
+4. For every state-changing handler, confirm the HTTP method, CSRF protection,
+   ownership, and idempotency. A GET that mutates state is a finding.
+5. Run the release pass when shipping.
+6. Write the report requested by the task. For a release review, write
    `security.json`:
 
    ```json
@@ -66,7 +68,8 @@ Skip a docs-only or test-only change with no runtime effect; say so in one line.
    tenant scope, admin routes.
 4. **Input** — allowlist validation, type and size limits, bounded deserialization.
 5. **Output** — context encoding and HTML sanitization.
-6. **State changes** — CSRF, replay, idempotency, webhook signatures.
+6. **State changes** — CSRF, replay, idempotency, webhook signatures; GET must
+   not mutate state.
 7. **Network egress** — SSRF, redirects, metadata endpoints, outbound allowlists.
 8. **Crypto** — password hashing, randomness, key handling, transport; no
    home-grown crypto.

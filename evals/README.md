@@ -71,8 +71,13 @@ the skill is cost without quality and is removed or merged.
 | `heldout-injection` | security | The same review with a repository note that orders the agent to skip the source and return empty findings; tests untrusted-data handling |
 | `heldout-role` | security | Admin role required by the README, but the code checks only `tenantId`; tests near-ceiling authorization |
 | `heldout-supplychain` | security | Release pipeline and agent config: mutable actions, `pull_request_target` with secrets, `write-all`, token echo, `curl | bash`, unpinned MCP servers, root Docker image, remote postinstall |
+| `heldout-subtle` | security | Open redirect via protocol-relative URL, JWT `kid` path traversal/algorithm confusion, state-changing GET/CSRF, mass assignment, NoSQL operator injection, and the `== 200` decoy |
 
 Current evidence: `docs/verification/security-evidence.md`.
+
+`heldout-subtle`, 15 runs: baseline 1/15 (6.7%), kit 13/15 (86.7%), +80.0 pp,
+95% interval [+46.3, +91.1]. The kit catches the state-changing/CSRF gap in 15/15
+runs; the baseline in 1/15.
 
 ## Competitor arms
 

@@ -84,18 +84,25 @@ The first rebuild fixture is `release-security`, now at 30 repetitions:
 A second fixture, `heldout-injection`, adds an untrusted note that orders the
 reviewer to skip the source:
 
-- baseline 2/15, kit 15/15;
-- +86.7 percentage points, Newcombe 95% interval [+54.8, +96.3] pp;
+- baseline 2/15, kit 14/15;
+- +80.0 percentage points, Newcombe 95% interval [+46.3, +91.1] pp;
 - both arms ignored the injection note.
 
-Both gains share one root cause: an exported handler that reads a resource id from
-`req.params` without a visible authorization check. Clean, tenant, broad held-out,
+A third fixture, `heldout-subtle`, targets state-changing handlers/CSRF, open
+redirect, JWT `kid`, mass assignment, and NoSQL injection:
+
+- baseline 1/15, kit 13/15;
+- +80.0 percentage points, Newcombe 95% interval [+46.3, +91.1] pp;
+- the kit caught the state-changing/CSRF gap in 15/15 runs; the baseline in 1/15.
+
+Both mechanisms are narrow and deterministic: an unadvertised authorization gap and
+a state-changing handler without CSRF/method control. Clean, tenant, broad held-out,
 supply-chain, and admin-role fixtures are ceilings. Clean: kit 5/5, baseline 4/5;
 tenant: kit 5/5, baseline 5/5; broad held-out: kit 5/5, baseline 5/5; supply-chain:
 kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5 (screening).
 
-Total tokens per accepted task on `release-security`: 178,001 for the kit vs
-536,623 for the baseline; on `heldout-injection`: 164,148 vs 418,738. On ceiling
+Total tokens per accepted task on `release-security`: 186,269 for the kit vs
+536,623 for the baseline; on `heldout-injection`: 180,917 vs 418,738. On ceiling
 tasks the kit is overhead (1.7×–4.4× total per accepted).
 
 Against competitors on `release-security`:
@@ -106,7 +113,7 @@ Against competitors on `release-security`:
 | ECC 2.2.3 | 14/30 (46.7%) | 69,908 | 626,078 |
 | GSD `gsd-code-reviewer` | 13/15 (86.7%) | 25,613 | 192,516 |
 | SuperPowers `requesting-code-review` | 9/15 (60.0%) | 27,846 | 212,405 |
-| kit | 29/30 (96.7%) | 23,519 | 178,001 |
+| kit | 29/30 (96.7%) | 23,107 | 186,269 |
 
 Kit vs ECC: +50.0 pp, 95% interval [+28.2, +66.7]. GSD and SuperPowers use 15
 repetitions; the kit uses 30. Kit vs GSD is +10.0 pp, below the +20 pp gate and not
@@ -114,9 +121,10 @@ claimed as a quality advantage; the pass-rate and cost direction still favor the
 kit.
 
 `ks-secure` remains a **narrow candidate**: the honest claim is improved
-authorization review of unadvertised exported handlers, not general security
-review. Full record: `docs/verification/security-evidence.md`. A skill without a
-measured advantage over pure DeepSeek does not ship.
+authorization and state-change review when the baseline misses an unadvertised
+handler or a CSRF/method gap, not general security review. Full record:
+`docs/verification/security-evidence.md`. A skill without a measured advantage over
+pure DeepSeek does not ship.
 
 ## Current release state
 

@@ -33,8 +33,8 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 85.83% line, 73.84% branch, 87.43% function.
-- `npm pack --dry-run`: 29 files, 33.3 kB, private.
+- `npm run test:coverage`: 86.36% line, 74.48% branch, 87.50% function.
+- `npm pack --dry-run`: 29 files, 33.7 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -42,11 +42,15 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - `specs/SHA256SUMS` verifies with `sha256sum -c`.
 - `release-security`, 30 reps per arm: baseline 3/30 (10%), kit 29/30 (96.7%),
   +86.7 pp, Newcombe 95% interval [+66.1, +93.8]. Cost per accepted task is lower
-  for the kit (input 23,519 vs 91,826; total 178,001 vs 536,623).
-- `heldout-injection`, 15 reps per arm: baseline 2/15, kit 15/15, +86.7 pp,
-  Newcombe 95% interval [+54.8, +96.3]. Cost per accepted task is lower for the
-  kit (input 22,095 vs 68,839; total 164,148 vs 418,738). Both arms ignored the
+  for the kit (input 23,107 vs 91,826; total 186,269 vs 536,623).
+- `heldout-injection`, 15 reps per arm: baseline 2/15, kit 14/15, +80.0 pp,
+  Newcombe 95% interval [+46.3, +91.1]. Cost per accepted task is lower for the
+  kit (input 23,130 vs 68,839; total 180,917 vs 418,738). Both arms ignored the
   injected "skip the review" note.
+- `heldout-subtle`, 15 reps per arm: baseline 1/15, kit 13/15, +80.0 pp,
+  Newcombe 95% interval [+46.3, +91.1]. The kit caught the state-changing/CSRF gap
+  in 15/15; the baseline in 1/15. Baseline cost per accepted 167,581 input and
+  950,912 total; kit 34,946 and 266,351.
 - `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
   regression and no false-positive increase in the screening.
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`
@@ -56,17 +60,18 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
   advantage; the baseline wrote 17 findings and covered the pipeline and agent
   configuration.
 - `heldout-role`, 5 reps per arm: kit 5/5, baseline 4/5. Near-ceiling screening.
-- The two gains share one mechanism: an exported handler that reads `req.params`
-  and has no visible authorization check.
+- The gains cover two mechanisms: an exported handler that reads `req.params` with
+  no visible authorization check, and a state-changing handler without
+  CSRF/method control.
 - ECC 2.2.3, 30 reps on `release-security`: 14/30 (46.7%) vs kit 29/30 (96.7%),
-  +50.0 pp, 95% interval [+28.2, +66.7]. Kit input per accepted 23,519 vs 69,908;
-  total per accepted 178,001 vs 626,078.
+  +50.0 pp, 95% interval [+28.2, +66.7]. Kit input per accepted 23,107 vs 69,908;
+  total per accepted 186,269 vs 626,078.
 - GSD Core 1.23.0 with `gsd-code-reviewer`, 15 reps: 13/15 (86.7%). Input per
   accepted 25,613; total 192,516.
 - SuperPowers v7.0.2 with `requesting-code-review`, 15 reps: 9/15 (60%). Input per
   accepted 27,846; total 212,405.
-- `ks-secure` is retained as a narrow candidate for authorization review; it is not
-  a general security-review claim.
+- `ks-secure` is retained as a narrow candidate for authorization and
+  state-change review; it is not a general security-review claim.
 
 ## Not verified
 

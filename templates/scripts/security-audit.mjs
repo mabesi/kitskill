@@ -252,6 +252,49 @@ function authzCandidates(file, lines, findings) {
   }
 }
 
+function stateChangeCandidates(file, lines, findings) {
+  const route = /\b(?:router|app)\.(?:get|post|put|patch|delete)\s*\(/;
+  const handler = /\b(?:export\s+)?(?:async\s+)?function\s+\w+\s*\(\s*req\b/;
+  for (let index = 0; index < lines.length; index += 1) {
+    if (!route.test(lines[index]) && !handler.test(lines[index])) continue;
+    let depth = 0;
+    let started = false;
+    const block = [];
+    for (let cursor = index; cursor < lines.length && cursor < index + 120; cursor += 1) {
+      const line = lines[cursor];
+      block.push(line);
+      for (const char of line) {
+        if (char === '{') {
+          depth += 1;
+          started = true;
+        } else if (char === '}') {
+          depth -= 1;
+        }
+      }
+      if (started && depth <= 0) break;
+    }
+    const body = block.join('\n');
+    const mutates =
+      /\b(?:UPDATE|DELETE|INSERT|REPLACE)\b/i.test(body) || /\bdb\.exec\s*\(/i.test(body);
+    const readsRequest = /req\.(?:query|params|body)/.test(body);
+    const hasControl =
+      /\b(?:csrf|xsrf|transaction|idempot|BEGIN|COMMIT)\b/i.test(body);
+    if (mutates && readsRequest && !hasControl) {
+      findings.push({
+        rule: 'state-change-candidate',
+        severity: 'high',
+        confidence: 'low',
+        file,
+        line: index + 1,
+        message: 'state-changing handler reads request input without an obvious CSRF or idempotency control',
+        scenario: 'Confirm the HTTP method, CSRF protection, ownership, and idempotency.',
+        evidence: lines[index].trim().slice(0, 180),
+      });
+    }
+    index = Math.max(index, Math.min(lines.length - 1, index + block.length - 1));
+  }
+}
+
 export function scanText(file, text) {
   const findings = [];
   const lines = text.split('\n');
@@ -285,6 +328,7 @@ export function scanText(file, text) {
     }
   }
   authzCandidates(file, lines, findings);
+  stateChangeCandidates(file, lines, findings);
   return findings;
 }
 

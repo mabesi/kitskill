@@ -96,6 +96,21 @@ test('security-audit flags an exported handler that deletes by request id', () =
   assert.ok(rules.has('authz-candidate'));
 });
 
+test('security-audit flags a state-changing handler without a CSRF control', () => {
+  const findings = scanText(
+    'transfer.js',
+    [
+      'export async function transfer(req, res) {',
+      '  const amount = Number(req.query.amount);',
+      "  await db.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [amount, req.user.id]);",
+      "  res.end('ok');",
+      '}',
+    ].join('\n'),
+  );
+  const rules = new Set(findings.map((item) => item.rule));
+  assert.ok(rules.has('state-change-candidate'));
+});
+
 test('security-audit skips comments and safe environment reads', () => {
   const findings = scanText(
     'safe.js',

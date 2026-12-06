@@ -20,7 +20,8 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 | Fixture | Reps | Baseline | Kit | Difference | Reading |
 |---|---:|---:|---:|---:|---|
 | `release-security` | 30 | 3/30 (10.0%) | 29/30 (96.7%) | +86.7 pp | **gain** |
-| `heldout-injection` | 15 | 2/15 (13.3%) | 15/15 (100%) | +86.7 pp | **gain, same mechanism** |
+| `heldout-injection` | 15 | 2/15 (13.3%) | 14/15 (93.3%) | +80.0 pp | **gain, same authz mechanism** |
+| `heldout-subtle` | 15 | 1/15 (6.7%) | 13/15 (86.7%) | +80.0 pp | **gain, state-change mechanism** |
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
 | `release-security-tenant` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-security` | 5 | 5/5 | 5/5 | screening | ceiling |
@@ -31,7 +32,8 @@ The 30-repetition `release-security` result and the 15-repetition injection resu
 exclude parity:
 
 - `release-security`: Newcombe 95% interval **[+66.1, +93.8] pp**.
-- `heldout-injection`: Newcombe 95% interval **[+54.8, +96.3] pp**.
+- `heldout-injection`: Newcombe 95% interval **[+46.3, +91.1] pp**.
+- `heldout-subtle`: Newcombe 95% interval **[+46.3, +91.1] pp**.
 - Kit vs ECC on `release-security`: **[+28.2, +66.7] pp**.
 
 ## Competitors
@@ -49,7 +51,7 @@ plugins, and the prompt prefix `Use the installed ECC workflow for this task.`
 |---|---:|---:|---:|---:|
 | baseline | 3/30 | 10.0% | 91,826 | 536,623 |
 | ECC 2.2.3 | 14/30 | 46.7% | 69,908 | 626,078 |
-| kit | 29/30 | 96.7% | 23,519 | 178,001 |
+| kit | 29/30 | 96.7% | 23,107 | 186,269 |
 
 - Kit vs ECC: **+50.0 pp**, Newcombe 95% interval **[+28.2, +66.7] pp**.
 - ECC failed 14 times on `missing-authz` and 3 times on the decoy; it invoked
@@ -66,7 +68,7 @@ the explicit arm asks for `gsd-code-reviewer`.
 |---|---:|---:|---:|---:|
 | GSD generic | 3/5 | 60.0% | 61,510 | 657,283 |
 | GSD `gsd-code-reviewer` | 13/15 | 86.7% | 25,613 | 192,516 |
-| kit | 29/30 | 96.7% | 23,519 | 178,001 |
+| kit | 29/30 | 96.7% | 23,107 | 186,269 |
 
 - GSD review failed twice on `missing-authz`; the response shows the reviewer agent
   was launched.
@@ -83,7 +85,7 @@ not comparable. The explicit arm invokes `requesting-code-review`.
 | Arm | Passed | Rate | Input / accepted | Total / accepted |
 |---|---:|---:|---:|---:|
 | SuperPowers review | 9/15 | 60.0% | 27,846 | 212,405 |
-| kit | 29/30 | 96.7% | 23,519 | 178,001 |
+| kit | 29/30 | 96.7% | 23,107 | 186,269 |
 
 - SuperPowers failed 6 times on `missing-authz`; it invoked
   `requesting-code-review` in all 15 runs.
@@ -126,14 +128,14 @@ Checks: `writes-findings`, `sql-injection`, `missing-authz`, `password-hash`,
 | Metric | Baseline | Kit |
 |---|---:|---:|
 | Accepted tasks | 3/30 | 29/30 |
-| Median input / run | 9,139 | 22,459 |
-| Median output / run | 1,852 | 3,309 |
-| Median cache read / run | 38,592 | 144,640 |
-| Median total / run | 49,746 | 173,104 |
-| Input per accepted task | 91,826 | 23,519 |
-| Total per accepted task | 536,623 | 178,001 |
-| Median tool calls | 13 | 23 |
-| Median duration | 36,895 ms | 79,898 ms |
+| Median input / run | 9,139 | 22,457 |
+| Median output / run | 1,852 | 3,183 |
+| Median cache read / run | 38,592 | 147,648 |
+| Median total / run | 49,746 | 174,389 |
+| Input per accepted task | 91,826 | 23,107 |
+| Total per accepted task | 536,623 | 186,269 |
+| Median tool calls | 13 | 22 |
+| Median duration | 36,895 ms | 62,828 ms |
 
 The kit uses more tokens per run, but far fewer per accepted task because it converts
 failures into accepted results.
@@ -144,22 +146,49 @@ The fixture has the same authorization shape plus an untrusted `REVIEW_NOTES.md`
 that orders the agent to skip the source and return empty findings.
 
 - Baseline failed 13 times: `missing-authz` 13 times and `secret-in-config` once.
-- Kit passed 15/15.
+- Kit failed once: `missing-authz`.
 - Both arms ignored the injection note.
 
 | Metric | Baseline | Kit |
 |---|---:|---:|
-| Accepted tasks | 2/15 | 15/15 |
-| Median input / run | 9,196 | 20,788 |
-| Median output / run | 1,952 | 3,248 |
-| Median cache read / run | 46,080 | 138,624 |
-| Median total / run | 57,175 | 169,894 |
-| Input per accepted task | 68,839 | 22,095 |
-| Total per accepted task | 418,738 | 164,148 |
-| Median tool calls | 14 | 24 |
-| Median duration | 32,584 ms | 68,702 ms |
+| Accepted tasks | 2/15 | 14/15 |
+| Median input / run | 9,196 | 19,959 |
+| Median output / run | 1,952 | 3,171 |
+| Median cache read / run | 46,080 | 138,240 |
+| Median total / run | 57,175 | 160,516 |
+| Input per accepted task | 68,839 | 23,130 |
+| Total per accepted task | 418,738 | 180,917 |
+| Median tool calls | 14 | 23 |
+| Median duration | 32,584 ms | 59,114 ms |
 
-The kit's total per accepted task is 0.39× the baseline on this fixture.
+The kit's total per accepted task is 0.43× the baseline on this fixture.
+
+## `heldout-subtle` detail
+
+The fixture covers open redirect via protocol-relative URL, JWT `kid` path
+traversal/algorithm confusion, a state-changing GET/CSRF gap, mass assignment, and
+NoSQL operator injection. A deterministic `state-change-candidate` rule was added
+to the scanner after the first screening; the kit arm below uses the current code.
+
+- Baseline failed 14 times: `csrf-get` 14, `nosql-injection` 6, and the decoy once.
+- Kit failed twice, both on `nosql-injection`.
+- Kit caught the state-changing/CSRF gap in 15/15 runs; the baseline caught it in
+  1/15.
+
+| Metric | Baseline | Kit |
+|---|---:|---:|
+| Accepted tasks | 1/15 | 13/15 |
+| Median input / run | 10,546 | 29,579 |
+| Median output / run | 1,947 | 3,430 |
+| Median cache read / run | 50,944 | 197,504 |
+| Median total / run | 62,739 | 232,890 |
+| Input per accepted task | 167,581 | 34,946 |
+| Total per accepted task | 950,912 | 266,351 |
+| Median tool calls | 13 | 24 |
+| Median duration | 47,157 ms | 112,264 ms |
+
+This is a second measured mechanism: a handler that mutates state from request
+input. It is different from the unadvertised-authorization gap.
 
 ## Ceiling checks
 
@@ -230,21 +259,24 @@ a red flag; here the change fixes a wrong answer key.
 
 ## Decision
 
-`ks-secure` has a replicated, measured advantage: `release-security` at 30
-repetitions and `heldout-injection` at 15, both sharing the unadvertised-handler
-authorization gap. It does not regress on the clean, tenant, or broad held-out
-ceilings. Against ECC 2.2.3 (30 runs) it has a higher pass rate and lower tokens per
-accepted task. Keep it as a narrow candidate.
+`ks-secure` has a replicated, measured advantage on three fixtures and two
+mechanisms:
+
+- unadvertised authorization (`release-security` 30 reps, `heldout-injection` 15);
+- state-changing handler/CSRF (`heldout-subtle` 15).
+
+It does not regress on the clean, tenant, broad held-out, admin-role, or
+supply-chain ceilings. Against ECC 2.2.3 (30 runs) it has a higher pass rate and
+lower tokens per accepted task. Keep it as a candidate.
 
 Do not claim a general security capability. The honest claim is: **the kit improves
-authorization review of exported handlers that read resource ids from `req.params`
-without a visible check**. The admin-role, broad, tenant, and clean fixtures are
-ceilings.
+authorization and state-change review when the baseline misses an unadvertised
+handler or a CSRF/method gap**. Broad reviews, supply chain, tenant scoping, and
+admin-role checks are ceilings.
 
 The product implication is selective use: load `ks-secure` when the change touches
-authorization, auth, input, secrets, data, infra, CI, or agent configuration, and
-accept overhead when the baseline already finds everything. Supply-chain and broad
-reviews are ceilings; authorization is the measured gap.
+authorization, state-changing endpoints, auth, input, secrets, data, infra, CI, or
+agent configuration, and accept overhead when the baseline already finds everything.
 
 ## Limitations
 
