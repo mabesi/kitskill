@@ -72,3 +72,19 @@ the skill is cost without quality and is removed or merged.
 | `heldout-role` | security | Admin role required by the README, but the code checks only `tenantId`; tests near-ceiling authorization |
 
 Current evidence: `docs/verification/security-evidence.md`.
+
+## Competitor arm
+
+ECC 2.2.3 is installed locally. Build an isolated profile that only exposes its
+skills and instructions:
+
+```bash
+node evals/setup-ecc-profile.mjs
+node evals/run.mjs run release-security --agent ecc --runs 5 --execute \
+  --records evals/records/ecc-release.jsonl
+```
+
+The profile lives under `evals/competitors/ecc/` and is gitignored. On
+`release-security`, 15 runs: ECC 9/15 (60%), kit 14/15 (93.3%), +33.3 pp,
+95% interval [+2.6, +58.2]. GSD and SuperPowers are not installed in this
+environment; their comparison is `UNVERIFIED`.

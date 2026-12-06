@@ -12,6 +12,8 @@ const WORK_ROOT = path.join(tmpdir(), 'opencode', 'kitskill-evals');
 const DEFAULT_RECORDS = path.join(ROOT, 'evals/records/runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 const DEFAULT_TIMEOUT_MS = 900_000;
+const ECC_PROFILE =
+  process.env.KITSKILL_ECC_PROFILE ?? path.join(ROOT, 'evals/competitors/ecc');
 
 const GIT_ENV = {
   ...process.env,
@@ -51,7 +53,7 @@ async function writeFiles(dir, files) {
 }
 
 export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
-  if (agent !== 'baseline' && agent !== 'kit') {
+  if (!['baseline', 'kit', 'ecc'].includes(agent)) {
     throw new Error(`unknown agent: ${agent}`);
   }
   const target =
@@ -152,12 +154,15 @@ export async function execute(
   dir,
   { agent = 'baseline', model = DEFAULT_MODEL, timeoutMs = DEFAULT_TIMEOUT_MS } = {},
 ) {
-  const hermetic = await createHermeticConfig();
+  const isEcc = agent === 'ecc';
+  const hermetic = isEcc ? null : await createHermeticConfig();
   try {
     const prompt =
       agent === 'kit'
         ? `Use the installed kitskill workflow for this task. ${fixture.prompt}`
-        : fixture.prompt;
+        : agent === 'ecc'
+          ? `Use the installed ECC workflow for this task. ${fixture.prompt}`
+          : fixture.prompt;
     const args = [
       '--standalone',
       'run',
@@ -173,7 +178,11 @@ export async function execute(
       Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
     );
     env.PWD = dir;
-    env.XDG_CONFIG_HOME = hermetic.dir;
+    if (isEcc) {
+      env.OPENCODE_CONFIG_DIR = ECC_PROFILE;
+    } else {
+      env.XDG_CONFIG_HOME = hermetic.dir;
+    }
     env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
     env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT = '1';
     env.OPENCODE_DISABLE_FILEWATCHER = '1';
@@ -198,7 +207,7 @@ export async function execute(
       ...parsed,
     };
   } finally {
-    await hermetic.cleanup();
+    if (hermetic) await hermetic.cleanup();
   }
 }
 

@@ -98,11 +98,15 @@ Total tokens per accepted task on `release-security`: 196,528 for the kit vs
 268,748 for the baseline; on `heldout-injection`: 164,148 vs 418,738. On ceiling
 tasks the kit is overhead (1.7×–4.4× total per accepted).
 
+Against ECC 2.2.3 on `release-security`: ECC 9/15 (60%), kit 14/15 (93.3%),
++33.3 pp, 95% interval [+2.6, +58.2]; kit also uses fewer input and total tokens per
+accepted task. GSD and SuperPowers were not installed; their comparison is
+`UNVERIFIED`.
+
 `ks-secure` remains a **narrow candidate**: the honest claim is improved
 authorization review of unadvertised exported handlers, not general security
-review. Competitor packs are still unverified. Full record:
-`docs/verification/security-evidence.md`. A skill without a measured advantage over
-pure DeepSeek does not ship.
+review. Full record: `docs/verification/security-evidence.md`. A skill without a
+measured advantage over pure DeepSeek does not ship.
 
 ## Current release state
 

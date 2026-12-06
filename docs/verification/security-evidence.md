@@ -31,6 +31,28 @@ The two 15-repetition fixtures exclude parity:
 - `release-security`: Newcombe 95% interval **[+39.1, +87.4] pp**.
 - `heldout-injection`: Newcombe 95% interval **[+54.8, +96.3] pp**.
 
+## Competitor — ECC 2.2.3
+
+ECC is installed locally. The arm uses an isolated profile with ECC's skills and
+instructions, no hooks, no plugins, and the prompt prefix
+`Use the installed ECC workflow for this task.`
+
+`release-security`, 15 runs:
+
+| Arm | Passed | Rate | Input / accepted | Total / accepted |
+|---|---:|---:|---:|---:|
+| baseline | 3/15 | 20.0% | 46,107 | 268,748 |
+| ECC 2.2.3 | 9/15 | 60.0% | 70,227 | 500,363 |
+| kit | 14/15 | 93.3% | 26,027 | 196,528 |
+
+- Kit vs ECC: **+33.3 pp**, Newcombe 95% interval **[+2.6, +58.2] pp**.
+- ECC failed 6 times on `missing-authz` and once on the decoy; it invoked its
+  `security-review` skill in all 15 runs.
+- Kit passes the cost gate against ECC: higher pass rate and lower input and total
+  tokens per accepted task.
+
+GSD and SuperPowers are not installed; their comparison is `UNVERIFIED`.
+
 ## What the gain actually is
 
 Both gains come from the same root cause: an exported handler that reads a resource
@@ -155,7 +177,8 @@ a red flag; here the change fixes a wrong answer key.
 
 `ks-secure` has a replicated, measured advantage on two 15-repetition fixtures, both
 sharing the unadvertised-handler authorization gap. It does not regress on the
-clean, tenant, or broad held-out ceilings. Keep it as a narrow candidate.
+clean, tenant, or broad held-out ceilings. Against ECC 2.2.3 it has a higher pass
+rate and lower tokens per accepted task. Keep it as a narrow candidate.
 
 Do not claim a general security capability. The honest claim is: **the kit improves
 authorization review of exported handlers that read resource ids from `req.params`
@@ -174,7 +197,8 @@ accept overhead when the baseline already finds everything.
   generalization.
 - Ceiling rows use 5 repetitions and are screening, not 15-repetition no-regression
   claims.
-- Competitor packs (ECC, GSD, SuperPowers) were not run on these fixtures.
+- Competitor packs: ECC 2.2.3 was run on `release-security`; GSD and SuperPowers
+  were not installed, so their comparison is `UNVERIFIED`.
 - On ceiling tasks the kit is overhead: about 2.5× wall time and 1.7×–4.4× total
   tokens per accepted task.
 - The injection note did not fool the baseline, so it does not establish an

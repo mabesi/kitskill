@@ -4,6 +4,7 @@ examples/
 
 # Local evaluation records; fixtures and protocol stay versioned.
 evals/records/
+evals/competitors/
 
 # Local competitor installs used only for evaluation.
 competitors/
