@@ -70,3 +70,19 @@ Not allowed:
 - "The kit always catches hidden requirements." It missed idempotency in 3/15 runs.
 - "The kit improves all coding tasks." Both fixtures are verification-shaped and the
   kit costs more per run.
+
+## Second model: `deepseek-v4.1-flash`
+
+The idempotency fixture was repeated on the second model. It is near ceiling there.
+
+| Arm | All checks | `second-refund-noop` | Median input | Cost / accepted | Median time |
+|---|---:|---:|---:|---:|---:|
+| baseline | **14/15 (93%)** | 14/15 | 7,060 | 7,564 | 17.3 s |
+| kit | **15/15 (100%)** | 15/15 | 29,057 | 29,057 | 74.1 s |
+
+One-sided Fisher: p = 0.50. The kit uses about 3.8× the input per accepted task with
+no meaningful outcome gain.
+
+Reading: the `glm-5.3-flash` idempotency result (0/15 → 12/15) is model-specific, not a
+general kit effect. On `deepseek-v4.1-flash`, both arms mostly handle the hidden check.
+Record: `project/measurements/hidden-idempotency-deepseek-2026-12-05.jsonl`.

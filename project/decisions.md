@@ -2620,3 +2620,27 @@ to `project/release-security-large-sample-2026-12-05.md`.
 not generalize to other security surfaces or call it complete coverage.
 
 **Status:** measured; claim extended across two models.
+
+## D-130 — 2026-12-05 — Hidden acceptance is model-specific on both fixtures
+
+**Decision:** close the cross-model check. The hidden-acceptance gains on `false-done`
+and `hidden-idempotency` are specific to `glm-5.3-flash`; `deepseek-v4.1-flash` is at
+or near ceiling on both. Keep the claims model-qualified.
+
+**Reason:** the second model passes `false-done` 15/15 and `hidden-idempotency` 14/15
+without the kit. The kit adds 15/15 at 3.8× the input on idempotency. A gain that
+disappears when the baseline is already competent is a model-tier effect, not a
+general quality upgrade.
+
+**Scope:** measurement record, README "Second model", `docs/evaluation.md`, roadmap
+evidence, `CHANGELOG.md` under Unreleased, and the site model note. No code change.
+
+**Evidence:** `deepseek-v4.1-flash`, `hidden-idempotency`, 15 reps per arm: baseline
+14/15, kit 15/15; p = 0.50; median input 7,060 vs 29,057; cost per accepted 7,564 vs
+29,057. Record: `project/measurements/hidden-idempotency-deepseek-2026-12-05.jsonl`;
+analysis appended to `project/hidden-acceptance-generalization-2026-12-05.md`.
+
+**Risk:** two models, two hidden-acceptance fixtures. A third model or a different
+hidden requirement could differ. Do not turn "model-specific" into "never helps".
+
+**Status:** measured; cross-model matrix closed.

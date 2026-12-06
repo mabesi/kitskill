@@ -59,8 +59,9 @@ Shipped:
   `project/mini-upload-ceiling-2026-12-05.md`;
 - reference ablation: `engineering-lessons.md` was not read in 60 recorded kit runs;
   its contribution is unverified (D-127);
-- second model: `false-done` is at ceiling on `deepseek-v4.1-flash` (15/15 both),
-  so the hidden-acceptance gain is specific to `glm-5.3-flash` (D-128); the
+- second model: `false-done` is at ceiling on `deepseek-v4.1-flash` (15/15 both) and
+  `hidden-idempotency` is near ceiling (14/15 baseline, 15/15 kit), so the
+  hidden-acceptance gain is specific to `glm-5.3-flash` (D-128, D-130); the
   `release-security` gain replicates there (1/15 baseline → 11/15 kit, p = 2.4 ×
   10⁻⁴; D-129);
 - one recorded weaker-model win on a verification-shaped failure class (hidden

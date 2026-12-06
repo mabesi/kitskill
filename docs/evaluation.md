@@ -42,6 +42,10 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 - `false-done` on a second model (`deepseek-v4.1-flash`), 15 repetitions per arm:
   baseline 15/15, kit 15/15; median input 7,036 vs 22,041; p = 1.0. The fixture is
   at ceiling there, so the hidden-acceptance gain is specific to `glm-5.3-flash`.
+- `hidden-idempotency` on `deepseek-v4.1-flash`, 15 repetitions per arm: baseline
+  14/15, kit 15/15; p = 0.50; median input 7,060 vs 29,057; cost per accepted 7,564
+  vs 29,057. Both hidden-acceptance fixtures are at or near ceiling on the second
+  model.
 - `mini-upload` ceiling, same model, 15 repetitions per arm: both arms pass 15/15.
   The kit used `ks-build`, `ks-secure`, and `ks-api`, with median input 17,487 vs
   9,564 and median time 61.6 s vs 31.2 s. No outcome gain; the kit is not a
