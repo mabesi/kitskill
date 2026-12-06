@@ -97,6 +97,10 @@ History and chart-ready data live in `project/measurements/` and are described i
 A trivial task may be net neutral. A long session with verbose logs benefits most.
 A long session without a reset does not.
 
+Measured on five ceiling fixtures (3 reps per arm, all 30 runs pass): the kit used
+1.11–3.80× the uncached input and 1.78–4.03× the total tokens. When the bare model
+already passes, the premium buys no outcome. It pays only where a check is missed.
+
 ## Prompt caching
 
 Caching lowers the marginal price of a static prefix, but the prefix still occupies

@@ -1,6 +1,6 @@
 # Cost experiment plan
 
-Status: proposed. Not executed. Requires approval because it uses model runs.
+Status: executed 2026-12-06. Results: `project/cost-experiment-2026-12-06.md`.
 
 ## Question
 

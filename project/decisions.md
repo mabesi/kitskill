@@ -2667,3 +2667,27 @@ recorded, so total tokens are not dollars.
 requires the controlled protocol in `project/cost-experiment-plan.md`.
 
 **Status:** measured; wording corrected.
+
+## D-132 — 2026-12-06 — Cost experiment: ceiling tasks cost more, quality flat
+
+**Decision:** record the controlled five-fixture cost experiment. Keep the kit
+positioned as a targeted intervention; do not claim general savings or a general
+quality upgrade.
+
+**Reason:** all 30 runs passed, so there was no quality difference to pay for. The kit
+used more input on every fixture (1.11×–3.80×) and more total tokens (1.78×–4.03×).
+The premium is the procedure itself, not a tool-level leak.
+
+**Scope:** measurement record, `docs/evaluation.md`, README "Ceiling tasks",
+`CHANGELOG.md` under Unreleased, and the cost-experiment plan status. No code change.
+
+**Evidence:** `glm-5.3-flash`, 5 fixtures × 2 arms × 3 reps, order `B,K,K,B,B,K`;
+30/30 pass. Feature-discount 10,878 → 16,502; high-impact-auth 10,265 → 11,397;
+context-resume 10,600 → 15,331; misleading-bug 3,612 → 13,709; security-upload
+4,469 → 14,026. Records: `project/measurements/cost-experiment-2026-12-06.jsonl`;
+analysis: `project/cost-experiment-2026-12-06.md`.
+
+**Risk:** one model, five fixtures, three reps; cache state is alternated but not
+priced. No dollar claim.
+
+**Status:** measured; positioning bounded.

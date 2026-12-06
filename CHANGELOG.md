@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Token accounting: the public metric is uncached input per accepted task. Counting
   cache reads, SuperPowers is lower on `release-security` (100,430 vs 137,721 total
   tokens per accepted). No dollar claim.
+- Cost experiment: 5 fixtures × 2 arms × 3 reps, 30/30 pass; the kit uses
+  1.11×–3.80× the input and 1.78×–4.03× the total tokens. No quality difference.
 
 ## [0.2.2] - 2026-12-05
 
