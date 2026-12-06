@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reference ablation: `engineering-lessons.md` was not read in 60 kit runs on
   `false-done` and `release-security`. Kit vs `kit-noref`: `false-done` 15/15 each;
   `release-security` 14/15 vs 12/15 (p = 0.30). Contribution unverified.
+- Second model: `false-done` on `deepseek-v4.1-flash` is at ceiling (15/15 both);
+  the kit uses about 3.1× the input. The hidden-acceptance gain is specific to
+  `glm-5.3-flash`.
 
 ## [0.2.2] - 2026-12-05
 

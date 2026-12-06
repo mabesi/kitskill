@@ -76,6 +76,9 @@ tests, code review, or human judgment.
   comparable to SuperPowers. On the `release-security` sample the kit has the highest
   pass rate and the lowest cost per accepted task, but the pass-rate advantage over
   SuperPowers is not significant at 10 reps. No pack-wide "cheapest" claim.
+- **Second model:** on `deepseek-v4.1-flash`, `false-done` is at ceiling (15/15
+  both); the kit costs about 3.1× more. The hidden-acceptance gain is specific to the
+  weaker model tested.
 - **Ceiling tasks:** on `mini-upload`, both arms pass 15/15 and the kit costs about
   1.8× more. The kit is not a universal quality upgrade.
 - **Unverified:** the generic reference's contribution; it was not read in the

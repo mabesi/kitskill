@@ -2572,3 +2572,26 @@ Reference reads: 0/15 in every measured kit arm. Records:
 chooses to read it. Absence of reads is not proof of zero value.
 
 **Status:** measured; value unverified; reference retained by product decision.
+
+## D-128 — 2026-12-05 — Second model: `false-done` is at ceiling
+
+**Decision:** scope the hidden-acceptance claim to the weaker model tested
+(`glm-5.3-flash`). Record `deepseek-v4.1-flash` as a ceiling case, not a replication.
+
+**Reason:** on the second model the baseline passes 15/15 and the kit passes 15/15.
+The kit uses 3.1× the input with no outcome gain. A model-specific effect cannot be
+described as a general kit improvement.
+
+**Scope:** measurement record, README "What is measured", `docs/evaluation.md`,
+roadmap evidence, `CHANGELOG.md` under Unreleased, and the site model note. No code
+change.
+
+**Evidence:** `deepseek-v4.1-flash`, `false-done`, 15 reps per arm: baseline 15/15,
+kit 15/15; median input 7,036 vs 22,041; median time 14.7 s vs 58.5 s; p = 1.0.
+Record: `project/measurements/false-done-deepseek-2026-12-05.jsonl`; analysis:
+`project/false-done-second-model-2026-12-05.md`.
+
+**Risk:** one fixture and one second model. This does not show that the kit is useless
+on other models or tasks; it shows the `false-done` gain is not cross-model.
+
+**Status:** measured; claim narrowed.
