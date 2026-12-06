@@ -71,7 +71,7 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
   14,637 vs 38,964; without the gate 150,100. The gate repairs a kit-introduced
   regression; it is not a baseline advantage.
 - Competitor matrix, three repetitions per cell: strong-model functional parity;
-  on the weaker model the kit has the lowest cost per accepted task among the packs
+  on the weaker model the kit has the lowest uncached input per accepted task among the packs
   tested.
 
 The 15-repetition batches are substantial. The 10-repetition pack sample and the

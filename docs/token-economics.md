@@ -10,7 +10,8 @@ specialized instructions only when needed.
 
 - **comparator:** bare system, inlined guidance, a large skill pack, a stack, or
   a specific competitor;
-- **unit:** cost per accepted task, including retries and rework;
+- **unit:** uncached input tokens per accepted task, including retries and rework;
+  cache reads and output are recorded separately;
 - **quality gate:** equal or better on a named rubric;
 - **falsification:** what result would prove the claim false.
 
@@ -140,6 +141,7 @@ A percentage is published only with:
 - tokens and calls recorded, including retries;
 - a quality gate (equal or better);
 - a falsification statement;
-- cost per accepted task, not cost per reply.
+- uncached input tokens per accepted task, not tokens per reply; cache reads and
+  output are reported separately.
 
 Until then, describe mechanisms, not savings.

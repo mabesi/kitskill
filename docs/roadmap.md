@@ -51,7 +51,7 @@ Shipped:
   checklists; `release-security` at 15 reps: baseline 3/15, kit 14/15, with
   `missing-authz` 3/15 → 15/15 and one residual false positive on a guarded
   comparison; competitor sample: SuperPowers 6/10, ECC and GSD 5/10, with the kit
-  lowest cost per accepted task but not significantly ahead of SuperPowers on pass
+  lowest uncached input per accepted task but not significantly ahead of SuperPowers on pass
   rate; `mini-upload` is a ceiling (15/15 both, kit ~1.8× cost), so no
   security-generalization claim; recorded in
   `project/release-security-large-sample-2026-12-05.md`,
