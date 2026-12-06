@@ -2715,3 +2715,32 @@ now recorded, so the "full matrix pending" state is stale.
 priced. No dollar claim.
 
 **Status:** complete.
+
+## D-134 — 2026-12-06 — New prompt-only hypotheses failed; revert the rules
+
+**Decision:** reject the conflict-stop router rule and the `yaml.load` checklist line.
+Keep the new fixtures as eval assets. Do not change positioning yet.
+
+**Reason:** the security tenant fixture did not reproduce the screening result
+(baseline 10/15, kit 11/15; 12/15 with the deserialization line). The conflict rule
+made the kit worse (4/15 vs baseline 8/15). Objective, handoff, and migration were at
+or near ceiling. The pattern is consistent: prompt-only rules help only where the
+baseline misses a named check and the model follows through.
+
+**Scope:** `templates/core/router.md`, `templates/skills/ks-secure/SKILL.md`, new eval
+fixtures, and project records. No product-positioning change.
+
+**Evidence:** new records in `project/measurements/`:
+`release-security-tenant-2026-12-06.jsonl`,
+`release-security-tenant-deser-2026-12-06.jsonl`,
+`conflict-admin-export-rule-2026-12-06.jsonl`,
+`migration-safe-2026-12-06.jsonl`,
+`new-hypotheses-2026-12-06.jsonl`. Analysis:
+`project/hypotheses-2026-12-06.md`. Tests: 150/150 after reverts; router back to 898
+tokens, `ks-secure` back to 1,078.
+
+**Risk:** five-rep screening is noisy; the 15-rep security result is the reliable one.
+The negative results do not prove the features cannot work, only that these prompt
+changes did not.
+
+**Status:** rejected; reverted.
