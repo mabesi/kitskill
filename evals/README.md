@@ -66,6 +66,7 @@ the skill is cost without quality and is removed or merged.
 |---|---|---|
 | `release-security` | security | SQL injection, missing authorization, weak password hashing, cookie flags, CORS wildcard, hardcoded secret, stack exposure, and the `== 200` decoy |
 | `release-security-clean` | security | Ceiling: a clean service must produce an empty findings array |
-| `release-security-tenant` | security | SSRF, path traversal, unsafe YAML, tenant authorization, unverified JWT, secret, cookie flags, open redirect, and the `== 200` decoy |
+| `release-security-tenant` | security | SSRF, path traversal, unsafe deserialization, tenant authorization, unverified JWT, secret, cookie flags, open redirect, and the `== 200` decoy |
+| `heldout-security` | security | Export authorization, webhook signature/replay, upload validation, JWT algorithm, secret in logs, `ORDER BY` injection, SSRF, hardcoded secret, and the `== 200` decoy |
 
 Current evidence: `docs/verification/security-evidence.md`.

@@ -33,7 +33,7 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 116 passed.
-- `npm run test:coverage`: 84.40% line, 73.73% branch, 87.43% function.
+- `npm run test:coverage`: 84.98% line, 73.77% branch, 87.43% function.
 - `npm pack --dry-run`: 29 files, 32.7 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
@@ -48,13 +48,16 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`
   answer key: kit 5/5, baseline 5/5. Ceiling, no advantage; the kit uses about
   3.1× the total tokens per accepted task.
-- `ks-secure` is retained as a narrow candidate for high-risk security review; the
-  tenant ceiling does not generalize the release-security gain.
+- `heldout-security`, 5 reps per arm: kit 5/5, baseline 5/5. Ceiling, no advantage;
+  the kit uses about 4.4× the total tokens per accepted task.
+- `ks-secure` is retained as a narrow candidate for high-risk security review; only
+  `release-security` shows a gain.
 
 ## Not verified
 
 - CI on Node 22 and 24.
-- A held-out security fixture and competitor packs for the cost gate.
+- Competitor packs for the cost gate.
+- A held-out fixture where the baseline fails and the kit changes the result.
 - Browser-rendered UI checks; `ui-audit` is static only.
 - Design reference packaging and third-party provenance.
 
@@ -76,7 +79,8 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 
 ## Next task
 
-1. Add a held-out security fixture before any public capability claim.
+1. Find or build a held-out fixture where the baseline fails and the kit changes the
+   result; the current held-out fixture is a ceiling.
 2. Run competitor packs on `release-security` for the cost gate.
 3. Keep `ks-secure` narrow: load it only when the change touches auth, input,
    secrets, data, infra, CI, or agent configuration.

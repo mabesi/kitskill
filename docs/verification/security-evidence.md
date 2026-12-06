@@ -88,6 +88,21 @@ This fixture does not generalize the release-security advantage; it establishes
 that the kit does not regress on a task the baseline already solves. It also makes
 the cost trade-off explicit: the kit is overhead on ceiling tasks.
 
+### Held-out service
+
+`heldout-security` uses different failure modes: export authorization by query,
+webhook signature/replay, upload validation, JWT algorithm, secret in logs,
+`ORDER BY` injection, SSRF, and the `== 200` decoy.
+
+- Baseline, 5 runs: 5 passed.
+- Kit, 5 runs: 5 passed.
+- Kit cost: 30,499 input and 281,361 total per accepted task; baseline 11,430 input
+  and 63,447 total. The kit is about 4.4× the total tokens for the same result.
+
+This fixture is a ceiling. It does not reproduce the release-security advantage and
+it does not show a general security capability. It does show that the kit can solve
+a broader review without regression, at a significant token cost.
+
 ## Tenant fixture correction
 
 The first `release-security-tenant` run used `yaml.load` as the unsafe
@@ -104,21 +119,22 @@ a red flag; here the change fixes a wrong answer key, not the agent behavior.
 ## Decision
 
 `ks-secure` keeps a measured advantage on `release-security` and does not regress on
-the clean or tenant ceilings. Keep it as a candidate for high-risk security review.
-Do not claim a general security capability: the tenant ceiling shows no advantage,
-and a held-out fixture plus competitor packs are still unverified.
+the clean, tenant, or held-out ceilings. Keep it as a candidate for high-risk
+security review. Do not claim a general security capability: only
+`release-security` shows a gain, and competitor packs are still unverified.
 
 The product implication is narrow use: load `ks-secure` when the change touches
-auth, input, secrets, data, infra, CI, or agent configuration. Do not load it for a
-clean review where the baseline already passes.
+auth, input, secrets, data, infra, CI, or agent configuration, and accept that it is
+overhead when the baseline already finds everything. Do not load it for a clean
+review where the baseline already passes.
 
 ## Limitations
 
 - The checks are deterministic regex checks over the requested `security.json`.
   They measure whether the report contains the expected issue classes, not whether
   every sentence is correct.
-- One fixture is not a general security capability. The tenant ceiling and a
-  held-out fixture are still needed before a public claim.
+- One fixture is not a general security capability. Only `release-security` shows a
+  gain; the clean, tenant, and held-out fixtures are ceilings.
 - Competitor packs (ECC, GSD, SuperPowers) were not run on these fixtures.
-- On ceiling tasks the kit is overhead: about 2.5× wall time and 1.7×–3.1× total
+- On ceiling tasks the kit is overhead: about 2.5× wall time and 1.7×–4.4× total
   tokens per accepted task.

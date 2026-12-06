@@ -82,14 +82,15 @@ The first rebuild fixture is `release-security`:
 - +73.3 percentage points, Newcombe 95% interval [+39.1, +87.4] pp;
 - clean ceiling: kit 5/5, baseline 4/5;
 - tenant ceiling: kit 5/5, baseline 5/5;
+- held-out ceiling: kit 5/5, baseline 5/5;
 - total tokens per accepted task on `release-security`: 196,528 for the kit vs
-  268,748 for the baseline. On ceiling tasks the kit is overhead (1.7×–3.1× total
+  268,748 for the baseline. On ceiling tasks the kit is overhead (1.7×–4.4× total
   per accepted).
 
-`ks-secure` remains a narrow candidate: the tenant ceiling shows no advantage, and
-a held-out fixture plus competitor packs are still unverified. Full record:
-`docs/verification/security-evidence.md`. A skill without a measured advantage over
-pure DeepSeek does not ship.
+`ks-secure` remains a narrow candidate: only `release-security` shows a gain;
+tenant and held-out are ceilings, and competitor packs are still unverified. Full
+record: `docs/verification/security-evidence.md`. A skill without a measured
+advantage over pure DeepSeek does not ship.
 
 ## Current release state
 
