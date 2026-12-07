@@ -7,6 +7,12 @@ Use this file when opening a new session without the previous context.
 - M1 core is committed as `924267c feat: implement M1 core`.
 - The compact checklist skill and security evidence are committed as
   `70cb40b feat(security): adopt compact checklist skill`.
+- Review, plan, test, build, API, and data rules were measured and merged into the
+  core router; their separate skills were removed. The latest commits record the
+  ceilings and the merge decisions.
+- Portfolio: core + `ks-secure` candidate. There is no separate skill for plan,
+  review, test, build, API, data, or design.
+- Private release readiness and blockers: `docs/release-readiness.md`.
 - Working tree: clean at the last check.
 - `main` is ahead of `origin/main` by the rebuild commits. No push was made.
 - Local Node: `v26.13.0`. CI matrix targets Node 22 and 24; that matrix was not
@@ -38,7 +44,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, checkli
 
 - `npm test`: 124 passed.
 - `npm run test:coverage`: 88.93% line, 75.65% branch, 86.84% function.
-- `npm pack --dry-run`: 46 files, 57.9 kB, private.
+- `npm pack --dry-run`: 46 files, 58.2 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -127,7 +133,11 @@ docs/verification/   M1, security, review, test, plan, data, build, api, checkli
 ## Not verified
 
 - CI on Node 22 and 24.
-- A held-out fixture where the baseline fails on a different mechanism.
+- A held-out fixture where the baseline fails on a different security mechanism.
+- A second discriminating fixture for review or planning; both second fixtures were
+  ceilings.
+- The M4 pilot with one participant.
+- A design rubric and fixture; `ks-design` is not shipped.
 - Public capability claim beyond the narrow authorization result.
 - Browser-rendered UI checks; `ui-audit` is static only.
 - Design source license confirmation and a measured `ks-design` skill; the packaged

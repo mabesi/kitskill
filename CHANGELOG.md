@@ -9,7 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Rebuild note: the entries below describe the archived implementation and its
 > measurements. They are historical evidence, not claims for the rebuilt package.
-> The rebuild starts at `0.3.0-alpha.0` and has no skill quality claim yet.
+> The rebuild is `0.3.0-alpha.0`; it is private and has no public skill claim.
+
+### Rebuild
+
+- Core: hash-aware installer, always-on router, project memory, `doctor`,
+  `update`, `uninstall`, and six deterministic scripts, with 124 tests.
+- `ks-secure`: narrow measured candidate for unadvertised authorization and
+  state-change/NoSQL defects; it does not claim general security review.
+- Plan, review, test, build, API, and data guidance were measured and merged into
+  the core; no separate skill ships for them.
+- Design references are packaged but the `ks-design` skill is not installed.
+- Private release readiness and blockers: `docs/release-readiness.md`.
 
 ### Verification
 

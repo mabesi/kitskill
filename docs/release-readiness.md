@@ -46,7 +46,7 @@ Limits:
 
 - `npm test`: 124 tests, 0 failed.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 46 files, 57.9 kB, private.
+- `npm pack --dry-run`: 46 files, 58.2 kB, private.
 - `node bin/kitskill.mjs init --target <tmp> --runtime opencode` then
   `doctor`: `verdict: PASS`, 16 created files plus the `AGENTS.md` block.
 - `node templates/scripts/security-audit.mjs .`: 0 candidates.

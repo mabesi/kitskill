@@ -215,8 +215,27 @@ task (22,911 input / 126,005 total) than the kit (19,436 / 184,850). So `ks-plan
 merged into the core router Plan section instead of shipping as a separate skill. Full
 record: `docs/verification/plan-evidence.md`.
 
+## Other measured rules
+
+`build-idempotency`, 5 reps: baseline 5/5, kit 5/5. Both fixed the concurrent
+double-charge; the kit used ~3.1× input and ~5.1× total per accepted. Ceiling; the
+atomic side-effect rule moved to the router guardrails.
+
+`api-contract`, 5 reps: baseline 5/5, kit 5/5 on all six checks. The kit used ~2.2×
+input and ~3.4× total per accepted. Ceiling; the version, error, cursor, and
+idempotency rules moved to the router guardrails.
+
+`data-migration`, 5 reps (second prompt): baseline 5/5; kit 1/5 completed with 4/5
+checks and four 900s timeouts. Quality ceiling plus kit slowness; the safe migration
+sequence moved to the router Data section. The timeout makes the cost comparison
+`UNVERIFIED`.
+
+Full records: `docs/verification/build-evidence.md`,
+`docs/verification/api-evidence.md`, and `docs/verification/data-evidence.md`.
+
 ## Current release state
 
 - Published npm version: `kitskill@0.2.2` (unchanged).
 - This tree is a rebuild; do not publish it.
+- Private release readiness and blockers: `docs/release-readiness.md`.
 - No telemetry, no runtime network calls, no secrets.
