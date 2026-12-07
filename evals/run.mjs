@@ -401,7 +401,11 @@ async function readRecords(file) {
 }
 
 export async function runOne(fixture, options = {}) {
-  const { agent = 'baseline', model = DEFAULT_MODEL, timeoutMs = DEFAULT_TIMEOUT_MS } = options;
+  const {
+    agent = 'baseline',
+    model = DEFAULT_MODEL,
+    timeoutMs = options.timeout ?? DEFAULT_TIMEOUT_MS,
+  } = options;
   const keep = Boolean(options.keep);
   const dir = await prepare(fixture, { agent, dir: options.dir });
   try {
