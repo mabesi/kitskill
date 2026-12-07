@@ -164,6 +164,31 @@ test('security-audit flags a blacklist sanitizer', () => {
   assert.ok(findings.some((item) => item.rule === 'xss-blacklist'));
 });
 
+test('security-audit covers JWT kid, algorithm confusion, redirects, mass assignment, logs, and cache', () => {
+  const findings = scanText(
+    'surface.js',
+    [
+      'const key = readFileSync(`/etc/keys/${decoded.header.kid}`, "utf8");',
+      "jwt.verify(token, key, { algorithms: ['RS256', 'HS256'] });",
+      "if (next.startsWith('/')) location = next;",
+      'Object.assign(user, req.body);',
+      'console.log(`auth=${req.headers.authorization}`);',
+      "const key = req.headers['x-forwarded-host'] + req.url;",
+    ].join('\n'),
+  );
+  const rules = new Set(findings.map((item) => item.rule));
+  for (const rule of [
+    'jwt-kid-path',
+    'jwt-alg-confusion',
+    'open-redirect-candidate',
+    'mass-assignment',
+    'pii-in-log',
+    'cache-poison-candidate',
+  ]) {
+    assert.ok(rules.has(rule), `missing ${rule}`);
+  }
+});
+
 test('security-audit spares an escaped HTML template', () => {
   const findings = scanText(
     'render.js',

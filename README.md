@@ -25,6 +25,11 @@ the npm tarball.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
+- Lazy references for authorization/state change, output encoding, web checklist,
+  and agent/supply-chain review.
+- Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
+  `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
+  poisoning.
 - Tests with the Node built-in test runner and zero dependencies.
 
 ## Usage
@@ -54,6 +59,8 @@ Project memory files are created once and never overwritten by `update`.
 .agents/skills/ks-secure/SKILL.md
 .agents/skills/ks-secure/references/web-checklist.md
 .agents/skills/ks-secure/references/agent-supply-chain.md
+.agents/skills/ks-secure/references/authz-state-change.md
+.agents/skills/ks-secure/references/output-encoding.md
 state/STATE.md
 memory/PROJECT.md
 memory/decisions/ADR-0000-template.md

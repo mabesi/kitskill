@@ -275,6 +275,27 @@ remote-code-execution sink. Old tenant records were discarded and the fixture wa
 rerun. This is recorded because the fixture changed after a result, which is normally
 a red flag; here the change fixes a wrong answer key.
 
+## Capability expansion
+
+After the measured runs, the skill gained focused lazy references and additional
+deterministic candidate rules:
+
+- `references/authz-state-change.md`: object/tenant/role authorization, mass
+  assignment, CSRF, GET mutation, idempotency, races, webhooks.
+- `references/output-encoding.md`: HTML/attribute/URL/JS/CSS contexts, sinks,
+  sanitizers, CSP.
+- Scanner rules: `jwt-kid-path`, `jwt-alg-confusion`,
+  `open-redirect-candidate`, `mass-assignment`, `pii-in-log`,
+  `cache-poison-candidate`, plus the earlier `state-change-candidate`,
+  `nosql-candidate`, `xss-candidate`, and `xss-blacklist`.
+- The report workflow now requires reading the written report back and parsing it.
+
+These are test-backed capability additions, not new quality claims. The measured
+claims above come from the code before the last reference/rule expansion; a formal
+rerun is pending for the expanded skill. The added rules do not match the
+`release-security` or `heldout-injection` fixtures, and the `heldout-subtle` and
+`heldout-xss` fixtures already pass 15/15 with the earlier rules.
+
 ## Decision
 
 `ks-secure` has a replicated, measured advantage on three fixtures and two

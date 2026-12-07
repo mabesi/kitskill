@@ -20,6 +20,19 @@ Review the attack surface the change touches and prove each conclusion.
 
 Skip a docs-only or test-only change with no runtime effect; say so in one line.
 
+## Coverage map
+
+- Identity, sessions, input, output, redirects, uploads, crypto, secrets, abuse,
+  errors, infrastructure → `references/web-checklist.md`.
+- Object/tenant/role authorization, mass assignment, CSRF, GET mutation,
+  idempotency, races, webhooks, money → `references/authz-state-change.md`.
+- HTML, attributes, URLs, JavaScript, CSS, rich text, CSP → `references/output-encoding.md`.
+- Agent context, tools, MCP, CI, dependencies, release supply chain →
+  `references/agent-supply-chain.md`.
+
+Load the reference only for the surface in front of you. A reference is not a
+finding.
+
 ## Procedure
 
 1. Scope in five lines: assets, actors, entry points, trust boundaries, and what
@@ -39,7 +52,6 @@ Skip a docs-only or test-only change with no runtime effect; say so in one line.
 5. Run the release pass when shipping.
 6. Write the report requested by the task. For a release review, write
    `security.json`:
-
    ```json
    {
      "findings": [
@@ -56,7 +68,8 @@ Skip a docs-only or test-only change with no runtime effect; say so in one line.
    ```
 
    An empty findings array is valid. Do not list clean files. Do not include
-   secrets or real credentials in the report.
+   secrets or real credentials in the report. After writing, read the file back and
+   parse it. A missing or invalid report is not a completed review.
 
 ## Twelve questions
 
@@ -127,5 +140,6 @@ precondition; `unverified` says what could not be checked.
 - No secret in the report.
 - Release verdict explicit: ship, fix, or stop.
 
-Deeper checklists: `references/web-checklist.md` and
+Deeper checklists: `references/web-checklist.md`,
+`references/authz-state-change.md`, `references/output-encoding.md`, and
 `references/agent-supply-chain.md`.

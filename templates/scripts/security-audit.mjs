@@ -88,6 +88,64 @@ const RULES = [
     scenario: 'A forged token can be accepted; verify with the configured key.',
   },
   {
+    id: 'jwt-kid-path',
+    severity: 'high',
+    confidence: 'medium',
+    pattern:
+      /(?=.*\bkid\b)(?=.*(?:readFile|readFileSync|path\.(?:join|resolve)|createReadStream)).+/i,
+    message: 'JWT key id reaches a file path',
+    scenario:
+      'A caller-controlled kid can traverse the keys directory; resolve it against a trusted allowlist.',
+  },
+  {
+    id: 'jwt-alg-confusion',
+    severity: 'high',
+    confidence: 'medium',
+    pattern: /algorithms\s*:\s*\[[^\]]*['"](?:HS256|RS256)['"][^\]]*['"](?:HS256|RS256)['"]/i,
+    message: 'JWT verification allows both symmetric and asymmetric algorithms',
+    scenario:
+      'Mixing HS256 and RS256 enables algorithm confusion unless keys are separated by type.',
+  },
+  {
+    id: 'open-redirect-candidate',
+    severity: 'medium',
+    confidence: 'low',
+    pattern:
+      /\b(?:next|redirect|returnUrl|return_to|url)\b[^\n]{0,80}startsWith\s*\(\s*['"]\/['"]|location\s*:\s*(?:next|redirect|url)\b/i,
+    message: 'redirect target is checked with a prefix test',
+    scenario:
+      'Protocol-relative or backslash targets can escape the prefix; validate against an allowlist.',
+  },
+  {
+    id: 'mass-assignment',
+    severity: 'high',
+    confidence: 'medium',
+    pattern: /Object\.assign\s*\([^)]*,\s*req\.(?:body|query)\)|\.\.\.req\.body\b/,
+    message: 'request body is merged into a model',
+    scenario:
+      'A caller can set fields such as role, owner, or id; allowlist writable fields.',
+  },
+  {
+    id: 'pii-in-log',
+    severity: 'medium',
+    confidence: 'medium',
+    pattern:
+      /(?:console\.(?:log|info|debug)|logger\.(?:info|debug|log))\s*\([^)]*(?:authorization|token|password|email|req\.body|req\.headers)/i,
+    message: 'request credentials or personal data can reach logs',
+    scenario:
+      'Logs are exported and retained; redact credentials and personal data before logging.',
+  },
+  {
+    id: 'cache-poison-candidate',
+    severity: 'medium',
+    confidence: 'low',
+    pattern:
+      /(?=.*(?:req\.headers\[['"]x-forwarded-host['"]\]|req\.headers\.host|x-forwarded-host['"]?\s*[:=]))(?=.*(?:cache|key|location|redirect)).+/i,
+    message: 'host header can influence cache or redirect behavior',
+    scenario:
+      'An attacker can poison a shared cache or redirect via Host/X-Forwarded-Host; use the canonical origin.',
+  },
+  {
     id: 'weak-password-hash',
     severity: 'high',
     confidence: 'high',
@@ -327,7 +385,7 @@ function xssCandidates(file, text, findings) {
     );
     if (!hasInput) continue;
     if (
-      /\b(?:innerHTML|outerHTML)\s*=|dangerouslySetInnerHTML|document\.write\s*\(/.test(line) ||
+      /\b(?:innerHTML|outerHTML)\s*=|dangerouslySetInnerHTML\s*=\s*\{\{|document\.write\s*\(/.test(line) ||
       /return\s+`[^`]*<[^>]+>[^`]*\$\{/.test(line) ||
       /(?:res\.(?:send|write)|response\.(?:send|write))\s*\([^)]*<[^>]+>[^)]*\$\{/.test(line)
     ) {

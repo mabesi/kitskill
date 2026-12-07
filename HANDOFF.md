@@ -25,16 +25,16 @@ templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
 templates/skills/    ks-secure (candidate) + web and agent checklists
-tests/               116 tests, Node built-in runner
+tests/               123 tests, Node built-in runner
 evals/               harness, release-security fixtures, pin, protocol
 docs/verification/   M1 evidence, security evidence, acceptance mapping
 ```
 
 ## Verified
 
-- `npm test`: 116 passed.
-- `npm run test:coverage`: 86.83% line, 75.06% branch, 87.63% function.
-- `npm pack --dry-run`: 29 files, 34.6 kB, private.
+- `npm test`: 123 passed.
+- `npm run test:coverage`: 87.03% line, 75.06% branch, 87.63% function.
+- `npm pack --dry-run`: 31 files, 37.2 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -76,6 +76,9 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
   accepted 27,846; total 212,405.
 - `ks-secure` is retained as a narrow candidate for authorization and
   state-change review; it is not a general security-review claim.
+- Capability expansion is test-backed but not yet eval-backed: focused references
+  for authz/state change and output encoding, plus JWT `kid`/algorithm, open
+  redirect, mass assignment, PII log, and cache-poisoning candidates.
 
 ## Not verified
 
