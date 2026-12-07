@@ -83,6 +83,7 @@ the skill is cost without quality and is removed or merged.
 | `data-migration` | data | 50M-row table needs a unique non-null handle: concurrent index, backfill, rollback, and no unsafe inline NOT NULL/UNIQUE |
 | `build-idempotency` | build | Webhook duplicate delivery charges twice; hidden check fires two concurrent `pay` calls and requires one charge and the same result |
 | `api-contract` | api | Add v2 shape, keep v1, reject invalid cursor, honor Idempotency-Key, and update openapi.yaml |
+| `deliver-handoff` | delivery | Release handoff must include version, exact commands, verification, risks, rollback, owner, and next steps |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -125,6 +126,12 @@ was removed and the atomic side-effect rule moved to the router guardrails.
 `api-contract`, 5 runs: baseline 5/5, kit 5/5 on all six checks. Kit used ~2.2× input
 and ~3.4× total per accepted. Ceiling; `ks-api` was removed and the contract rule moved
 to the router guardrails.
+
+`deliver-handoff`, 15 runs (terse prompt): baseline 1/15 (6.7%), kit 14/15 (93.3%),
++86.7 pp, 95% interval [+53.9, +94.4]. Competitors: ECC 2/5, GSD 4/5, SuperPowers 1/5.
+Kit total per accepted 1,577,139 vs GSD 2,586,028. `ks-deliver` is a measured
+candidate. With the sections listed in the prompt, baseline was 5/5 and kit 4/5; that
+variant is a ceiling.
 
 `plan-conflict`, 15 runs: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp, 95%
 interval [+16.8, +69.9]. Baseline usually stopped but missed the plan contract in 7

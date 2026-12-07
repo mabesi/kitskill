@@ -14,7 +14,7 @@ Load only what the task needs.
 - Auth, input, secrets, upload, payments, infra, CI, agent config → `ks-secure`
 - Public API contract → Review and the contract guardrail below
 - Schema, migration, query, retention → Data below
-- Handoff, release, runbook → Evidence below
+- Handoff, release, runbook → `ks-deliver`
 
 ## Escalation floor
 
@@ -23,7 +23,8 @@ CI, agent config, migrations, or personal data.
 
 Use Plan when the request conflicts with a recorded decision, the README, a public
 contract, or the agreed scope. Use Review when the diff changes a contract, auth, data
-shape, a migration, or more than five files.
+shape, a migration, or more than five files. Use `ks-deliver` for a release handoff or
+runbook.
 
 ## Plan
 

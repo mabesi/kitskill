@@ -10,8 +10,8 @@ Use this file when opening a new session without the previous context.
 - Review, plan, test, build, API, and data rules were measured and merged into the
   core router; their separate skills were removed. The latest commits record the
   ceilings and the merge decisions.
-- Portfolio: core + `ks-secure` candidate. There is no separate skill for plan,
-  review, test, build, API, data, or design.
+- Portfolio: core + `ks-secure` and `ks-deliver` candidates. There is no separate skill
+  for plan, review, test, build, API, data, or design.
 - Private release readiness and blockers: `docs/release-readiness.md`.
 - Working tree: clean at the last check.
 - `main` is ahead of `origin/main` by the rebuild commits. No push was made.
@@ -34,17 +34,19 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-secure (candidate), ks-design references
+templates/skills/    ks-deliver, ks-secure (candidates), ks-design references
 tests/               124 tests, Node built-in runner
-evals/               harness, security/review/plan/data/build/api fixtures, pin, protocol
-docs/verification/   M1, security, review, test, plan, data, build, api, checklist evidence
+evals/               harness, security/review/plan/data/build/api/deliver fixtures, pin,
+                     protocol
+docs/verification/   M1, security, review, test, plan, data, build, api, deliver,
+                     checklist evidence
 ```
 
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 88.93% line, 75.65% branch, 86.84% function.
-- `npm pack --dry-run`: 46 files, 58.2 kB, private.
+- `npm run test:coverage`: 89.09% line, 75.68% branch, 86.84% function.
+- `npm pack --dry-run`: 48 files, 59.5 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -97,6 +99,12 @@ docs/verification/   M1, security, review, test, plan, data, build, api, checkli
 - `api-contract`, 5 reps per arm: baseline 5/5, kit 5/5 on all six checks. Kit ~2.2×
   input and ~3.4× total per accepted. Ceiling; `ks-api` was removed and the contract
   rule moved to the router guardrails.
+- `deliver-handoff`, 15 reps per arm (terse prompt): baseline 1/15 (6.7%), kit 14/15
+  (93.3%), +86.7 pp, interval [+53.9, +94.4]. Competitors: ECC 2/5, GSD 4/5,
+  SuperPowers 1/5. Kit has the highest pass rate and the lowest total per accepted
+  (1,577,139 vs GSD 2,586,028). `ks-deliver` is a narrow measured candidate.
+- When the prompt explicitly listed the handoff sections, baseline was 5/5 and the kit
+  4/5; that variant is a ceiling and is recorded as prompt sensitivity, not a claim.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.

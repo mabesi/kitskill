@@ -1,7 +1,8 @@
 # Kit Skill — rebuild
 
-Status: **M1 core implemented; skills not yet shipped.** The package is private and
-is not published from this tree. No skill has a quality claim for the rebuild.
+Status: **M1 core implemented; `ks-secure` and `ks-deliver` are narrow measured
+candidates.** The package is private and is not published from this tree. No skill is
+shipped as a public general capability claim.
 
 ## Source of truth
 
@@ -24,7 +25,10 @@ the npm tarball.
 - Six deterministic scripts under `.kitskill/scripts/`.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
-  evaluation. It is not a shipped claim until the evidence gate passes.
+  evaluation. It is a narrow measured candidate, not a general security claim.
+- A candidate `ks-deliver` skill under `.agents/skills/ks-deliver/`, installed for
+  evaluation. It improves handoff completeness when the prompt does not list the
+  sections; it is not a general documentation claim.
 - API contract guidance lives in the core: keep v1, add v2, stable error code, reject
   invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
 - Build guidance lives in the core: reproduce the cause, reserve side effects
@@ -75,6 +79,8 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/ui-audit.mjs
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
+.agents/skills/ks-deliver/SKILL.md
+.agents/skills/ks-deliver/references/handoff-checklist.md
 .agents/skills/ks-secure/SKILL.md
 .agents/skills/ks-secure/references/web-checklist.md
 .agents/skills/ks-secure/references/agent-supply-chain.md
@@ -214,6 +220,25 @@ against the pure baseline. `plan-ambiguity` (5 reps) was a ceiling: baseline 5/5
 task (22,911 input / 126,005 total) than the kit (19,436 / 184,850). So `ks-plan` was
 merged into the core router Plan section instead of shipping as a separate skill. Full
 record: `docs/verification/plan-evidence.md`.
+
+## Delivery evidence
+
+`deliver-handoff`, 15 reps per arm, with a terse prompt that does not list the handoff
+sections: the release adds `GET /health` and bumps to `1.4.0`.
+
+- baseline 1/15 (6.7%), kit 14/15 (93.3%);
+- +86.7 pp, Newcombe 95% interval [+53.9, +94.4];
+- baseline omitted `risk` and `owner-and-next` in almost every run; the kit missed
+  `start-command` once;
+- total per accepted task: 1,577,139 for the kit vs 7,416,960 for the baseline.
+
+Competitors on the same fixture: ECC 2/5 (40%), GSD 4/5 (80%), SuperPowers 1/5 (20%).
+The kit has the highest pass rate and the lowest total per accepted task; against GSD
+it is +13.3 pp at 0.61× the cost per accepted task.
+
+The claim is narrow: **a complete, executable handoff outline when the user does not
+supply the rubric**. When the prompt lists the sections, the baseline passes and the
+fixture is a ceiling. Full record: `docs/verification/deliver-evidence.md`.
 
 ## Other measured rules
 

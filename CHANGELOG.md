@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `update`, `uninstall`, and six deterministic scripts, with 124 tests.
 - `ks-secure`: narrow measured candidate for unadvertised authorization and
   state-change/NoSQL defects; it does not claim general security review.
+- `ks-deliver`: narrow measured candidate for a complete, executable handoff when the
+  prompt does not list the sections; it does not claim general documentation quality.
 - Plan, review, test, build, API, and data guidance were measured and merged into
   the core; no separate skill ships for them.
 - Design references are packaged but the `ks-design` skill is not installed.

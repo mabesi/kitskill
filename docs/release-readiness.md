@@ -13,6 +13,7 @@ publishing requires explicit approval at the time.
 |---|---|---|
 | Core router, installer, memory, verify, six scripts | ready | none; coverage and tests below |
 | `ks-secure` | candidate, measured | unadvertised authorization and state-change/NoSQL defects |
+| `ks-deliver` | candidate, measured | complete executable handoff when the prompt omits the section list |
 | Plan / review / test / build / api / data rules | merged into core | measured once; no separate skill |
 | `ks-design` references | packaged, not installed | none; needs a rubric and fixture |
 
@@ -33,6 +34,7 @@ removed rather than kept as catalog entries.
 | `build-idempotency` (5) | 5/5 | 5/5 | ceiling; removed |
 | `api-contract` (5) | 5/5 | 5/5 | ceiling; removed |
 | `data-migration` (5) | 5/5 | 1/5 completed | ceiling plus kit timeouts; removed |
+| `deliver-handoff` (15) | 1/15 | 14/15 | +86.7 pp [53.9, 94.4]; shipped candidate |
 
 Limits:
 
@@ -40,13 +42,15 @@ Limits:
   classes were ceiling or near-ceiling.
 - `review-seeded` is one discriminating fixture; a second seeded diff was a ceiling.
 - `plan-conflict` is one discriminating fixture; competitors reached the same quality.
+- `deliver-handoff` discriminates only when the prompt omits the section list; with the
+  list, the baseline passes and the fixture is a ceiling.
 - `data-migration` timeouts make its cost comparison unusable.
 
 ## Verification
 
 - `npm test`: 124 tests, 0 failed.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 46 files, 58.2 kB, private.
+- `npm pack --dry-run`: 48 files, 59.5 kB, private.
 - `node bin/kitskill.mjs init --target <tmp> --runtime opencode` then
   `doctor`: `verdict: PASS`, 16 created files plus the `AGENTS.md` block.
 - `node templates/scripts/security-audit.mjs .`: 0 candidates.
