@@ -1,18 +1,20 @@
 # kitskill router
 
-Load only the skill the task needs. Do not load every skill.
+Load only what the task needs.
 
 ## Triage
 
-- Unclear goal, requirements, conflict, or scope change → run Plan below before editing
-- New UI, visual direction, states, responsive behavior → `ks-design`
-- Implement, fix, debug, or backend change → `ks-build`
+- Unclear goal, requirements, conflict, or scope change → Plan below before editing
+- New UI, visual direction, states, responsive → use the project's design system; no
+  design skill ships in this build
+- Implement, fix, debug, or backend change → Guardrails below; reproduce, then add a
+  regression test
 - Review a diff → run `.kitskill/scripts/review-packet.mjs` and apply Review below
 - Tests, coverage, or regression → no separate skill; add a regression test, run the suite
 - Auth, input, secrets, upload, payments, infra, CI, agent config → `ks-secure`
-- Public API contract → `ks-api`
-- Schema, migration, query, retention → no separate skill; use Data below
-- Handoff, release, runbook → `ks-deliver`
+- Public API contract → Review and the contract guardrail below
+- Schema, migration, query, retention → Data below
+- Handoff, release, runbook → Evidence below
 
 ## Escalation floor
 
@@ -41,7 +43,7 @@ Verification:
 Each criterion must be observable as a command, fixture, observation, or review check.
 Name the smallest alternative when the route is fragile or conflicts with a decision.
 If a hard conflict or ambiguity changes the design, stop with FACT, ASSUMPTION,
-DECISION NEEDED, options, and a recommendation. A plan is not an implementation.
+DECISION NEEDED, options, and a recommendation.
 
 ## Review
 
@@ -76,8 +78,11 @@ Do not edit.
 - Restate the goal and acceptance criteria before editing.
 - Keep the diff inside the agreed scope; justify every extra file.
 - Reproduce or prove the cause before fixing.
+- Reserve a side effect atomically before performing it; a read-then-write check is not
+  idempotent under concurrency.
+- Never change a public response shape without a version and a consumer plan; keep a
+  stable error code, reject an invalid cursor, and honor an idempotency key.
 - Every bug fix gets a regression test.
-- Run the relevant command; never claim done without evidence.
 - Mark anything not run as `UNVERIFIED`.
 - Separate FACT, HYPOTHESIS, and DECISION.
 - Do not print secrets.

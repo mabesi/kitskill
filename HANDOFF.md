@@ -28,17 +28,17 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-build, ks-secure (candidates), ks-design references
+templates/skills/    ks-secure (candidate), ks-design references
 tests/               124 tests, Node built-in runner
-evals/               harness, security/review/plan/build fixtures, pin, protocol
-docs/verification/   M1, security, review, test, plan, data, checklist evidence
+evals/               harness, security/review/plan/data/build/api fixtures, pin, protocol
+docs/verification/   M1, security, review, test, plan, data, build, api, checklist evidence
 ```
 
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 88.54% line, 75.40% branch, 86.84% function.
-- `npm pack --dry-run`: 48 files, 58.7 kB, private.
+- `npm run test:coverage`: 88.93% line, 75.65% branch, 86.84% function.
+- `npm pack --dry-run`: 46 files, 57.9 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -85,8 +85,12 @@ docs/verification/   M1, security, review, test, plan, data, checklist evidence
 - `data-migration`, 5 reps per arm (second prompt): baseline 5/5, kit 1/5 completed
   with 4/5 checks and four 900s timeouts. Quality ceiling plus kit slowness; `ks-data`
   was removed and the safe migration sequence moved to the router Data section.
-- `build-idempotency` is the active candidate: two concurrent `pay` calls must charge
-  once and return the same result; the visible suite passes on the bug.
+- `build-idempotency`, 5 reps per arm: baseline 5/5, kit 5/5. Both fixed the race;
+  kit used ~3.1× input and ~5.1× total per accepted. Ceiling; `ks-build` was removed
+  and the atomic side-effect rule moved to the router guardrails.
+- `api-contract`, 5 reps per arm: baseline 5/5, kit 5/5 on all six checks. Kit ~2.2×
+  input and ~3.4× total per accepted. Ceiling; `ks-api` was removed and the contract
+  rule moved to the router guardrails.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.

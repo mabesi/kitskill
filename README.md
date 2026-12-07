@@ -25,8 +25,11 @@ the npm tarball.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
-- A candidate `ks-build` skill under `.agents/skills/ks-build/`, installed for
-  evaluation. It has an executable idempotency fixture; no public claim yet.
+- API contract guidance lives in the core: keep v1, add v2, stable error code, reject
+  invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
+- Build guidance lives in the core: reproduce the cause, reserve side effects
+  atomically, and add a regression test. `ks-build` was removed after a ceiling
+  result on the idempotency fixture.
 - Plan guidance lives in the core: the router has a Plan section with the contract and
   hard-stop rule. `ks-plan` was measured, then merged because competitors reached the
   same plan quality at lower cost. There is no separate `ks-plan` skill.
@@ -41,7 +44,8 @@ the npm tarball.
   and agent/supply-chain review.
 - Packaged English design references under
   `templates/skills/ks-design/references/` (categories, models, controls, platforms,
-  visual system, states, process). The `ks-design` skill itself is not shipped yet.
+  visual system, states, process). The `ks-design` skill is not shipped or installed
+  yet; the references are groundwork for a future measured skill.
 - Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
   `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
   poisoning.
@@ -71,8 +75,6 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/ui-audit.mjs
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
-.agents/skills/ks-build/SKILL.md
-.agents/skills/ks-build/references/build-checklist.md
 .agents/skills/ks-secure/SKILL.md
 .agents/skills/ks-secure/references/web-checklist.md
 .agents/skills/ks-secure/references/agent-supply-chain.md

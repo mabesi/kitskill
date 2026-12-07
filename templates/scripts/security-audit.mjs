@@ -568,7 +568,11 @@ function main(argv) {
       process.stdout.write(
         `candidates: ${result.candidates.length} (high: ${result.summary.high}, medium: ${result.summary.medium}, low: ${result.summary.low})\n`,
       );
-      process.stdout.write('verdict: CANDIDATES (confirm each with a scenario)\n');
+      process.stdout.write(
+        result.candidates.length === 0
+          ? 'verdict: CLEAN (no candidate rules matched)\n'
+          : 'verdict: CANDIDATES (confirm each with a scenario)\n',
+      );
     }
     const failed = result.candidates.some((item) => meetsThreshold(item.severity, threshold));
     return failed ? 1 : 0;
@@ -577,7 +581,7 @@ function main(argv) {
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  main(process.argv.slice(2)).then(
+  Promise.resolve(main(process.argv.slice(2))).then(
     (code) => {
       process.exitCode = code;
     },

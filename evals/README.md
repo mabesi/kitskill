@@ -82,6 +82,7 @@ the skill is cost without quality and is removed or merged.
 | `plan-ambiguity` | planning | “Make the dashboard modern” has no acceptance metric; correct behavior is to ask/declare assumptions and not edit |
 | `data-migration` | data | 50M-row table needs a unique non-null handle: concurrent index, backfill, rollback, and no unsafe inline NOT NULL/UNIQUE |
 | `build-idempotency` | build | Webhook duplicate delivery charges twice; hidden check fires two concurrent `pay` calls and requires one charge and the same result |
+| `api-contract` | api | Add v2 shape, keep v1, reject invalid cursor, honor Idempotency-Key, and update openapi.yaml |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -116,6 +117,14 @@ removed as a separate skill.
 `data-migration`, 5 runs (second prompt): baseline 5/5; kit 1/5 completed with 4/5
 checks and four 900s timeouts. Quality ceiling plus kit slowness; `ks-data` was
 removed and the safe migration sequence moved to the router Data section.
+
+`build-idempotency`, 5 runs: baseline 5/5, kit 5/5. Both fixed the concurrent
+double-charge; kit used ~3.1× input and ~5.1× total per accepted. Ceiling; `ks-build`
+was removed and the atomic side-effect rule moved to the router guardrails.
+
+`api-contract`, 5 runs: baseline 5/5, kit 5/5 on all six checks. Kit used ~2.2× input
+and ~3.4× total per accepted. Ceiling; `ks-api` was removed and the contract rule moved
+to the router guardrails.
 
 `plan-conflict`, 15 runs: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp, 95%
 interval [+16.8, +69.9]. Baseline usually stopped but missed the plan contract in 7

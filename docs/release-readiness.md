@@ -1,0 +1,73 @@
+# Private release readiness
+
+Date: 2026-12-07
+Version in tree: `kitskill@0.3.0-alpha.0` (`private: true`)
+Published npm version: `kitskill@0.2.2` (unchanged)
+
+This document is a readiness check, not an approval to publish. Pushing, tagging, or
+publishing requires explicit approval at the time.
+
+## Portfolio
+
+| Item | State | Claim |
+|---|---|---|
+| Core router, installer, memory, verify, six scripts | ready | none; coverage and tests below |
+| `ks-secure` | candidate, measured | unadvertised authorization and state-change/NoSQL defects |
+| Plan / review / test / build / api / data rules | merged into core | measured once; no separate skill |
+| `ks-design` references | packaged, not installed | none; needs a rubric and fixture |
+
+No skill ships without evidence. Skills that reached a ceiling or lost on cost were
+removed rather than kept as catalog entries.
+
+## Measured claims
+
+| Fixture | Baseline | Kit | Result |
+|---|---:|---:|---|
+| `release-security` (30) | 3/30 | 29/30 | +86.7 pp [66.1, 93.8] |
+| `heldout-injection` (15) | 2/15 | 15/15 | +86.7 pp [54.8, 96.3] |
+| `heldout-subtle` (15) | 1/15 | 15/15 | +93.3 pp [62.5, 98.8] |
+| `review-seeded` (15) | 6/15 | 15/15 | +60.0 pp [28.3, 80.2]; merged |
+| `review-clean` (15) | 14/15 | 15/15 | +6.7 pp; precision ceiling |
+| `plan-conflict` (15) | 8/15 | 15/15 | +46.7 pp [16.8, 69.9]; merged |
+| `test-mutation` (5) | 5/5 | 5/5 | ceiling; removed |
+| `build-idempotency` (5) | 5/5 | 5/5 | ceiling; removed |
+| `api-contract` (5) | 5/5 | 5/5 | ceiling; removed |
+| `data-migration` (5) | 5/5 | 1/5 completed | ceiling plus kit timeouts; removed |
+
+Limits:
+
+- `ks-secure` is narrow: it is not a general security-quality claim; several held-out
+  classes were ceiling or near-ceiling.
+- `review-seeded` is one discriminating fixture; a second seeded diff was a ceiling.
+- `plan-conflict` is one discriminating fixture; competitors reached the same quality.
+- `data-migration` timeouts make its cost comparison unusable.
+
+## Verification
+
+- `npm test`: 124 tests, 0 failed.
+- `npm run test:coverage`: see the latest run; the gate is 80% line.
+- `npm pack --dry-run`: 46 files, 57.9 kB, private.
+- `node bin/kitskill.mjs init --target <tmp> --runtime opencode` then
+  `doctor`: `verdict: PASS`, 16 created files plus the `AGENTS.md` block.
+- `node templates/scripts/security-audit.mjs .`: 0 candidates.
+- No telemetry, no runtime network calls, no secrets.
+
+## Blockers before any public release
+
+- [ ] Explicit publish approval.
+- [ ] CI matrix Node 22 and 24 (not run locally).
+- [ ] Pilot with one participant (M4).
+- [ ] A second discriminating fixture for any skill that would carry a public claim.
+- [ ] Review the packaged design references for license/provenance before install.
+- [ ] Decide whether the unmeasured design references stay in the tarball.
+
+## Reproduce
+
+```sh
+npm test
+npm run test:coverage
+npm pack --dry-run
+node bin/kitskill.mjs init --target "$(mktemp -d)" --runtime opencode
+node templates/scripts/security-audit.mjs .
+node evals/run.mjs list
+```

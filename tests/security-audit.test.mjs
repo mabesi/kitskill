@@ -245,6 +245,20 @@ test('security-audit CLI supports thresholds', async () => {
 
     const pass = runScript('security-audit.mjs', [dir, '--fail-on', 'none']);
     assert.equal(pass.status, 0);
+
+    const help = runScript('security-audit.mjs', ['--help']);
+    assert.equal(help.status, 0);
+    assert.match(help.stdout, /Usage:/);
+
+    const bad = runScript('security-audit.mjs', ['--fail-on', 'nope']);
+    assert.equal(bad.status, 1);
+
+    const cleanDir = await tempDir();
+    await write(cleanDir, 'clean.js', 'export const value = 1;\n');
+    const clean = runScript('security-audit.mjs', [cleanDir]);
+    assert.equal(clean.status, 0);
+    assert.match(clean.stdout, /verdict: CLEAN/);
+    await cleanup(cleanDir);
   } finally {
     await cleanup(dir);
   }
