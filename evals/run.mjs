@@ -21,6 +21,12 @@ const GSD_HOME =
 const SUPERPOWERS_PROFILE =
   process.env.KITSKILL_SUPERPOWERS_PROFILE ??
   path.join(ROOT, 'evals/competitors/superpowers-profile');
+const IMPECCABLE_PROFILE =
+  process.env.KITSKILL_IMPECCABLE_PROFILE ??
+  path.join(ROOT, 'evals/competitors/impeccable-profile');
+const UIPRO_PROFILE =
+  process.env.KITSKILL_UIPRO_PROFILE ??
+  path.join(ROOT, 'evals/competitors/uipro-profile');
 
 const GIT_ENV = {
   ...process.env,
@@ -70,6 +76,8 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
       'gsd-review',
       'superpowers',
       'superpowers-review',
+      'impeccable',
+      'uipro',
     ].includes(agent)
   ) {
     throw new Error(`unknown agent: ${agent}`);
@@ -183,7 +191,12 @@ export async function execute(
   const isEcc = agent === 'ecc';
   const isGsd = agent === 'gsd' || agent === 'gsd-review';
   const isSuperpowers = agent === 'superpowers' || agent === 'superpowers-review';
-  const hermetic = isEcc || isGsd || isSuperpowers ? null : await createHermeticConfig();
+  const isImpeccable = agent === 'impeccable';
+  const isUipro = agent === 'uipro';
+  const hermetic =
+    isEcc || isGsd || isSuperpowers || isImpeccable || isUipro
+      ? null
+      : await createHermeticConfig();
   try {
     const prompt =
       agent === 'kit' || agent === 'kit-checklist'
@@ -198,7 +211,11 @@ export async function execute(
                 ? `Use the installed SuperPowers workflow for this task. ${fixture.prompt}`
                 : agent === 'superpowers-review'
                   ? `Use the installed SuperPowers workflow. Invoke the requesting-code-review skill before writing. ${fixture.prompt}`
-                  : fixture.prompt;
+                  : agent === 'impeccable'
+                    ? `Use the installed Impeccable skill. ${fixture.prompt}`
+                    : agent === 'uipro'
+                      ? `Use the installed UI/UX Pro Max skills. ${fixture.prompt}`
+                      : fixture.prompt;
     const args = [
       '--standalone',
       'run',
@@ -221,6 +238,10 @@ export async function execute(
       env.GSD_HOME = GSD_HOME;
     } else if (isSuperpowers) {
       env.OPENCODE_CONFIG_DIR = SUPERPOWERS_PROFILE;
+    } else if (isImpeccable) {
+      env.OPENCODE_CONFIG_DIR = IMPECCABLE_PROFILE;
+    } else if (isUipro) {
+      env.OPENCODE_CONFIG_DIR = UIPRO_PROFILE;
     } else {
       env.XDG_CONFIG_HOME = hermetic.dir;
     }

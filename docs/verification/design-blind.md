@@ -50,4 +50,31 @@ node evals/run.mjs run design-blind-reject --agent kit --runs 5 --execute
 
 ## Result
 
-Pending.
+Sealed run, 5 reps per arm.
+
+`design-blind-reject`:
+
+| Arm | Passed | Rate |
+|---|---:|---:|
+| baseline | 5/5 | 100% |
+| kit | 5/5 | 100% |
+
+Ceiling. The rejection loop is not a differentiator when the prompt names the artifact
+and the stop.
+
+`design-blind`:
+
+| Arm | Passed | Rate |
+|---|---:|---:|
+| baseline | 5/5 | 100% |
+| kit | 5/5 | 100% |
+
+Both blind fixtures are ceilings. The baseline already proposes documented directions
+and stops when the prompt names the artifact. The skill follows the procedure but does
+not beat the baseline on it.
+
+## Interpretation
+
+Both blind fixtures are procedural. They confirm the skill follows the intended
+workflow but do not show a quality advantage. Visual quality needs a built artifact
+and a rendered/blind evaluation; that is the separate `design-fit` and judge track.

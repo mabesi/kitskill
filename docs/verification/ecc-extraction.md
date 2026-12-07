@@ -74,4 +74,4 @@ npm test
 ```
 
 Result is recorded in `docs/verification/search-first-evidence.md`. The guardrail line
-stays only if the gate passes; otherwise it is removed to protect the router budget.
+was removed because the fixture was a ceiling.
