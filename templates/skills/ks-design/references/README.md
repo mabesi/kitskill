@@ -17,6 +17,7 @@ English, operational subset.
 | `typography.md` | type personality, scale, hierarchy |
 | `visual-craft.md` | icons, photography, illustration, shape, surface, density |
 | `visual-directions.md` | 34 visual directions with use and risk |
+| `selection.md` | shortlist format, default mapping, rejection loop, replacements |
 | `states-accessibility.md` | states, feedback, accessibility, trust |
 | `process.md` | decision process, scoring, output format, checklist |
 | `contract-validation.md` | DESIGN.md, tokens, components, validation |
@@ -28,7 +29,7 @@ English, operational subset.
    `controls.md`.
 3. Adapt with `platforms.md`.
 4. Choose the visual system with `themes-palettes.md`, `typography.md`,
-   `visual-craft.md`, `visual-directions.md`.
+   `visual-craft.md`, `visual-directions.md`; shortlist and replace with `selection.md`.
 5. Validate with `states-accessibility.md`, `contract-validation.md`, `process.md`.
 
 Category does not determine style. Architecture, layout, identity, and design system
