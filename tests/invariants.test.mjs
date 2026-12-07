@@ -14,7 +14,11 @@ test('the package has no runtime or dev dependencies', () => {
 
 test('the package exposes the CLI and the test scripts', () => {
   assert.equal(packageJson.bin.kitskill, './bin/kitskill.mjs');
-  assert.equal(packageJson.scripts.test, 'node --test tests/');
+  assert.equal(packageJson.scripts.test, 'node --test "tests/*.test.mjs"');
+  assert.equal(
+    packageJson.scripts['test:coverage'],
+    'node --test --experimental-test-coverage "tests/*.test.mjs"',
+  );
   assert.ok(packageJson.files.includes('templates/'));
   assert.ok(packageJson.files.includes('lib/'));
 });
