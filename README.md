@@ -25,11 +25,16 @@ the npm tarball.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
+- A candidate `ks-build` skill under `.agents/skills/ks-build/`, installed for
+  evaluation. It has an executable idempotency fixture; no public claim yet.
 - Plan guidance lives in the core: the router has a Plan section with the contract and
   hard-stop rule. `ks-plan` was measured, then merged because competitors reached the
   same plan quality at lower cost. There is no separate `ks-plan` skill.
 - Review guidance lives in the core: `review-packet` emits the checklist and the
   router points to it. There is no separate `ks-review` skill.
+- Data guidance lives in the core: the router has the expand/backfill/concurrent-index
+  sequence. `ks-data` was removed after a ceiling result and timeouts; there is no
+  separate skill.
 - `ks-test` was evaluated and removed: the baseline is at ceiling on the mutation
   fixture and the kit only adds cost. The regression-test rule stays in the router.
 - Lazy references for authorization/state change, output encoding, web checklist,
@@ -66,6 +71,8 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/ui-audit.mjs
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
+.agents/skills/ks-build/SKILL.md
+.agents/skills/ks-build/references/build-checklist.md
 .agents/skills/ks-secure/SKILL.md
 .agents/skills/ks-secure/references/web-checklist.md
 .agents/skills/ks-secure/references/agent-supply-chain.md

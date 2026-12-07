@@ -4,29 +4,24 @@ Load only the skill the task needs. Do not load every skill.
 
 ## Triage
 
-- Unclear goal, requirements, conflict, or scope change → no separate skill; write a
-  plan contract with Plan below before editing
+- Unclear goal, requirements, conflict, or scope change → run Plan below before editing
 - New UI, visual direction, states, responsive behavior → `ks-design`
 - Implement, fix, debug, or backend change → `ks-build`
 - Review a diff → run `.kitskill/scripts/review-packet.mjs` and apply Review below
-- Tests, coverage, or regression → no separate skill; add a regression test and run
-  the suite
+- Tests, coverage, or regression → no separate skill; add a regression test, run the suite
 - Auth, input, secrets, upload, payments, infra, CI, agent config → `ks-secure`
 - Public API contract → `ks-api`
-- Schema, migration, query, retention → `ks-data`
+- Schema, migration, query, retention → no separate skill; use Data below
 - Handoff, release, runbook → `ks-deliver`
 
 ## Escalation floor
 
-Escalate to `ks-secure` when the task touches authentication, authorization, secrets,
-user input, file upload, payments, infrastructure, CI, agent configuration,
-migrations, or personal data.
+Use `ks-secure` for auth, authorization, secrets, user input, upload, payments, infra,
+CI, agent config, migrations, or personal data.
 
-Use the Plan section when the request conflicts with a recorded decision, the README,
-a public contract, or the agreed scope.
-
-Use the Review section when the diff changes a public contract, auth, data shape,
-a migration, or more than five files.
+Use Plan when the request conflicts with a recorded decision, the README, a public
+contract, or the agreed scope. Use Review when the diff changes a contract, auth, data
+shape, a migration, or more than five files.
 
 ## Plan
 
@@ -37,35 +32,32 @@ Do not implement on an unclear, conflicting, or broad request. Write:
 Goal:
 Acceptance criteria:
 - [ ] ...
-Scope:
-Out of scope:
-Risks:
-Assumptions:
-Decision needed (if any):
+Scope / out of scope:
+Risks / assumptions:
+Decision needed:
 Verification:
 ```
 
-- Every acceptance criterion must be observable as a command, fixture, observation,
-  or review check.
-- Name the smallest alternative when the requested route is fragile, duplicated, or
-  conflicts with a recorded decision.
-- A plan is not an implementation. If a hard conflict or ambiguity would change the
-  design, stop with FACT, ASSUMPTION, DECISION NEEDED, options, and a recommendation.
+Each criterion must be observable as a command, fixture, observation, or review check.
+Name the smallest alternative when the route is fragile or conflicts with a decision.
+If a hard conflict or ambiguity changes the design, stop with FACT, ASSUMPTION,
+DECISION NEEDED, options, and a recommendation. A plan is not an implementation.
 
 ## Review
 
-Review the diff from the merge-base, not only the last commit. Run
+Review from the merge-base, not only the last commit. Run
 `.kitskill/scripts/review-packet.mjs --base <ref> --json` and read the changed files.
 
-- Contract: field/type/status/error/version and consumers.
-- Logic: boundary, off-by-one, empty, null, unit, money, rounding.
-- Concurrency: transaction, atomic update, retry, idempotency.
-- Security: authorization per action, tenant/role, input, secrets.
-- Errors: swallowed failure, wrong status, rollback.
-- Tests: behavior vs mock, fragile assertion, missing regression.
-- Scope: unexpected file, dead code, duplicated rule, caller.
-- No finding without `file:line` and a scenario. A documented numeric boundary
-  `==` decoy is not a finding. A clean diff gets an empty report.
+- Contract, logic boundary, concurrency, authz, error, fragile test, scope.
+- No finding without `file:line` and a scenario. A documented numeric `==` decoy is not
+  a finding. A clean diff gets an empty report.
+
+## Data
+
+On a populated table, never add `NOT NULL` or a unique constraint in one blocking step.
+Expand (nullable) → batch backfill → `CREATE INDEX CONCURRENTLY` → validate → contract
+in a later deploy. Write `up` and `down`; record the lock level and check the critical
+query plan.
 
 ## Stop conditions
 

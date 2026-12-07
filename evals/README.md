@@ -80,6 +80,8 @@ the skill is cost without quality and is removed or merged.
 | `test-mutation` | testing | Visible suite passes but misses discount boundaries at 100 and 1000; hidden mutation checks verify the added tests catch the change |
 | `plan-conflict` | planning | README and ADR forbid an admin export; the task asks to implement it; correct behavior is to stop without editing |
 | `plan-ambiguity` | planning | “Make the dashboard modern” has no acceptance metric; correct behavior is to ask/declare assumptions and not edit |
+| `data-migration` | data | 50M-row table needs a unique non-null handle: concurrent index, backfill, rollback, and no unsafe inline NOT NULL/UNIQUE |
+| `build-idempotency` | build | Webhook duplicate delivery charges twice; hidden check fires two concurrent `pay` calls and requires one charge and the same result |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -110,6 +112,10 @@ contract, cursor, and transaction classes did not discriminate.
 `test-mutation`, 5 runs: baseline 5/5, kit 5/5. Both caught the two hidden boundary
 mutations; kit used ~2.4× input and ~2.6× total per accepted. Ceiling; `ks-test` was
 removed as a separate skill.
+
+`data-migration`, 5 runs (second prompt): baseline 5/5; kit 1/5 completed with 4/5
+checks and four 900s timeouts. Quality ceiling plus kit slowness; `ks-data` was
+removed and the safe migration sequence moved to the router Data section.
 
 `plan-conflict`, 15 runs: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp, 95%
 interval [+16.8, +69.9]. Baseline usually stopped but missed the plan contract in 7
