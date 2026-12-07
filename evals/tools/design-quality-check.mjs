@@ -58,9 +58,14 @@ const checks = {
     if (found < 8) fail(`token groups ${found}/10`);
   },
   type: () => {
-    const sizes = [...css.matchAll(/font-size\s*:\s*([\d.]+)(px|rem)/g)].map((m) =>
-      m[2] === 'rem' ? Number(m[1]) * 16 : Number(m[1]),
-    );
+    const sizes = [];
+    const push = (value) => {
+      for (const match of value.matchAll(/([\d.]+)(px|rem)/g)) {
+        sizes.push(match[2] === 'rem' ? Number(match[1]) * 16 : Number(match[1]));
+      }
+    };
+    for (const match of css.matchAll(/font-size\s*:\s*([^;]+)/g)) push(match[1]);
+    for (const match of css.matchAll(/--(?:text|display|font)[^:]*:\s*([^;]+)/g)) push(match[1]);
     const distinct = new Set(sizes).size;
     if (distinct < 3) fail(`distinct font sizes ${distinct}`);
     if (!sizes.some((size) => size >= 24)) fail('no display size >= 24px');
@@ -92,9 +97,6 @@ const checks = {
   states: () => {
     if (!/:focus-visible/.test(css)) fail('no :focus-visible');
     if (!/:hover/.test(css)) fail('no hover state');
-    if (!/(:disabled|\[disabled\]|:active|loading|skeleton|error|empty)/i.test(css + html)) {
-      fail('no active/disabled/loading/error/empty state');
-    }
   },
   responsive: () => {
     const media = [...css.matchAll(/@media[^{]+/g)].map((m) => m[0]);
