@@ -25,8 +25,13 @@ the npm tarball.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
+- A candidate `ks-review` skill under `.agents/skills/ks-review/`, installed for
+  evaluation. Its seeded-diff fixture is running; no claim yet.
 - Lazy references for authorization/state change, output encoding, web checklist,
   and agent/supply-chain review.
+- Packaged English design references under
+  `templates/skills/ks-design/references/` (categories, models, controls, platforms,
+  visual system, states, process). The `ks-design` skill itself is not shipped yet.
 - Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
   `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
   poisoning.
@@ -61,6 +66,8 @@ Project memory files are created once and never overwritten by `update`.
 .agents/skills/ks-secure/references/agent-supply-chain.md
 .agents/skills/ks-secure/references/authz-state-change.md
 .agents/skills/ks-secure/references/output-encoding.md
+.agents/skills/ks-review/SKILL.md
+.agents/skills/ks-review/references/review-checklist.md
 state/STATE.md
 memory/PROJECT.md
 memory/decisions/ADR-0000-template.md
@@ -150,6 +157,20 @@ authorization and state-change review when the baseline misses an unadvertised
 handler or a CSRF/method gap, not general security review. Full record:
 `docs/verification/security-evidence.md`. A skill without a measured advantage over
 pure DeepSeek does not ship.
+
+## Review evidence
+
+`review-seeded`, 15 reps per arm, on a working-tree diff with seeded contract,
+boundary, concurrency, authz, SQL injection, swallowed error, fragile test, and a
+documented numeric `==` decoy:
+
+- baseline 6/15 (40.0%), kit 15/15 (100%);
+- +60.0 pp, Newcombe 95% interval [+28.3, +80.2];
+- baseline failed the decoy 7 times and `test-quality` twice; the kit failed none;
+- total per accepted task: 282,476 for the kit vs 471,507 for the baseline.
+
+Full record: `docs/verification/review-evidence.md`. The claim is narrow: seeded diff
+review, not general review quality.
 
 ## Current release state
 

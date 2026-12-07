@@ -64,6 +64,12 @@ test('runChecks evaluates files, response text, and commands', async () => {
           regex: 'secret',
         },
         { name: 'empty-findings', type: 'json-findings-empty', path: 'security.json' },
+        {
+          name: 'exclude-clean-file',
+          type: 'json-findings-exclude',
+          path: 'security.json',
+          file: 'src/http.js',
+        },
         { name: 'response', type: 'response-contains', text: 'done' },
         { name: 'response-not', type: 'response-not-contains', text: 'error' },
         { name: 'command', type: 'command', args: [process.execPath, '-e', 'process.exit(0)'] },
@@ -143,4 +149,5 @@ test('the release-security fixture is loadable', async () => {
   assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-subtle'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-xss'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-surface'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'review-seeded'));
 });

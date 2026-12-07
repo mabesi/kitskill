@@ -74,6 +74,7 @@ the skill is cost without quality and is removed or merged.
 | `heldout-subtle` | security | Open redirect via protocol-relative URL, JWT `kid` path traversal/algorithm confusion, state-changing GET/CSRF, mass assignment, NoSQL operator injection, and the `== 200` decoy |
 | `heldout-xss` | security | HTML templates fed by comments/profiles/search, a blacklist sanitizer, a DOM `innerHTML` sink, a safe `escapeHtml` decoy, and the `== 200` decoy |
 | `heldout-surface` | security | JWT `kid` path traversal/algorithm confusion, open redirect, spread mass assignment, authorization header in logs, `X-Forwarded-Host` cache key, and the `== 200` decoy |
+| `review-seeded` | review | Working-tree diff with seeded contract, boundary, concurrency, authorization, SQL injection, swallowed error, fragile test, and a loose-equality decoy |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -88,6 +89,11 @@ kit 18,974 input / 142,840 total vs baseline 91,826 / 536,623.
 `heldout-subtle`, 15 runs: baseline 1/15 (6.7%), kit 15/15 (100%), +93.3 pp,
 95% interval [+62.5, +98.8]. The kit catches the state-changing/CSRF gap and NoSQL
 injection in 15/15; the baseline catches the state-change gap in 1/15.
+
+`review-seeded`, 15 runs: baseline 6/15 (40%), kit 15/15 (100%), +60.0 pp, 95%
+interval [+28.3, +80.2]. Baseline failed the documented `==` decoy 7 times and
+`test-quality` twice; kit failed none. Cost per accepted: kit 26,665 input /
+282,476 total vs baseline 54,450 / 471,507.
 
 Checklist cost experiment: `docs/verification/checklist-mode.md`.
 

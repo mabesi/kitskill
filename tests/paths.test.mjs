@@ -41,6 +41,8 @@ test('core entries include the router, every script, project memory, and skills'
   assert.ok(targets.includes('.agents/skills/ks-secure/references/web-checklist.md'));
   assert.ok(targets.includes('.agents/skills/ks-secure/references/authz-state-change.md'));
   assert.ok(targets.includes('.agents/skills/ks-secure/references/output-encoding.md'));
+  assert.ok(targets.includes('.agents/skills/ks-review/SKILL.md'));
+  assert.ok(targets.includes('.agents/skills/ks-review/references/review-checklist.md'));
 });
 
 test('memory entries are preserved and managed entries are not', () => {

@@ -16,9 +16,9 @@ Use this file when opening a new session without the previous context.
   capability claim. No release has been published.
 - The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
 - `specs/` is local and gitignored; `specs/SHA256SUMS` now records 39 files.
-- Design references expanded from `app-design-options_NEW.md` into 18 files
-  (categories, models, controls, platforms, states, process, visual craft,
-  34-direction catalog); `ks-design` is not shipped yet.
+- Design references expanded from `app-design-options_NEW.md` into 18 local files
+  and packaged as English operational references under
+  `templates/skills/ks-design/references/`; `ks-design` is not shipped yet.
 
 ## What exists
 
@@ -28,17 +28,17 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-secure (candidate) + web and agent checklists
+templates/skills/    ks-secure, ks-review (candidates), ks-design references
 tests/               124 tests, Node built-in runner
-evals/               harness, release-security fixtures, pin, protocol
-docs/verification/   M1 evidence, security evidence, acceptance mapping
+evals/               harness, security/review fixtures, pin, protocol
+docs/verification/   M1, security, review, checklist evidence
 ```
 
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 87.36% line, 75.16% branch, 87.63% function.
-- `npm pack --dry-run`: 31 files, 36.0 kB, private.
+- `npm run test:coverage`: 87.90% line, 75.38% branch, 87.23% function.
+- `npm pack --dry-run`: 48 files, 57.7 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -57,6 +57,10 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
   and NoSQL injection in every run; the baseline caught the state-change gap in
   1/15. Baseline cost per accepted 167,581 input and 950,912 total; kit 23,342 and
   170,766.
+- `review-seeded`, 15 reps per arm: baseline 6/15 (40%), kit 15/15 (100%), +60.0 pp,
+  Newcombe 95% interval [+28.3, +80.2]. Baseline failed the decoy 7 times and
+  `test-quality` twice; kit failed none. Cost per accepted: kit 26,665 input /
+  282,476 total vs baseline 54,450 / 471,507.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.
@@ -96,7 +100,8 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - A held-out fixture where the baseline fails on a different mechanism.
 - Public capability claim beyond the narrow authorization result.
 - Browser-rendered UI checks; `ui-audit` is static only.
-- Design reference packaging and third-party provenance.
+- Design source license confirmation and a measured `ks-design` skill; the packaged
+  English references exist, but the skill needs a fixture and evidence.
 
 ## Removed
 

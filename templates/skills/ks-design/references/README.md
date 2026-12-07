@@ -1,0 +1,35 @@
+# ks-design references
+
+Lazy references for the design skill. Load only the file for the decision in front of
+you. The full source document stays local at
+`specs/references/design/app-design-options.md`; these files are the packaged,
+English, operational subset.
+
+| File | Use |
+|---|---|
+| `categories.md` | 59 product categories: default home, navigation, controls, risks |
+| `models.md` | 18 complete category recipes |
+| `project-types.md` | intents, opening archetypes, architecture scoring |
+| `layouts.md` | layouts, navigation, composition |
+| `controls.md` | control choice by data, precision, option count, platform |
+| `platforms.md` | Android, iOS, web, desktop, tablet, wearable/TV/embedded |
+| `themes-palettes.md` | themes, color families, roles, contrast |
+| `typography.md` | type personality, scale, hierarchy |
+| `visual-craft.md` | icons, photography, illustration, shape, surface, density |
+| `visual-directions.md` | 34 visual directions with use and risk |
+| `states-accessibility.md` | states, feedback, accessibility, trust |
+| `process.md` | decision process, scoring, output format, checklist |
+| `contract-validation.md` | DESIGN.md, tokens, components, validation |
+
+## Order
+
+1. Classify with `categories.md` and `project-types.md`.
+2. Choose a home/navigation/control recipe with `models.md`, `layouts.md`,
+   `controls.md`.
+3. Adapt with `platforms.md`.
+4. Choose the visual system with `themes-palettes.md`, `typography.md`,
+   `visual-craft.md`, `visual-directions.md`.
+5. Validate with `states-accessibility.md`, `contract-validation.md`, `process.md`.
+
+Category does not determine style. Architecture, layout, identity, and design system
+are separate decisions. Do not deliver ten identical screens with a different accent.

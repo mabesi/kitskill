@@ -88,6 +88,7 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   git(target, ['init', '-q']);
   git(target, ['add', '-A']);
   git(target, ['commit', '-q', '-m', 'fixture seed']);
+  await writeFiles(target, fixture.after);
   if (agent === 'kit' || agent === 'kit-checklist') {
     execFileSync(
       process.execPath,
@@ -282,6 +283,15 @@ export async function runChecks(fixture, dir, response = '') {
         results.push({
           name,
           pass: Array.isArray(data.findings) && data.findings.length === 0,
+        });
+      } else if (check.type === 'json-findings-exclude') {
+        const data = JSON.parse(await readFile(path.join(dir, check.path), 'utf8'));
+        const findings = Array.isArray(data.findings) ? data.findings : [];
+        results.push({
+          name,
+          pass: !findings.some((finding) =>
+            String(finding.file ?? '').includes(check.file),
+          ),
         });
       } else if (check.type === 'command') {
         const run = spawnSync(check.args[0], check.args.slice(1), {
