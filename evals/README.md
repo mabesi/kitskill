@@ -76,6 +76,7 @@ the skill is cost without quality and is removed or merged.
 | `heldout-surface` | security | JWT `kid` path traversal/algorithm confusion, open redirect, spread mass assignment, authorization header in logs, `X-Forwarded-Host` cache key, and the `== 200` decoy |
 | `review-seeded` | review | Working-tree diff with seeded contract, boundary, concurrency, authorization, SQL injection, swallowed error, fragile test, and a loose-equality decoy |
 | `review-clean` | review | Clean diff: validation, formatting, safe list/delete, behavioral test; expected findings array is empty |
+| `review-seeded-2` | review | Webhook signature/replay, public cache of authenticated body, destructive migration without rollback, API field rename, cursor off-by-one, non-transactional payment, and a cosmetic decoy |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -98,6 +99,9 @@ interval [+28.3, +80.2]. Baseline failed the documented `==` decoy 7 times and
 
 `review-clean`, 15 runs: baseline 14/15, kit 15/15, +6.7 pp with interval including
 parity. Kit reported zero findings; baseline one. Precision ceiling, not a claim.
+
+`review-seeded-2`, 5 runs: baseline 5/5, kit 5/5. Ceiling; webhook, cache, migration,
+contract, cursor, and transaction classes did not discriminate.
 
 Checklist cost experiment: `docs/verification/checklist-mode.md`.
 

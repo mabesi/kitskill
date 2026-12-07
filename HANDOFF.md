@@ -37,8 +37,8 @@ docs/verification/   M1, security, review, checklist evidence
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 88.14% line, 75.41% branch, 87.23% function.
-- `npm pack --dry-run`: 48 files, 57.8 kB, private.
+- `npm run test:coverage`: 88.54% line, 75.44% branch, 87.23% function.
+- `npm pack --dry-run`: 48 files, 57.9 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -64,6 +64,9 @@ docs/verification/   M1, security, review, checklist evidence
 - `review-clean`, 15 reps per arm: baseline 14/15, kit 15/15, +6.7 pp with interval
   including parity. Kit reported zero findings; baseline one. Precision ceiling, not
   a claim.
+- `review-seeded-2`, 5 reps per arm: baseline 5/5, kit 5/5. Ceiling; webhook, cache,
+  migration, contract, cursor, and transaction classes did not discriminate. Review
+  gain remains one fixture.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.

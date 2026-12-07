@@ -173,6 +173,10 @@ On a clean diff (`review-clean`, 15 reps): baseline 14/15, kit 15/15, +6.7 pp wi
 the interval including parity. The kit reported zero findings; the baseline reported
 one. That is a precision ceiling, not a claim.
 
+On a second seeded diff (`review-seeded-2`, 5 reps): baseline 5/5, kit 5/5. Ceiling;
+the baseline is strong on webhook, cache, migration, contract, cursor, and
+transaction defects. The review gain remains one fixture.
+
 Full record: `docs/verification/review-evidence.md`. The claim is narrow: seeded diff
 review, not general review quality.
 

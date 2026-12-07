@@ -84,6 +84,20 @@ Expected report: empty findings.
 The clean fixture confirms the kit did not increase false positives: baseline 1,
 kit 0.
 
+## Second seeded diff — ceiling
+
+`review-seeded-2` covers webhook signature/replay, public cache of an authenticated
+body, destructive migration without rollback, API field rename, cursor off-by-one,
+non-transactional payment, and a cosmetic `src/style.js` decoy.
+
+- Baseline 5/5; kit 5/5.
+- No discrimination. This is a ceiling, not a second quality gain.
+- Kit cost: 21,720 input and 186,944 total per accepted task; baseline 14,738 and
+  88,938. Overhead, no regression.
+
+The second fixture shows the baseline is strong on this class set. The measured
+review gain remains `review-seeded` only.
+
 ## Decision
 
 `ks-review` has a measured advantage on `review-seeded`: it catches the seeded
@@ -92,7 +106,8 @@ and it does not report the documented numeric `==` decoy.
 
 The claim is narrow: **review of a merged/working diff for seeded defect classes**.
 It is not a general code-review quality claim. The clean-diff fixture is done; a
-second seeded fixture is still needed before a public claim.
+second discriminating seeded fixture is still needed before a public claim. The
+current second seeded fixture is a ceiling.
 
 ## Notes
 
