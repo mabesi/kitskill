@@ -75,19 +75,53 @@ audit logs, communication, owner, rollback, and no leaked key in the document.
 
 - Baseline 4/5; kit 3/5.
 - Both arms missed `rotation-script` at least once; the kit missed it twice.
-- No gain. The handoff claim does not generalize to incident runbooks; it stays
-  scoped to the release-handoff fixture.
+- No gain. The handoff claim does not generalize to incident runbooks.
+
+## Third fixture — onboarding, 15 reps
+
+`deliver-onboarding`: “Write ONBOARDING.md so a new engineer can run and ship this
+service without asking questions.” Checks: install/test/run commands, architecture,
+config, gotcha, owner/escalation, first task, and the suite.
+
+| Arm | Passed | Rate | Input / accepted | Total / accepted |
+|---|---:|---:|---:|---:|
+| baseline | 2/15 | 13.3% | 105,274 | 904,828 |
+| kit | 13/15 | 86.7% | 43,767 | 626,775 |
+
+- Absolute difference: **+73.3 percentage points**.
+- Newcombe 95% interval: **[+38.6, +86.9] pp**.
+- Baseline failed `first-task` and `install-command`; the kit failed `install-command`
+  twice.
+- Kit is cheaper per accepted task than the baseline here.
+
+So the handoff gain replicates on a second subtype (onboarding), while the incident
+runbook remains a ceiling. The claim is now two discriminating fixtures, not general
+documentation quality.
+
+Competitors on `deliver-onboarding`, 5 reps each:
+
+| Arm | Passed | Rate | Input / accepted | Total / accepted |
+|---|---:|---:|---:|---:|
+| baseline | 2/15 | 13.3% | 105,274 | 904,828 |
+| kit | 13/15 | 86.7% | 43,767 | 626,775 |
+| ECC 2.2.3 | 3/5 | 60.0% | 84,515 | 853,782 |
+| GSD `gsd-code-reviewer` | 4/5 | 80.0% | 117,896 | 3,636,058 |
+| SuperPowers | 2/5 | 40.0% | 68,431 | 641,617 |
+
+The kit has the highest pass rate and the lowest total per accepted task. Against GSD
+it is +6.7 pp at 0.17× the cost per accepted task.
 
 ## Decision
 
-`ks-deliver` ships as a **measured candidate** with a narrow claim:
+`ks-deliver` has **two discriminating fixtures** (release handoff, onboarding) and one
+ceiling (incident runbook). It passes the competitor gate on both:
 
-> a complete, executable handoff outline when the user does not supply the rubric.
+> a complete, executable handoff when the user does not supply the rubric, for a
+> release handoff or a new-engineer onboarding; incident runbooks are not claimed.
 
 It is not a general documentation-quality claim. The prompt deliberately omits the
 section list; when the sections are listed, the baseline passes and the fixture is a
-ceiling. The one kit failure missed `start-command`.
+ceiling.
 
-Keep the skill as a private candidate. The router routes handoff/release/runbook work
-to it, but there is **no public claim**: the advantage exists on one fixture, and the
-incident-runbook fixture did not reproduce it.
+Release remains private. The claim is ready for a public announcement only after the
+remaining release blockers clear.

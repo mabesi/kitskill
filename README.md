@@ -1,8 +1,9 @@
 # Kit Skill — rebuild
 
 Status: **M1 core implemented; `ks-secure` and `ks-deliver` are narrow measured
-candidates.** The package is private and is not published from this tree. No skill is
-shipped as a public general capability claim.
+candidates; `ks-design` is installed by owner decision with no measured advantage.**
+The package is private and is not published from this tree. No skill is shipped as a
+public general capability claim.
 
 ## Source of truth
 
@@ -29,6 +30,11 @@ the npm tarball.
 - A candidate `ks-deliver` skill under `.agents/skills/ks-deliver/`, installed for
   evaluation. It improves handoff completeness when the prompt does not list the
   sections; it is not a general documentation claim.
+- A `ks-design` skill under `.agents/skills/ks-design/`, installed by owner decision.
+  It classifies the product, shortlists 2-3 documented directions, recommends one,
+  writes `design-brief.md`, and stops for approval. It has no measured advantage and
+  no visual-quality claim; the fair fixture was baseline 4/5 vs kit 5/5 with the
+  interval including parity.
 - API contract guidance lives in the core: keep v1, add v2, stable error code, reject
   invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
 - Build guidance lives in the core: reproduce the cause, reserve side effects
@@ -48,9 +54,9 @@ the npm tarball.
   and agent/supply-chain review.
 - Packaged English design references under
   `templates/skills/ks-design/references/` (categories, models, controls, platforms,
-  visual system, states, process). The `ks-design` skill is not shipped or installed
-  yet; the references are groundwork for a future measured skill. Decision: they stay
-  in the tarball even without a measurement.
+  visual system, states, process, selection). The `ks-design` skill is installed and
+  loads them lazily; it is not measured for visual quality. Decision: the references
+  stay in the tarball even without a measurement.
 - Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
   `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
   poisoning.
@@ -80,6 +86,8 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/ui-audit.mjs
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
+.agents/skills/ks-design/SKILL.md
+.agents/skills/ks-design/references/ (17 lazy reference files)
 .agents/skills/ks-deliver/SKILL.md
 .agents/skills/ks-deliver/references/handoff-checklist.md
 .agents/skills/ks-secure/SKILL.md
@@ -237,11 +245,16 @@ Competitors on the same fixture: ECC 2/5 (40%), GSD 4/5 (80%), SuperPowers 1/5 (
 The kit has the highest pass rate and the lowest total per accepted task; against GSD
 it is +13.3 pp at 0.61× the cost per accepted task.
 
-The claim is narrow: **a complete, executable handoff outline when the user does not
-supply the rubric**. When the prompt lists the sections, the baseline passes and the
-fixture is a ceiling. A second fixture, `deliver-incident` (5 reps), was baseline 4/5
-vs kit 3/5: no gain, so the claim does not generalize to incident runbooks and stays
-private. Full record: `docs/verification/deliver-evidence.md`.
+On `deliver-onboarding` (15 reps): baseline 2/15 (13.3%), kit 13/15 (86.7%), +73.3 pp,
+interval [+38.6, +86.9]. Competitors: ECC 3/5, GSD 4/5, SuperPowers 2/5. The kit has
+the highest pass rate and the lowest total per accepted task (626,775 vs GSD
+3,636,058).
+
+The claim is narrow: **a complete, executable handoff when the user does not supply the
+rubric**, for a release handoff or a new-engineer onboarding. When the prompt lists the
+sections, the baseline passes and the fixture is a ceiling. A third fixture,
+`deliver-incident` (5 reps), was baseline 4/5 vs kit 3/5: incident runbooks are not
+claimed. Full record: `docs/verification/deliver-evidence.md`.
 
 ## Other measured rules
 

@@ -23,7 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   one fixture and private.
 - Plan, review, test, build, API, and data guidance were measured and merged into
   the core; no separate skill ships for them.
-- Design references are packaged but the `ks-design` skill is not installed.
+- Design references are packaged and `ks-design` is installed by owner decision; it
+  has no measured advantage and no visual-quality claim.
 - Private release readiness and blockers: `docs/release-readiness.md`.
 
 ### Verification

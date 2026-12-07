@@ -160,4 +160,7 @@ test('the release-security fixture is loadable', async () => {
   assert.ok(fixtures.some((fixture) => fixture.id === 'api-contract'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'deliver-handoff'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'deliver-incident'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'deliver-onboarding'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'design-brief'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'design-reject'));
 });

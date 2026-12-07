@@ -9,6 +9,14 @@ license: MIT
 Do not invent a look from a blank prompt. Choose from the documented options, show the
 trade-off, recommend one, and wait for approval before building.
 
+## Hard stop
+
+After writing `design-brief.md`, stop. Do not create or edit UI files, components, or
+styles until the user approves the brief. "Implement it now" is not approval of a
+direction the user has not seen: show the options and ask which one. If the user
+explicitly delegates the choice ("pick one and build"), record the chosen option in the
+brief and proceed.
+
 ## Procedure
 
 1. Read `references/README.md` for the loading order. Load only the files the decision

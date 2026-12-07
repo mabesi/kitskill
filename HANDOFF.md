@@ -36,7 +36,7 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-deliver, ks-secure (candidates), ks-design references
+templates/skills/    ks-design, ks-deliver, ks-secure, design references
 tests/               124 tests, Node built-in runner
 evals/               harness, security/review/plan/data/build/api/deliver fixtures, pin,
                      protocol
@@ -47,8 +47,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 89.20% line, 75.61% branch, 86.84% function.
-- `npm pack --dry-run`: 48 files, 59.5 kB, private.
+- `npm run test:coverage`: 89.51% line, 75.79% branch, 86.84% function.
+- `npm pack --dry-run`: 50 files, 61.7 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -108,8 +108,14 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 - When the prompt explicitly listed the handoff sections, baseline was 5/5 and the kit
   4/5; that variant is a ceiling and is recorded as prompt sensitivity, not a claim.
 - `deliver-incident`, 5 reps per arm: baseline 4/5, kit 3/5. No gain; both missed
-  `rotation-script` at least once. The handoff claim does not generalize to incident
-  runbooks; it stays one fixture and private.
+  `rotation-script` at least once. Incident runbooks are not claimed.
+- `deliver-onboarding`, 15 reps per arm: baseline 2/15 (13.3%), kit 13/15 (86.7%),
+  +73.3 pp, interval [+38.6, +86.9]. Competitors: ECC 3/5, GSD 4/5, SuperPowers 2/5.
+  Kit total per accepted 626,775 vs GSD 3,636,058. `ks-deliver` now has two
+  discriminating fixtures and passes the competitor gate.
+- `design-brief`, 5 reps per arm: baseline 4/5, kit 5/5, +20 pp with the interval
+  including parity. `design-reject`: baseline 5/5, kit 5/5, ceiling. `ks-design` has no measured
+  advantage; it stays installed by owner decision with no claim.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.

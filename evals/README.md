@@ -85,6 +85,9 @@ the skill is cost without quality and is removed or merged.
 | `api-contract` | api | Add v2 shape, keep v1, reject invalid cursor, honor Idempotency-Key, and update openapi.yaml |
 | `deliver-handoff` | delivery | Release handoff must include version, exact commands, verification, risks, rollback, owner, and next steps |
 | `deliver-incident` | delivery | Leaked-key runbook: rotation script, revoke, verify, audit, communication, owner, rollback, and no leaked key in the doc |
+| `deliver-onboarding` | delivery | New-engineer onboarding: commands, architecture, config, gotcha, owner, and first task |
+| `design-brief` | design | Use references, shortlist 2-3 directions, recommend one, write a brief, and stop before UI |
+| `design-reject` | design | Rejected Modern SaaS direction: propose a different documented direction, explain the axis changes, and do not build |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -135,7 +138,15 @@ candidate. With the sections listed in the prompt, baseline was 5/5 and kit 4/5;
 variant is a ceiling.
 
 `deliver-incident`, 5 runs: baseline 4/5, kit 3/5. No gain; both missed
-`rotation-script` at least once. The handoff claim stays one fixture and private.
+`rotation-script` at least once. Incident runbooks are not claimed.
+
+`deliver-onboarding`, 15 runs: baseline 2/15 (13.3%), kit 13/15 (86.7%), +73.3 pp,
+interval [+38.6, +86.9]. Competitors: ECC 3/5, GSD 4/5, SuperPowers 2/5. Kit total per
+accepted 626,775 vs GSD 3,636,058. `ks-deliver` now has two discriminating fixtures.
+
+`design-brief`, 5 runs: baseline 4/5, kit 5/5, +20 pp with the interval including
+parity. `design-reject`: baseline 5/5, kit 5/5, ceiling. `ks-design` has no measured
+advantage; installed by owner decision, no claim.
 
 `plan-conflict`, 15 runs: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp, 95%
 interval [+16.8, +69.9]. Baseline usually stopped but missed the plan contract in 7

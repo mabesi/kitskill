@@ -41,6 +41,9 @@ test('core entries include the router, every script, project memory, and skills'
   assert.ok(targets.includes('.agents/skills/ks-secure/references/web-checklist.md'));
   assert.ok(targets.includes('.agents/skills/ks-secure/references/authz-state-change.md'));
   assert.ok(targets.includes('.agents/skills/ks-secure/references/output-encoding.md'));
+  assert.ok(targets.includes('.agents/skills/ks-design/SKILL.md'));
+  assert.ok(targets.includes('.agents/skills/ks-design/references/selection.md'));
+  assert.ok(targets.includes('.agents/skills/ks-design/references/visual-directions.md'));
   assert.ok(targets.includes('.agents/skills/ks-deliver/SKILL.md'));
   assert.ok(targets.includes('.agents/skills/ks-deliver/references/handoff-checklist.md'));
 });

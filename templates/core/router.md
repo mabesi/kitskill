@@ -5,8 +5,7 @@ Load only what the task needs.
 ## Triage
 
 - Unclear goal, requirements, conflict, or scope change → Plan below before editing
-- New UI, visual direction, states, responsive → use the project's design system; no
-  design skill ships in this build
+- New UI, visual direction, states, responsive → `ks-design`
 - Implement, fix, debug, or backend change → Guardrails below; reproduce, then add a
   regression test
 - Review a diff → run `.kitskill/scripts/review-packet.mjs` and apply Review below
@@ -24,7 +23,7 @@ CI, agent config, migrations, or personal data.
 Use Plan when the request conflicts with a recorded decision, the README, a public
 contract, or the agreed scope. Use Review when the diff changes a contract, auth, data
 shape, a migration, or more than five files. Use `ks-deliver` for a release handoff or
-runbook.
+runbook. Use `ks-design` before building a new screen.
 
 ## Plan
 

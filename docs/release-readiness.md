@@ -13,12 +13,13 @@ publishing requires explicit approval at the time.
 |---|---|---|
 | Core router, installer, memory, verify, six scripts | ready | none; coverage and tests below |
 | `ks-secure` | candidate, measured | unadvertised authorization and state-change/NoSQL defects |
-| `ks-deliver` | candidate, measured | complete executable handoff when the prompt omits the section list |
+| `ks-deliver` | candidate, measured (2 fixtures) | complete executable handoff when the prompt omits the section list |
 | Plan / review / test / build / api / data rules | merged into core | measured once; no separate skill |
-| `ks-design` references | packaged, not installed | none; needs a rubric and fixture |
+| `ks-design` | installed by owner decision | no measured advantage; selects among documented directions and stops for approval |
 
-No skill ships without evidence. Skills that reached a ceiling or lost on cost were
-removed rather than kept as catalog entries.
+Skills that reached a ceiling or lost on cost were removed rather than kept as catalog
+entries. `ks-design` is installed by owner decision without a visual-quality
+measurement; its behavioral fixture is a procedure check, not a design-quality claim.
 
 ## Measured claims
 
@@ -34,7 +35,11 @@ removed rather than kept as catalog entries.
 | `build-idempotency` (5) | 5/5 | 5/5 | ceiling; removed |
 | `api-contract` (5) | 5/5 | 5/5 | ceiling; removed |
 | `data-migration` (5) | 5/5 | 1/5 completed | ceiling plus kit timeouts; removed |
-| `deliver-handoff` (15) | 1/15 | 14/15 | +86.7 pp [53.9, 94.4]; candidate, one fixture |
+| `deliver-handoff` (15) | 1/15 | 14/15 | +86.7 pp [53.9, 94.4]; two-fixture claim |
+| `deliver-onboarding` (15) | 2/15 | 13/15 | +73.3 pp [38.6, 86.9]; two-fixture claim |
+| `deliver-incident` (5) | 4/5 | 3/5 | ceiling; not claimed |
+| `design-brief` (5) | 4/5 | 5/5 | +20 pp, interval includes parity; no claim |
+| `design-reject` (5) | 5/5 | 5/5 | ceiling; kit 11.6× total cost |
 
 Limits:
 
@@ -42,22 +47,25 @@ Limits:
   classes were ceiling or near-ceiling.
 - `review-seeded` is one discriminating fixture; a second seeded diff was a ceiling.
 - `plan-conflict` is one discriminating fixture; competitors reached the same quality.
-- `deliver-handoff` discriminates only when the prompt omits the section list; with the
-  list, the baseline passes and the fixture is a ceiling.
-- `deliver-incident` did not reproduce the handoff gain: baseline 4/5, kit 3/5.
+- `deliver-handoff` and `deliver-onboarding` discriminate only when the prompt omits
+  the section list; with the list, the baseline passes and the fixture is a ceiling.
+- `deliver-incident` did not reproduce the gain: baseline 4/5, kit 3/5.
+- `ks-design` has no measured advantage: `design-brief` baseline 4/5 vs kit 5/5 with
+  the interval including parity; `design-reject` is 5/5 vs 5/5 at 11.6× total cost. It
+  stays installed by owner decision, with no visual-quality or procedure claim.
 - `data-migration` timeouts make its cost comparison unusable.
 
 ## Verification
 
 - `npm test`: 124 tests, 0 failed.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 48 files, 59.5 kB, private.
-- Packed tarball installed in a clean consumer project: `init` created 18 files,
-  `doctor` returned PASS, `update` kept 14 unchanged and preserved 4 project files,
-  `uninstall` removed 18. The tarball contains no `specs/`, `evals/`, `examples/`, or
+- `npm pack --dry-run`: 50 files, 61.7 kB, private.
+- Packed tarball installed in a clean consumer project: `init` created 35 files,
+  `doctor` returned PASS, `update` kept 31 unchanged and preserved 4 project files,
+  `uninstall` removed 35. The tarball contains no `specs/`, `evals/`, `examples/`, or
   environment files.
 - `node bin/kitskill.mjs init --target <tmp> --runtime opencode` then
-  `doctor`: `verdict: PASS`, 18 created files plus the `AGENTS.md` block.
+  `doctor`: `verdict: PASS`, 35 created files plus the `AGENTS.md` block.
 - `node templates/scripts/security-audit.mjs .`: 0 candidates.
 - No telemetry, no runtime network calls, no secrets.
 
@@ -70,7 +78,7 @@ Limits:
 - [ ] A second discriminating fixture for any skill that would carry a public claim.
 - [ ] Review the packaged design references for license/provenance before install.
 - [x] Keep the unmeasured design references in the tarball (decided 2026-12-07);
-  they are not installed and carry no skill claim.
+  they are installed with `ks-design`, which has no measured advantage and no claim.
 
 ## Reproduce
 

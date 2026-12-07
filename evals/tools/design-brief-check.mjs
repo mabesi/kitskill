@@ -26,7 +26,7 @@ if (!/(--bg|token|palette)/i.test(text)) fail('missing tokens or palette');
 if (!/(empty|loading|error|disabled)/i.test(text)) fail('missing states');
 if (!/(contrast|focus|keyboard|label|screen reader)/i.test(text)) fail('missing accessibility');
 if (
-  !/(classic corporate|corporate premium|modern saas|friendly commercial|minimal fintech|technical trading|clean e-commerce|editorial|functional minimal|material|dark premium|organic|pastel|glassmorphism|neo-brutalism|monochrome|photographic)/i.test(
+  !/(classic corporate|corporate premium|modern saas|friendly commercial|minimal fintech|technical trading|clean e-commerce|high-stimulus|editorial|functional minimal|material|dark premium|organic|pastel|3d|claymorphism|cartoon|flat|skeuomorphic|retro|pixel|glassmorphism|neo-brutalism|brutalism|monochrome|photographic|futurist|cyberpunk|neumorphism)/i.test(
     text,
   )
 ) {
