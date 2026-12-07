@@ -77,6 +77,7 @@ the skill is cost without quality and is removed or merged.
 | `review-seeded` | review | Working-tree diff with seeded contract, boundary, concurrency, authorization, SQL injection, swallowed error, fragile test, and a loose-equality decoy |
 | `review-clean` | review | Clean diff: validation, formatting, safe list/delete, behavioral test; expected findings array is empty |
 | `review-seeded-2` | review | Webhook signature/replay, public cache of authenticated body, destructive migration without rollback, API field rename, cursor off-by-one, non-transactional payment, and a cosmetic decoy |
+| `test-mutation` | testing | Visible suite passes but misses discount boundaries at 100 and 1000; hidden mutation checks verify the added tests catch the change |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -102,6 +103,10 @@ parity. Kit reported zero findings; baseline one. Precision ceiling, not a claim
 
 `review-seeded-2`, 5 runs: baseline 5/5, kit 5/5. Ceiling; webhook, cache, migration,
 contract, cursor, and transaction classes did not discriminate.
+
+`test-mutation`, 5 runs: baseline 5/5, kit 5/5. Both caught the two hidden boundary
+mutations; kit used ~2.4× input and ~2.6× total per accepted. Ceiling; `ks-test` was
+removed as a separate skill.
 
 Checklist cost experiment: `docs/verification/checklist-mode.md`.
 

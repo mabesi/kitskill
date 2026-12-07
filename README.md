@@ -26,7 +26,9 @@ the npm tarball.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
 - A candidate `ks-review` skill under `.agents/skills/ks-review/`, installed for
-  evaluation. Its seeded-diff fixture is running; no claim yet.
+  evaluation. Its seeded-diff and clean-diff fixtures are measured; no public claim.
+- `ks-test` was evaluated and removed: the baseline is at ceiling on the mutation
+  fixture and the kit only adds cost. The regression-test rule stays in the router.
 - Lazy references for authorization/state change, output encoding, web checklist,
   and agent/supply-chain review.
 - Packaged English design references under
@@ -177,8 +179,14 @@ On a second seeded diff (`review-seeded-2`, 5 reps): baseline 5/5, kit 5/5. Ceil
 the baseline is strong on webhook, cache, migration, contract, cursor, and
 transaction defects. The review gain remains one fixture.
 
-Full record: `docs/verification/review-evidence.md`. The claim is narrow: seeded diff
-review, not general review quality.
+`test-mutation`, 5 reps: baseline 5/5, kit 5/5. Both caught the hidden discount
+boundary mutations; the kit used ~2.4× input and ~2.6× total per accepted. Ceiling;
+`ks-test` was removed as a separate skill and the regression rule stays in the
+router.
+
+Full record: `docs/verification/review-evidence.md` and
+`docs/verification/test-evidence.md`. The claim is narrow: seeded diff review, not
+general review quality.
 
 ## Current release state
 

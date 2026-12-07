@@ -8,7 +8,8 @@ Load only the skill the task needs. Do not load every skill.
 - New UI, visual direction, states, responsive behavior → `ks-design`
 - Implement, fix, debug, or backend change → `ks-build`
 - Review a diff → `ks-review`
-- Tests, coverage, or regression → `ks-test`
+- Tests, coverage, or regression → no separate skill; add a regression test and run
+  the suite
 - Auth, input, secrets, upload, payments, infra, CI, agent config → `ks-secure`
 - Public API contract → `ks-api`
 - Schema, migration, query, retention → `ks-data`

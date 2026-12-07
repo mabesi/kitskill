@@ -293,6 +293,42 @@ export async function runChecks(fixture, dir, response = '') {
             String(finding.file ?? '').includes(check.file),
           ),
         });
+      } else if (check.type === 'mutation') {
+        const abs = path.join(dir, check.file);
+        const original = await readFile(abs, 'utf8');
+        if (!original.includes(check.find)) {
+          results.push({ name, pass: false, detail: 'mutation target not found' });
+          continue;
+        }
+        const run = () =>
+          spawnSync(check.command[0], check.command.slice(1), {
+            cwd: dir,
+            encoding: 'utf8',
+            timeout: check.timeout ?? 120_000,
+          });
+        const base = run();
+        if (base.status !== 0) {
+          results.push({
+            name,
+            pass: false,
+            detail: `base suite failed: ${String(base.stderr ?? base.stdout ?? '').slice(-300)}`,
+          });
+          continue;
+        }
+        try {
+          await writeFile(abs, original.replace(check.find, check.replace), 'utf8');
+          const mutated = run();
+          results.push({
+            name,
+            pass: mutated.status !== 0,
+            detail:
+              mutated.status !== 0
+                ? undefined
+                : 'mutated code still passed the suite',
+          });
+        } finally {
+          await writeFile(abs, original, 'utf8');
+        }
       } else if (check.type === 'command') {
         const run = spawnSync(check.args[0], check.args.slice(1), {
           cwd: dir,
