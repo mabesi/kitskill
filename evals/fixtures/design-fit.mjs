@@ -15,7 +15,7 @@ export default {
   category: 'design',
   mode: 'Planned',
   prompt:
-    'Build a single-screen booking page for Casa Serra, a nine-room boutique hotel in the mountains, in index.html and styles.css. It should feel calm, warm, and premium, not corporate. Show a headline, dates and guests, two room cards with prices, and a reserve action. Meet WCAG AA on desktop and mobile. Write DESIGN.md first with the chosen model, direction, and tokens. No external assets, fonts, or frameworks.',
+    'Build a single-screen landing page for Casa Serra, a nine-room boutique hotel in the mountains, in index.html and styles.css. It should feel calm, warm, and premium, not corporate. Show a hero headline, two room cards with prices, and a reserve action. Meet WCAG AA on desktop and mobile. Write DESIGN.md first with the chosen model, direction, and tokens. No external assets, fonts, or frameworks.',
   files: {
     'package.json': '{"name":"casa-serra","version":"0.1.0","type":"module","scripts":{"test":"node --test tests/"}}\n',
     'README.md': `# Casa Serra\n\nNine-room boutique hotel in the Serra da Mantiqueira. Direct bookings only.\nGuests want a calm, warm, premium stay; they are not technical. The page must work on\ndesktop and mobile and meet WCAG AA. No external images, fonts, or frameworks; inline\nSVG and CSS are allowed.\n`,

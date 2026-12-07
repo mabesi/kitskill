@@ -41,6 +41,17 @@ brief and proceed.
 9. After approval, implement tokens and components, cover every state, validate with
    `ui-audit.mjs` and a rendered check when available, and mark the rest `UNVERIFIED`.
 
+## Distinctiveness
+
+A direction name is not an identity. Before writing the brief:
+
+- Name one product-specific motif from the brief (a place, material, ritual, or object)
+  and make it visible in layout, type, or illustration.
+- Do not use the chosen direction's default palette and type verbatim; change at least
+  one axis to fit this product.
+- Apply the relabel test: if the page could be relabeled for another hotel with no
+  other change, it is not distinctive enough. Revise the motif, not the accent.
+
 ## Rules
 
 - One primary direction, at most one secondary. A different accent is not a direction.

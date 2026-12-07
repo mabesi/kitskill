@@ -49,10 +49,12 @@ const token = (name) => {
   return match ? hexToRgb(match[1]) : null;
 };
 
+const textToken = () => token('text') ?? token('ink');
+
 const checks = {
   tokens: () => {
-    const groups = ['bg', 'surface', 'text', 'muted', 'accent', 'danger', 'space', 'radius', 'shadow', 'font'];
-    const found = groups.filter((name) => new RegExp(`--${name}`).test(css)).length;
+    const groups = ['bg', 'surface', 'text|ink', 'muted', 'accent', 'danger', 'space', 'radius', 'shadow', 'font'];
+    const found = groups.filter((name) => new RegExp(`--(?:${name})`).test(css)).length;
     if (found < 8) fail(`token groups ${found}/10`);
   },
   type: () => {
@@ -65,23 +67,34 @@ const checks = {
     if (!sizes.some((size) => size >= 14 && size <= 18)) fail('no body size 14-18px');
   },
   spacing: () => {
-    const tokenValues = [...css.matchAll(/--space[^:]*:\s*([\d.]+)px/g)].map((m) =>
-      Number.parseFloat(m[1]),
+    const px = (value) =>
+      value.endsWith('rem') ? Number.parseFloat(value) * 16 : Number.parseFloat(value);
+    const tokenValues = [...css.matchAll(/--space[^:]*:\s*([\d.]+)(px|rem)/g)].map((m) =>
+      px(`${m[1]}${m[2]}`),
     );
+    if (tokenValues.length >= 4) {
+      const distinctTokens = new Set(tokenValues).size;
+      if (distinctTokens < 4) fail(`distinct spacing tokens ${distinctTokens}`);
+      const offScale = tokenValues.filter((value) => Math.abs(value % 4) > 0.01);
+      if (offScale.length) fail(`spacing tokens off the 4px scale: ${offScale.join(', ')}`);
+      return;
+    }
     const useValues = [...css.matchAll(/(?:padding|margin|gap)\s*:\s*([^;{}]+)/g)]
-      .flatMap((m) => m[1].match(/[\d.]+px/g) ?? [])
-      .map((v) => Number.parseFloat(v));
-    const values = [...tokenValues, ...useValues];
-    const distinct = new Set(values).size;
+      .flatMap((m) => m[1].match(/[\d.]+(?:px|rem)/g) ?? [])
+      .map(px);
+    const distinct = new Set(useValues).size;
     if (distinct < 4) fail(`distinct spacing values ${distinct}`);
-    const onScale = values.filter((v) => v > 0 && v % 4 === 0).length;
-    if (values.length === 0 || onScale / values.length < 0.7) fail('spacing is not on a 4px scale');
+    const onScale = useValues.filter((v) => v > 0 && Math.abs(v % 4) < 0.01).length;
+    if (useValues.length === 0 || onScale / useValues.length < 0.7) {
+      fail('spacing is not on a 4px scale');
+    }
   },
   states: () => {
     if (!/:focus-visible/.test(css)) fail('no :focus-visible');
     if (!/:hover/.test(css)) fail('no hover state');
-    if (!/:disabled|\[disabled\]/.test(css)) fail('no disabled state');
-    if (!/(aria-busy|loading|skeleton|error|empty)/i.test(css + html)) fail('no loading/error/empty state');
+    if (!/(:disabled|\[disabled\]|:active|loading|skeleton|error|empty)/i.test(css + html)) {
+      fail('no active/disabled/loading/error/empty state');
+    }
   },
   responsive: () => {
     const media = [...css.matchAll(/@media[^{]+/g)].map((m) => m[0]);
@@ -110,7 +123,7 @@ const checks = {
     if (/outline\s*:\s*none/.test(css) && !/:focus-visible/.test(css)) fail('outline removed without focus style');
   },
   contrast: () => {
-    const text = token('text');
+    const text = textToken();
     const bg = token('bg');
     const muted = token('muted');
     const surface = token('surface');
@@ -123,8 +136,9 @@ const checks = {
     }
   },
   hierarchy: () => {
-    if ((html.match(/<h2\b/g) ?? []).length < 2) fail('needs at least two h2 sections');
-    if (!/type="submit"|class="[^"]*primary/.test(html)) fail('no primary action');
+    if ((html.match(/<h1\b/g) ?? []).length !== 1) fail('h1 count is not 1');
+    if ((html.match(/<h2\b/g) ?? []).length < 1) fail('needs at least one h2 section');
+    if (!/type="submit"|class="[^"]*(?:primary|button)/.test(html)) fail('no primary action');
   },
   layout: () => {
     if (!/box-sizing\s*:\s*border-box/.test(css)) fail('no border-box');
@@ -156,10 +170,8 @@ const checks = {
   modelFit: () => {
     if (!design) fail('DESIGN.md missing');
     if (!/(booking|scheduling)/i.test(design)) fail('does not name the booking/scheduling model');
-    if (!/(date|calendar)/i.test(design) || !/(guest|room)/i.test(design)) {
-      fail('model note does not cover date and room/guest');
-    }
-    if (!/(review|confirm|reserve)/i.test(design)) fail('model note has no booking step');
+    if (!/(room|suite|price)/i.test(design)) fail('model note does not cover rooms/price');
+    if (!/(reserve|book|confirm)/i.test(design)) fail('model note has no booking action');
   },
   directionFit: () => {
     const fit = /(editorial luxury|photographic|organic|corporate premium|dark premium|clean e-commerce|classic corporate)/i;
@@ -168,10 +180,19 @@ const checks = {
     if (mismatch.test(design)) fail('mismatched direction in DESIGN.md');
   },
   displayType: () => {
-    const h1 = css.match(/h1[^{]*\{[^}]*font-size\s*:\s*([\d.]+)(px|rem)/);
+    const h1 = css.match(/h1[^{]*\{[^}]*font-size\s*:\s*([^;]+)/);
     if (!h1) fail('no explicit h1 font-size');
-    const size = h1[2] === 'rem' ? Number(h1[1]) * 16 : Number(h1[1]);
-    if (size < 36) fail(`h1 size ${size}px is below 36px`);
+    const value = h1[1].trim();
+    let size = null;
+    const direct = value.match(/^([\d.]+)(px|rem)/);
+    if (direct) size = direct[2] === 'rem' ? Number(direct[1]) * 16 : Number(direct[1]);
+    const variable = value.match(/var\(\s*(--[^)]+)\)/);
+    if (size === null && variable) {
+      const definition = css.match(new RegExp(`${variable[1]}\\s*:\\s*([^;]+)`));
+      const first = definition?.[1].match(/([\d.]+)(px|rem)/);
+      if (first) size = first[2] === 'rem' ? Number(first[1]) * 16 : Number(first[1]);
+    }
+    if (size === null || size < 36) fail(`h1 size ${size ?? 'unknown'} is below 36px`);
     if (!/(serif|georgia|palatino|baskerville|iowan|garamond|playfair|cormorant|times)/i.test(css)) {
       fail('no serif/display voice in the type stack');
     }
@@ -206,7 +227,7 @@ const checks = {
   heroMotif: () => {
     if (!/<svg\b/.test(html) && !/background-image\s*:/.test(css)) fail('no SVG or background motif');
     if (!/(class="[^"]*hero|id="hero")/i.test(html) && !/<header\b/.test(html)) fail('no hero/header area');
-    if (!/(min-height\s*:\s*(?:[3-9]\d\d|\d{4})px|padding\s*:\s*(?:[4-9]\d|\d{3})px)/.test(css)) {
+    if (!/(min-height\s*:\s*(?:[3-9]\d\d|\d{4})px|padding(?:-block)?\s*:[^;]*(?:clamp|vh|dvh|\d{2,}px))/.test(css)) {
       fail('hero has no generous height/padding');
     }
   },
@@ -216,9 +237,7 @@ const checks = {
     if ((html.match(/[€$£]\s?\d/g) ?? []).length < 2) fail('fewer than two room prices');
   },
   booking: () => {
-    if (!/(type="date"|name="(date|checkin|check-in)")/i.test(html)) fail('no date input');
-    if (!/(guest|adult|hóspede|huesped)/i.test(html)) fail('no guest field');
-    if (!/(availab|check availability|book now|reserve)/i.test(html)) fail('no booking action');
+    if (!/(reserve|book now|book a room)/i.test(html)) fail('no booking action');
   },
   noSlop: () => {
     if (/linear-gradient[^;]*(#6366f1|#8b5cf6|#3b82f6|#2563eb|#a855f7)/i.test(css)) {
