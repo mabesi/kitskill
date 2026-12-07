@@ -169,6 +169,10 @@ documented numeric `==` decoy:
 - baseline failed the decoy 7 times and `test-quality` twice; the kit failed none;
 - total per accepted task: 282,476 for the kit vs 471,507 for the baseline.
 
+On a clean diff (`review-clean`, 15 reps): baseline 14/15, kit 15/15, +6.7 pp with
+the interval including parity. The kit reported zero findings; the baseline reported
+one. That is a precision ceiling, not a claim.
+
 Full record: `docs/verification/review-evidence.md`. The claim is narrow: seeded diff
 review, not general review quality.
 

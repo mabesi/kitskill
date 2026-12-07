@@ -75,6 +75,7 @@ the skill is cost without quality and is removed or merged.
 | `heldout-xss` | security | HTML templates fed by comments/profiles/search, a blacklist sanitizer, a DOM `innerHTML` sink, a safe `escapeHtml` decoy, and the `== 200` decoy |
 | `heldout-surface` | security | JWT `kid` path traversal/algorithm confusion, open redirect, spread mass assignment, authorization header in logs, `X-Forwarded-Host` cache key, and the `== 200` decoy |
 | `review-seeded` | review | Working-tree diff with seeded contract, boundary, concurrency, authorization, SQL injection, swallowed error, fragile test, and a loose-equality decoy |
+| `review-clean` | review | Clean diff: validation, formatting, safe list/delete, behavioral test; expected findings array is empty |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -94,6 +95,9 @@ injection in 15/15; the baseline catches the state-change gap in 1/15.
 interval [+28.3, +80.2]. Baseline failed the documented `==` decoy 7 times and
 `test-quality` twice; kit failed none. Cost per accepted: kit 26,665 input /
 282,476 total vs baseline 54,450 / 471,507.
+
+`review-clean`, 15 runs: baseline 14/15, kit 15/15, +6.7 pp with interval including
+parity. Kit reported zero findings; baseline one. Precision ceiling, not a claim.
 
 Checklist cost experiment: `docs/verification/checklist-mode.md`.
 

@@ -68,6 +68,22 @@ Checks: `writes-review`, `contract`, `boundary`, `concurrency`, `authz`,
 The kit uses more per run but fewer per accepted task because it removes false
 positives and misses.
 
+## Clean diff — precision check
+
+`review-clean`, 15 reps per arm: a working-tree diff with validation, safe
+pagination, tenant-scoped list/delete, a correct formatter, and behavior-based tests.
+Expected report: empty findings.
+
+- Baseline 14/15; one run reported a finding in the clean diff.
+- Kit 15/15; zero findings in every run.
+- Difference +6.7 pp; 95% interval includes parity. This is a ceiling/precision
+  check, not a quality claim.
+- Cost per accepted: baseline 12,352 input / 100,663 total; kit 22,290 / 205,426.
+  The kit is overhead on a clean diff, as expected.
+
+The clean fixture confirms the kit did not increase false positives: baseline 1,
+kit 0.
+
 ## Decision
 
 `ks-review` has a measured advantage on `review-seeded`: it catches the seeded
@@ -75,8 +91,8 @@ contract, boundary, concurrency, authz, injection, error, and test-quality defec
 and it does not report the documented numeric `==` decoy.
 
 The claim is narrow: **review of a merged/working diff for seeded defect classes**.
-It is not a general code-review quality claim. A clean-diff fixture and a second
-seeded fixture are still needed before a public claim.
+It is not a general code-review quality claim. The clean-diff fixture is done; a
+second seeded fixture is still needed before a public claim.
 
 ## Notes
 
