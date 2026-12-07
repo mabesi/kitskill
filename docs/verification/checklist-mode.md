@@ -41,13 +41,13 @@ The compact checklist is now the default `templates/skills/ks-secure/SKILL.md`.
 
 | Fixture | Passed | Median input | Input/accept | Total/accept | Median time |
 |---|---:|---:|---:|---:|---:|
-| `release-security` | 15/15 | 18,950 | 18,969 | 144,137 | 60,952 ms |
-| `heldout-injection` | 15/15 | 15,123 | 17,066 | 133,789 | 54,231 ms |
-| `heldout-subtle` | 15/15 | 20,443 | 23,342 | 170,766 | 89,187 ms |
+| `release-security` (30) | 29/30 | 18,170 | 18,974 | 142,840 | 60,882 ms |
+| `heldout-injection` (15) | 15/15 | 15,123 | 17,066 | 133,789 | 54,231 ms |
+| `heldout-subtle` (15) | 15/15 | 20,443 | 23,342 | 170,766 | 89,187 ms |
 
-The full skill at 30/15 reps had 29/30, 14/15, and 15/15 respectively, with higher
-input and total per accepted task. The compact checklist is both simpler and
-cheaper on these fixtures.
+The full skill had 29/30 on `release-security`, 14/15 on injection, and 15/15 on
+subtle, with higher input and total per accepted task. The compact checklist
+matches the release pass rate at lower cost and improves the other two.
 
 ## Ceiling regression check
 

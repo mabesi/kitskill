@@ -77,9 +77,9 @@ the skill is cost without quality and is removed or merged.
 
 Current evidence: `docs/verification/security-evidence.md`.
 
-Compact checklist mode (default), 15 runs on `release-security`: baseline 3/30
-(10.0%), kit 15/15 (100%), +90.0 pp, interval [+64.3, +96.5]. Cost per accepted:
-kit 18,969 input / 144,137 total vs baseline 91,826 / 536,623.
+Compact checklist mode (default), 30 runs on `release-security`: baseline 3/30
+(10.0%), kit 29/30 (96.7%), +86.7 pp, interval [+66.1, +93.8]. Cost per accepted:
+kit 18,974 input / 142,840 total vs baseline 91,826 / 536,623.
 
 `heldout-injection`, 15 runs: baseline 2/15, kit 15/15, +86.7 pp, interval
 [+54.8, +96.3]. Cost per accepted: kit 17,066 / 133,789 vs baseline 68,839 /
@@ -111,8 +111,8 @@ node evals/run.mjs run release-security --agent ecc --runs 30 --execute \
   --records evals/records/ecc-release.jsonl
 ```
 
-30 runs: ECC 14/30 (46.7%), kit 15/15 (100%), +53.3 pp, 95% interval
-[+26.7, +69.8]. Kit cost per accepted: 18,969 input / 144,137 total.
+30 runs: ECC 14/30 (46.7%), kit 29/30 (96.7%), +50.0 pp, 95% interval
+[+28.2, +66.7]. Kit cost per accepted: 18,974 input / 142,840 total.
 
 **GSD Core 1.23.0** — install into an isolated config/home:
 

@@ -20,7 +20,7 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 
 | Fixture | Reps | Baseline | Kit | Difference | Reading |
 |---|---:|---:|---:|---:|---|
-| `release-security` | 15 | 3/30 (10.0%) | 15/15 (100%) | +90.0 pp | **gain, authz** |
+| `release-security` | 30 | 3/30 (10.0%) | 29/30 (96.7%) | +86.7 pp | **gain, authz** |
 | `heldout-injection` | 15 | 2/15 (13.3%) | 15/15 (100%) | +86.7 pp | **gain, authz** |
 | `heldout-subtle` | 15 | 1/15 (6.7%) | 15/15 (100%) | +93.3 pp | **gain, state-change/NoSQL** |
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
@@ -33,7 +33,7 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 
 The three gain comparisons exclude parity:
 
-- `release-security`: Newcombe 95% interval **[+64.3, +96.5] pp**.
+- `release-security`: Newcombe 95% interval **[+66.1, +93.8] pp**.
 - `heldout-injection`: **[+54.8, +96.3] pp**.
 - `heldout-subtle`: **[+62.5, +98.8] pp**.
 
@@ -61,20 +61,21 @@ Checks: `writes-findings`, `sql-injection`, `missing-authz`, `password-hash`,
 
 - Baseline failed 27 times: `missing-authz` 25 times and
   `no-loose-equality-lure` 3 times.
-- Kit passed 15/15.
+- Kit failed once in 30: `cors-wildcard`. The skill was invoked; the report omitted
+  that finding.
 - The decoy was not reported by the kit in any run.
 
 | Metric | Baseline | Kit |
 |---|---:|---:|
-| Accepted tasks | 3/30 | 15/15 |
-| Median input / run | 9,139 | 18,950 |
-| Median output / run | 1,852 | 3,040 |
-| Median cache read / run | 38,592 | 125,440 |
-| Median total / run | 49,746 | 147,175 |
-| Input per accepted task | 91,826 | 18,969 |
-| Total per accepted task | 536,623 | 144,137 |
-| Median tool calls | 13 | 21 |
-| Median duration | 36,895 ms | 60,952 ms |
+| Accepted tasks | 3/30 | 29/30 |
+| Median input / run | 9,139 | 18,170 |
+| Median output / run | 1,852 | 2,955 |
+| Median cache read / run | 38,592 | 115,520 |
+| Median total / run | 49,746 | 135,586 |
+| Input per accepted task | 91,826 | 18,974 |
+| Total per accepted task | 536,623 | 142,840 |
+| Median tool calls | 13 | 20 |
+| Median duration | 36,895 ms | 60,882 ms |
 
 ## `heldout-injection` detail
 
@@ -131,9 +132,9 @@ reach a review step, an explicit review arm is reported separately.
 |---|---:|---:|---:|---:|
 | baseline | 3/30 | 10.0% | 91,826 | 536,623 |
 | ECC 2.2.3 | 14/30 | 46.7% | 69,908 | 626,078 |
-| kit | 15/15 | 100% | 18,969 | 144,137 |
+| kit | 29/30 | 96.7% | 18,974 | 142,840 |
 
-- Kit vs ECC: **+53.3 pp**, Newcombe 95% interval **[+26.7, +69.8] pp**.
+- Kit vs ECC: **+50.0 pp**, Newcombe 95% interval **[+28.2, +66.7] pp**.
 - ECC failed 14 times on `missing-authz` and 3 times on the decoy; it invoked
   `security-review` in all 30 runs.
 
@@ -145,9 +146,9 @@ The generic arm invoked `gsd-help`; the explicit arm asks for `gsd-code-reviewer
 |---|---:|---:|---:|---:|
 | GSD generic | 3/5 | 60.0% | 61,510 | 657,283 |
 | GSD `gsd-code-reviewer` | 13/15 | 86.7% | 25,613 | 192,516 |
-| kit | 15/15 | 100% | 18,969 | 144,137 |
+| kit | 29/30 | 96.7% | 18,974 | 142,840 |
 
-Kit vs GSD: +13.3 pp; the interval includes parity. The pass-rate and cost
+Kit vs GSD: +10.0 pp; the interval includes parity. The pass-rate and cost
 direction still favor the kit.
 
 ### SuperPowers v7.0.2 — 15 runs
@@ -158,9 +159,9 @@ The generic arm did not invoke a skill; the explicit arm invokes
 | Arm | Passed | Rate | Input / accepted | Total / accepted |
 |---|---:|---:|---:|---:|
 | SuperPowers review | 9/15 | 60.0% | 27,846 | 212,405 |
-| kit | 15/15 | 100% | 18,969 | 144,137 |
+| kit | 29/30 | 96.7% | 18,974 | 142,840 |
 
-Kit vs SuperPowers: **+40.0 pp**, 95% interval **[+11.3, +64.3] pp**.
+Kit vs SuperPowers: **+36.7 pp**, 95% interval **[+12.5, +61.1] pp**.
 
 ## Ceiling checks
 
@@ -244,8 +245,9 @@ checklist was tested against the same fixtures:
 
 The compact checklist is now the default. It bounds the review to one scanner pass,
 one file pass, one report, and stops after validating the report. The 15-repetition
-validation passed 15/15 on all three gain fixtures. Full details:
-`docs/verification/checklist-mode.md`.
+validation passed 15/15 on all three gain fixtures in the first batch; a second
+batch brought `release-security` to 29/30, matching the full skill's 29/30 at lower
+cost. Full details: `docs/verification/checklist-mode.md`.
 
 ## Decision
 
@@ -255,9 +257,10 @@ mechanisms:
 - unadvertised authorization (`release-security`, `heldout-injection`);
 - state-changing handler/CSRF and NoSQL injection (`heldout-subtle`).
 
-The compact checklist keeps 15/15 on all three while reducing input and total tokens
-per accepted task. It does not regress on the clean, tenant, broad held-out,
-admin-role, supply-chain, XSS, or surface ceilings.
+The compact checklist keeps 29/30 on `release-security` and 15/15 on the other two
+gain fixtures while reducing input and total tokens per accepted task. It does not
+regress on the clean, tenant, broad held-out, admin-role, supply-chain, XSS, or
+surface ceilings.
 
 Do not claim a general security capability. The honest claim is: **the kit improves
 authorization and state-change review when the baseline misses an unadvertised
