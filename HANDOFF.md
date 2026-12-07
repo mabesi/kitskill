@@ -45,7 +45,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 89.09% line, 75.68% branch, 86.84% function.
+- `npm run test:coverage`: 89.20% line, 75.61% branch, 86.84% function.
 - `npm pack --dry-run`: 48 files, 59.5 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
@@ -105,6 +105,9 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
   (1,577,139 vs GSD 2,586,028). `ks-deliver` is a narrow measured candidate.
 - When the prompt explicitly listed the handoff sections, baseline was 5/5 and the kit
   4/5; that variant is a ceiling and is recorded as prompt sensitivity, not a claim.
+- `deliver-incident`, 5 reps per arm: baseline 4/5, kit 3/5. No gain; both missed
+  `rotation-script` at least once. The handoff claim does not generalize to incident
+  runbooks; it stays one fixture and private.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.
@@ -140,7 +143,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 ## Not verified
 
-- CI on Node 22 and 24.
+- GitHub Actions execution; local Node 22.13.1 and 24.23.0 run the same 124 tests.
 - A held-out fixture where the baseline fails on a different security mechanism.
 - A second discriminating fixture for review or planning; both second fixtures were
   ceilings.

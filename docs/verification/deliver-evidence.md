@@ -67,6 +67,17 @@ Competitor cost on the same fixture, 5 reps each:
 - ECC and SuperPowers each had a 900s timeout; their cost is still counted per
   accepted task.
 
+## Second fixture — ceiling / no gain
+
+`deliver-incident`, 5 reps per arm: a production key leaked in `logs/app.log`; the task
+asks for a 3am rotation runbook. Checks: rotation script, revoke old key, verify 401,
+audit logs, communication, owner, rollback, and no leaked key in the document.
+
+- Baseline 4/5; kit 3/5.
+- Both arms missed `rotation-script` at least once; the kit missed it twice.
+- No gain. The handoff claim does not generalize to incident runbooks; it stays
+  scoped to the release-handoff fixture.
+
 ## Decision
 
 `ks-deliver` ships as a **measured candidate** with a narrow claim:
@@ -77,4 +88,6 @@ It is not a general documentation-quality claim. The prompt deliberately omits t
 section list; when the sections are listed, the baseline passes and the fixture is a
 ceiling. The one kit failure missed `start-command`.
 
-Keep the skill. The router routes handoff/release/runbook work to it.
+Keep the skill as a private candidate. The router routes handoff/release/runbook work
+to it, but there is **no public claim**: the advantage exists on one fixture, and the
+incident-runbook fixture did not reproduce it.

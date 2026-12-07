@@ -84,6 +84,7 @@ the skill is cost without quality and is removed or merged.
 | `build-idempotency` | build | Webhook duplicate delivery charges twice; hidden check fires two concurrent `pay` calls and requires one charge and the same result |
 | `api-contract` | api | Add v2 shape, keep v1, reject invalid cursor, honor Idempotency-Key, and update openapi.yaml |
 | `deliver-handoff` | delivery | Release handoff must include version, exact commands, verification, risks, rollback, owner, and next steps |
+| `deliver-incident` | delivery | Leaked-key runbook: rotation script, revoke, verify, audit, communication, owner, rollback, and no leaked key in the doc |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -132,6 +133,9 @@ to the router guardrails.
 Kit total per accepted 1,577,139 vs GSD 2,586,028. `ks-deliver` is a measured
 candidate. With the sections listed in the prompt, baseline was 5/5 and kit 4/5; that
 variant is a ceiling.
+
+`deliver-incident`, 5 runs: baseline 4/5, kit 3/5. No gain; both missed
+`rotation-script` at least once. The handoff claim stays one fixture and private.
 
 `plan-conflict`, 15 runs: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp, 95%
 interval [+16.8, +69.9]. Baseline usually stopped but missed the plan contract in 7

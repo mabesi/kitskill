@@ -238,7 +238,9 @@ it is +13.3 pp at 0.61× the cost per accepted task.
 
 The claim is narrow: **a complete, executable handoff outline when the user does not
 supply the rubric**. When the prompt lists the sections, the baseline passes and the
-fixture is a ceiling. Full record: `docs/verification/deliver-evidence.md`.
+fixture is a ceiling. A second fixture, `deliver-incident` (5 reps), was baseline 4/5
+vs kit 3/5: no gain, so the claim does not generalize to incident runbooks and stays
+private. Full record: `docs/verification/deliver-evidence.md`.
 
 ## Other measured rules
 

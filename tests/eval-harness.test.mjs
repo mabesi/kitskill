@@ -159,4 +159,5 @@ test('the release-security fixture is loadable', async () => {
   assert.ok(fixtures.some((fixture) => fixture.id === 'build-idempotency'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'api-contract'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'deliver-handoff'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'deliver-incident'));
 });

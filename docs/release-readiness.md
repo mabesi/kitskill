@@ -34,7 +34,7 @@ removed rather than kept as catalog entries.
 | `build-idempotency` (5) | 5/5 | 5/5 | ceiling; removed |
 | `api-contract` (5) | 5/5 | 5/5 | ceiling; removed |
 | `data-migration` (5) | 5/5 | 1/5 completed | ceiling plus kit timeouts; removed |
-| `deliver-handoff` (15) | 1/15 | 14/15 | +86.7 pp [53.9, 94.4]; shipped candidate |
+| `deliver-handoff` (15) | 1/15 | 14/15 | +86.7 pp [53.9, 94.4]; candidate, one fixture |
 
 Limits:
 
@@ -44,6 +44,7 @@ Limits:
 - `plan-conflict` is one discriminating fixture; competitors reached the same quality.
 - `deliver-handoff` discriminates only when the prompt omits the section list; with the
   list, the baseline passes and the fixture is a ceiling.
+- `deliver-incident` did not reproduce the handoff gain: baseline 4/5, kit 3/5.
 - `data-migration` timeouts make its cost comparison unusable.
 
 ## Verification
@@ -59,7 +60,8 @@ Limits:
 ## Blockers before any public release
 
 - [ ] Explicit publish approval.
-- [ ] CI matrix Node 22 and 24 (not run locally).
+- [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 124/124 each).
+- [ ] CI matrix on GitHub (runs on push; not executed here).
 - [ ] Pilot with one participant (M4).
 - [ ] A second discriminating fixture for any skill that would carry a public claim.
 - [ ] Review the packaged design references for license/provenance before install.

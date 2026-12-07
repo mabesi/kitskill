@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   state-change/NoSQL defects; it does not claim general security review.
 - `ks-deliver`: narrow measured candidate for a complete, executable handoff when the
   prompt does not list the sections; it does not claim general documentation quality.
+  A second fixture (incident runbook) did not reproduce the gain, so the claim stays
+  one fixture and private.
 - Plan, review, test, build, API, and data guidance were measured and merged into
   the core; no separate skill ships for them.
 - Design references are packaged but the `ks-design` skill is not installed.
