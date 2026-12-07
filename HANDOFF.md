@@ -33,7 +33,7 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 ## Verified
 
 - `npm test`: 123 passed.
-- `npm run test:coverage`: 87.03% line, 75.06% branch, 87.63% function.
+- `npm run test:coverage`: 87.32% line, 75.09% branch, 87.63% function.
 - `npm pack --dry-run`: 31 files, 37.2 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
@@ -55,6 +55,9 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.
+- `heldout-surface`, 5 reps per arm: baseline 5/5, kit 5/5. Ceiling; the expanded
+  rules cover JWT kid/algorithm, open redirect, mass assignment, PII log, and cache
+  poisoning, but add no quality advantage on this surface.
 - `release-security-clean`, 5 reps per arm: kit 5/5, baseline 4/5. No ceiling
   regression and no false-positive increase in the screening.
 - `release-security-tenant`, 5 reps per arm after fixing the invalid `yaml.load`

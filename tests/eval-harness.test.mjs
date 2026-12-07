@@ -121,4 +121,5 @@ test('the release-security fixture is loadable', async () => {
   assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-supplychain'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-subtle'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-xss'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'heldout-surface'));
 });

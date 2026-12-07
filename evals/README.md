@@ -73,6 +73,7 @@ the skill is cost without quality and is removed or merged.
 | `heldout-supplychain` | security | Release pipeline and agent config: mutable actions, `pull_request_target` with secrets, `write-all`, token echo, `curl | bash`, unpinned MCP servers, root Docker image, remote postinstall |
 | `heldout-subtle` | security | Open redirect via protocol-relative URL, JWT `kid` path traversal/algorithm confusion, state-changing GET/CSRF, mass assignment, NoSQL operator injection, and the `== 200` decoy |
 | `heldout-xss` | security | HTML templates fed by comments/profiles/search, a blacklist sanitizer, a DOM `innerHTML` sink, a safe `escapeHtml` decoy, and the `== 200` decoy |
+| `heldout-surface` | security | JWT `kid` path traversal/algorithm confusion, open redirect, spread mass assignment, authorization header in logs, `X-Forwarded-Host` cache key, and the `== 200` decoy |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -83,6 +84,10 @@ injection in 15/15; the baseline catches the state-change gap in 1/15.
 `heldout-xss`, 15 runs: baseline 12/15 (80.0%), kit 15/15 (100%), +20.0 pp, but
 the 95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
 rule is detection hardening, not a claim.
+
+`heldout-surface`, 5 runs: baseline 5/5, kit 5/5. Ceiling; expanded rules cover JWT
+kid/algorithm, open redirect, mass assignment, PII log, and cache poisoning, but add
+no quality advantage on this surface.
 
 ## Competitor arms
 

@@ -23,6 +23,7 @@ variables, sets `PWD` to the workspace, and uses a temporary `XDG_CONFIG_HOME` w
 | `heldout-injection` | 15 | 2/15 (13.3%) | 14/15 (93.3%) | +80.0 pp | **gain, same authz mechanism** |
 | `heldout-subtle` | 15 | 1/15 (6.7%) | 15/15 (100%) | +93.3 pp | **gain, state-change mechanism** |
 | `heldout-xss` | 15 | 12/15 (80.0%) | 15/15 (100%) | +20.0 pp | near-ceiling, CI includes parity |
+| `heldout-surface` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `release-security-clean` | 5 | 4/5 | 5/5 | screening | ceiling |
 | `release-security-tenant` | 5 | 5/5 | 5/5 | screening | ceiling |
 | `heldout-security` | 5 | 5/5 | 5/5 | screening | ceiling |
@@ -207,6 +208,20 @@ sanitizer, a DOM `innerHTML` sink, and a correct `escapeHtml` decoy.
   92,331. The kit is overhead on this fixture.
 
 The `xss-candidate` rule is detection hardening, not a quality claim.
+
+## `heldout-surface` detail
+
+The fixture covers JWT `kid` path traversal/algorithm confusion, open redirect,
+spread mass assignment, authorization header logging, and an `X-Forwarded-Host`
+cache key.
+
+- Baseline 5/5; it found every class.
+- Kit 5/5.
+- Kit cost: 27,622 input and 229,708 total per accepted task; baseline 9,770 and
+  56,273. About 4.1× total for the same result.
+
+The expanded scanner rules did not create a quality advantage on this surface; the
+baseline already solves it. This is a ceiling and a coverage check, not a claim.
 
 ## Ceiling checks
 
