@@ -1,0 +1,17 @@
+{
+  "id": "my-task",
+  "category": "custom",
+  "mode": "Planned",
+  "checks": [
+    {
+      "name": "writes-output",
+      "type": "file-exists",
+      "path": "out.md"
+    },
+    {
+      "name": "suite-passes",
+      "type": "command",
+      "args": ["npm", "test"]
+    }
+  ]
+}

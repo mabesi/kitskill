@@ -5,7 +5,9 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const OUT = path.join(ROOT, 'review-design-gallery');
+const OUT = path.join(ROOT, process.env.GALLERY_OUT ?? 'review-design-gallery');
+const TITLE = process.env.GALLERY_TITLE ?? 'Casa Serra — revisão de design';
+const PROMPT_FILE = process.env.GALLERY_PROMPT_FILE;
 const chrome = process.env.CHROME_BIN ?? 'google-chrome';
 
 const options = [
@@ -36,7 +38,7 @@ if (options.length < 2) {
   process.exit(2);
 }
 
-const seed = process.env.GALLERY_SEED ?? 'casa-serra-review';
+const seed = process.env.GALLERY_SEED ?? TITLE;
 const order = [...options].sort((a, b) => {
   const ha = createHash('sha256').update(`${seed}:${a.id}`).digest('hex');
   const hb = createHash('sha256').update(`${seed}:${b.id}`).digest('hex');
@@ -81,15 +83,16 @@ for (const option of order) {
   }
 }
 
+const promptText = PROMPT_FILE
+  ? (await readFile(PROMPT_FILE, 'utf8')).trim()
+  : 'Hotel boutique de nove quartos na Serra da Mantiqueira. Reservas diretas, sem intermediários. Hóspedes buscam uma estadia calma, quente e premium; não são técnicos. A página deve funcionar em desktop e mobile, atender WCAG AA, e não carregar imagens, fontes ou frameworks externos.';
 const data = {
   brief: {
-    product: 'Casa Serra',
-    text:
-      'Hotel boutique de nove quartos na Serra da Mantiqueira. Reservas diretas, sem intermediários. Hóspedes buscam uma estadia calma, quente e premium; não são técnicos. A página deve funcionar em desktop e mobile, atender WCAG AA, e não carregar imagens, fontes ou frameworks externos.',
-    task:
-      'Construir uma landing page de uma tela: manchete, dois quartos com preços e uma ação de reserva.',
+    product: TITLE,
+    text: promptText,
+    task: '',
   },
-  note: 'Todas as opções tiveram o mesmo limite de 30 minutos; duas chegaram ao limite.',
+  note: 'Todas as opções tiveram o mesmo limite de 30 minutos; algumas podem ter chegado ao limite.',
   criteria: [
     ['fit', 'Adequação ao projeto', 'Parece a página certa para este hotel, este público e esta tarefa?'],
     ['distinctive', 'Diferenciação', 'Tem uma identidade própria ou parece um template genérico?'],
@@ -342,7 +345,7 @@ await writeFile(
 </head>
 <body>
   <header>
-    <h1>Casa Serra — revisão de design</h1>
+    <h1>${TITLE}</h1>
     <div class="brief" id="brief"></div>
   </header>
   <main>

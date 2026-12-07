@@ -6,6 +6,7 @@ import test from 'node:test';
 
 import {
   differenceInterval,
+  loadCustomFixtures,
   loadFixtures,
   parseOpencode,
   prepare,
@@ -134,6 +135,31 @@ test('prepare replaces the skill with the compact checklist for the checklist ar
     assert.doesNotMatch(skill, /Twelve questions/);
   } finally {
     await rm(path.dirname(dir), { recursive: true, force: true });
+  }
+});
+
+test('loadCustomFixtures reads prompt, files, and checks', async () => {
+  const dir = await tempDir();
+  try {
+    await write(dir, 'task/prompt.md', 'Build the custom thing.\n');
+    await write(
+      dir,
+      'task/fixture.json',
+      JSON.stringify({
+        id: 'custom-task',
+        category: 'custom',
+        checks: [{ name: 'writes-output', type: 'file-exists', path: 'out.md' }],
+      }),
+    );
+    await write(dir, 'task/files/src/app.js', 'export const value = 1;\n');
+    const fixtures = await loadCustomFixtures(dir);
+    assert.equal(fixtures.length, 1);
+    assert.equal(fixtures[0].id, 'custom-task');
+    assert.equal(fixtures[0].prompt, 'Build the custom thing.');
+    assert.equal(fixtures[0].files['src/app.js'], 'export const value = 1;\n');
+    assert.equal(fixtures[0].checks[0].name, 'writes-output');
+  } finally {
+    await cleanup(dir);
   }
 });
 

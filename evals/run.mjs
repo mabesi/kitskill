@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES_DIR = path.join(ROOT, 'evals/fixtures');
+const CUSTOM_DIR = process.env.KITSKILL_CUSTOM_DIR ?? path.join(ROOT, 'evals/custom');
 const WORK_ROOT = path.join(tmpdir(), 'opencode', 'kitskill-evals');
 const DEFAULT_RECORDS = path.join(ROOT, 'evals/records/runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
@@ -40,6 +41,46 @@ function git(cwd, args) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', env: GIT_ENV });
 }
 
+async function walkAll(dir, base = dir, files = []) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === 'node_modules' || entry.name === '.git') continue;
+    const absolute = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walkAll(absolute, base, files);
+    else files.push(path.relative(base, absolute));
+  }
+  return files;
+}
+
+export async function loadCustomFixtures(dir = CUSTOM_DIR) {
+  if (!existsSync(dir)) return [];
+  const fixtures = [];
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries.filter((item) => item.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
+    const root = path.join(dir, entry.name);
+    const promptPath = path.join(root, 'prompt.md');
+    if (!existsSync(promptPath)) continue;
+    const metaPath = path.join(root, 'fixture.json');
+    const meta = existsSync(metaPath) ? JSON.parse(await readFile(metaPath, 'utf8')) : {};
+    const filesDir = path.join(root, 'files');
+    const files = {};
+    if (existsSync(filesDir)) {
+      for (const relative of await walkAll(filesDir)) {
+        files[relative] = await readFile(path.join(filesDir, relative), 'utf8');
+      }
+    }
+    fixtures.push({
+      id: meta.id ?? entry.name,
+      category: meta.category ?? 'custom',
+      mode: meta.mode ?? 'Planned',
+      prompt: (await readFile(promptPath, 'utf8')).trim(),
+      files,
+      checks: meta.checks ?? [],
+    });
+  }
+  return fixtures;
+}
+
 export async function loadFixtures() {
   const files = (await readdir(FIXTURES_DIR)).filter((file) => file.endsWith('.mjs')).sort();
   const fixtures = [];
@@ -47,7 +88,13 @@ export async function loadFixtures() {
     const module = await import(pathToFileURL(path.join(FIXTURES_DIR, file)).href);
     fixtures.push(module.default);
   }
-  return fixtures;
+  const custom = await loadCustomFixtures();
+  const ids = new Set();
+  for (const fixture of [...fixtures, ...custom]) {
+    if (ids.has(fixture.id)) throw new Error(`duplicate fixture id: ${fixture.id}`);
+    ids.add(fixture.id);
+  }
+  return [...fixtures, ...custom];
 }
 
 export async function getFixture(id) {
