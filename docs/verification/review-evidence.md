@@ -106,8 +106,9 @@ and it does not report the documented numeric `==` decoy.
 
 The claim is narrow: **review of a merged/working diff for seeded defect classes**.
 It is not a general code-review quality claim. The clean-diff fixture is done; a
-second discriminating seeded fixture is still needed before a public claim. The
-current second seeded fixture is a ceiling.
+second discriminating seeded fixture was not found. The second seeded fixture is a
+ceiling. `ks-review` was therefore merged into the core `review-packet`/router
+checklist; there is no separate skill claim.
 
 ## Notes
 

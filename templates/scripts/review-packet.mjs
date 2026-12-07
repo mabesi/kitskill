@@ -19,6 +19,17 @@ const DESTRUCTIVE_SQL = /\b(?:DROP\s+TABLE|TRUNCATE\s+TABLE)\b|DELETE\s+FROM\b(?
 const DEBUG_STATEMENT = /\bdebugger\b|console\.log\s*\(/;
 const TODO_STATEMENT = /\b(?:TODO|FIXME)\b/;
 
+export const REVIEW_CHECKLIST = [
+  'Contract: field, type, status, error, version, consumer.',
+  'Logic: boundary, off-by-one, empty, null, unit, money, rounding.',
+  'Concurrency: transaction, atomic update, retry, idempotency.',
+  'Security: authorization per action, tenant/role, input, secrets.',
+  'Errors: swallowed failure, wrong status, rollback.',
+  'Tests: behavior vs mock, fragile assertion, missing regression.',
+  'Scope: unexpected file, dead code, duplicated rule, caller.',
+  'No finding without file:line and a scenario; a documented numeric == decoy is not a finding; a clean diff gets an empty report.',
+];
+
 function git(args, cwd) {
   return execFileSync('git', args, {
     cwd,
@@ -170,6 +181,7 @@ export function buildPacket(cwd, { base, maxBytes = 60_000 } = {}) {
     files: changed.files,
     stats: { files: changed.files.length, ...stats },
     flags,
+    checklist: REVIEW_CHECKLIST,
     diff: diff.text,
     truncated: diff.truncated,
   };
@@ -206,6 +218,8 @@ export function toMarkdown(packet) {
       lines.push(`- [${item.level}] ${item.id}: ${item.message}${evidence}`);
     }
   }
+  lines.push('', '## Review checklist', '');
+  for (const item of packet.checklist ?? REVIEW_CHECKLIST) lines.push(`- ${item}`);
   lines.push('', '## Files', '');
   for (const file of packet.files) {
     lines.push(`${STATUS_LABEL[file.status] ?? file.status}\t${file.path}`);

@@ -96,7 +96,8 @@ injection in 15/15; the baseline catches the state-change gap in 1/15.
 `review-seeded`, 15 runs: baseline 6/15 (40%), kit 15/15 (100%), +60.0 pp, 95%
 interval [+28.3, +80.2]. Baseline failed the documented `==` decoy 7 times and
 `test-quality` twice; kit failed none. Cost per accepted: kit 26,665 input /
-282,476 total vs baseline 54,450 / 471,507.
+282,476 total vs baseline 54,450 / 471,507. `ks-review` was later merged into the
+core `review-packet`/router checklist; the fixture remains as evidence.
 
 `review-clean`, 15 runs: baseline 14/15, kit 15/15, +6.7 pp with interval including
 parity. Kit reported zero findings; baseline one. Precision ceiling, not a claim.

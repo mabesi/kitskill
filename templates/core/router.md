@@ -7,7 +7,7 @@ Load only the skill the task needs. Do not load every skill.
 - Unclear goal, requirements, conflict, or scope change → `ks-plan`
 - New UI, visual direction, states, responsive behavior → `ks-design`
 - Implement, fix, debug, or backend change → `ks-build`
-- Review a diff → `ks-review`
+- Review a diff → run `.kitskill/scripts/review-packet.mjs` and apply Review below
 - Tests, coverage, or regression → no separate skill; add a regression test and run
   the suite
 - Auth, input, secrets, upload, payments, infra, CI, agent config → `ks-secure`
@@ -24,8 +24,23 @@ migrations, or personal data.
 Escalate to `ks-plan` when the request conflicts with a recorded decision, the
 README, a public contract, or the agreed scope.
 
-Escalate to `ks-review` when the diff changes a public contract, auth, data shape,
+Use the Review section when the diff changes a public contract, auth, data shape,
 a migration, or more than five files.
+
+## Review
+
+Review the diff from the merge-base, not only the last commit. Run
+`.kitskill/scripts/review-packet.mjs --base <ref> --json` and read the changed files.
+
+- Contract: field/type/status/error/version and consumers.
+- Logic: boundary, off-by-one, empty, null, unit, money, rounding.
+- Concurrency: transaction, atomic update, retry, idempotency.
+- Security: authorization per action, tenant/role, input, secrets.
+- Errors: swallowed failure, wrong status, rollback.
+- Tests: behavior vs mock, fragile assertion, missing regression.
+- Scope: unexpected file, dead code, duplicated rule, caller.
+- No finding without `file:line` and a scenario. A documented numeric boundary
+  `==` decoy is not a finding. A clean diff gets an empty report.
 
 ## Stop conditions
 

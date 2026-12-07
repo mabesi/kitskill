@@ -29,6 +29,7 @@ test('review packet lists committed, working, and untracked files', async () => 
     const markdown = toMarkdown(packet);
     assert.match(markdown, /# Review packet/);
     assert.match(markdown, /## Flags/);
+    assert.match(markdown, /## Review checklist/);
     assert.match(markdown, /~~~diff/);
   } finally {
     await cleanup(dir);
@@ -78,6 +79,7 @@ test('review-packet CLI emits JSON', async () => {
     assert.equal(result.status, 0, result.stderr);
     const packet = JSON.parse(result.stdout);
     assert.equal(packet.base, 'HEAD');
+    assert.ok(Array.isArray(packet.checklist) && packet.checklist.length > 0);
     assert.ok(packet.files.some((file) => file.path === 'app.js'));
   } finally {
     await cleanup(dir);

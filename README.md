@@ -25,8 +25,8 @@ the npm tarball.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
-- A candidate `ks-review` skill under `.agents/skills/ks-review/`, installed for
-  evaluation. Its seeded-diff and clean-diff fixtures are measured; no public claim.
+- Review guidance lives in the core: `review-packet` emits the checklist and the
+  router points to it. There is no separate `ks-review` skill.
 - `ks-test` was evaluated and removed: the baseline is at ceiling on the mutation
   fixture and the kit only adds cost. The regression-test rule stays in the router.
 - Lazy references for authorization/state change, output encoding, web checklist,
@@ -68,8 +68,6 @@ Project memory files are created once and never overwritten by `update`.
 .agents/skills/ks-secure/references/agent-supply-chain.md
 .agents/skills/ks-secure/references/authz-state-change.md
 .agents/skills/ks-secure/references/output-encoding.md
-.agents/skills/ks-review/SKILL.md
-.agents/skills/ks-review/references/review-checklist.md
 state/STATE.md
 memory/PROJECT.md
 memory/decisions/ADR-0000-template.md
@@ -185,8 +183,8 @@ boundary mutations; the kit used ~2.4× input and ~2.6× total per accepted. Cei
 router.
 
 Full record: `docs/verification/review-evidence.md` and
-`docs/verification/test-evidence.md`. The claim is narrow: seeded diff review, not
-general review quality.
+`docs/verification/test-evidence.md`. The review checklist was merged into the core
+`review-packet`/router; there is no separate `ks-review` skill claim.
 
 ## Current release state
 

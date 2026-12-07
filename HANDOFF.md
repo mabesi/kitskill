@@ -28,7 +28,7 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-secure, ks-review (candidates), ks-design references
+templates/skills/    ks-secure (candidate), ks-design references
 tests/               124 tests, Node built-in runner
 evals/               harness, security/review fixtures, pin, protocol
 docs/verification/   M1, security, review, test, checklist evidence
@@ -37,8 +37,8 @@ docs/verification/   M1, security, review, test, checklist evidence
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 87.93% line, 75.34% branch, 86.77% function.
-- `npm pack --dry-run`: 48 files, 58.1 kB, private.
+- `npm run test:coverage`: 87.96% line, 75.28% branch, 86.77% function.
+- `npm pack --dry-run`: 46 files, 57.0 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -67,6 +67,8 @@ docs/verification/   M1, security, review, test, checklist evidence
 - `review-seeded-2`, 5 reps per arm: baseline 5/5, kit 5/5. Ceiling; webhook, cache,
   migration, contract, cursor, and transaction classes did not discriminate. Review
   gain remains one fixture.
+- `ks-review` was merged into the core `review-packet`/router checklist; there is no
+  separate review-skill claim.
 - `test-mutation`, 5 reps per arm: baseline 5/5, kit 5/5. Both caught the two hidden
   boundary mutations; kit used ~2.4× input and ~2.6× total per accepted. Ceiling;
   `ks-test` was removed as a separate skill.
