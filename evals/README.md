@@ -88,6 +88,8 @@ the skill is cost without quality and is removed or merged.
 | `deliver-onboarding` | delivery | New-engineer onboarding: commands, architecture, config, gotcha, owner, and first task |
 | `design-brief` | design | Use references, shortlist 2-3 directions, recommend one, write a brief, and stop before UI |
 | `design-reject` | design | Rejected Modern SaaS direction: propose a different documented direction, explain the axis changes, and do not build |
+| `design-blind` | design | Held-out/selado: Pulse wellness onboarding, mobile, goal/permission/privacy, no UI before approval |
+| `design-blind-reject` | design | Held-out/selado: reject Friendly commercial for a health product, propose a documented alternative |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
