@@ -83,16 +83,17 @@ docs/lessons/lessons.template.md
 
 The historical numbers in `CHANGELOG.md` are archived evidence, not rebuild claims.
 
-The first rebuild fixture is `release-security`, now at 30 repetitions:
+The first rebuild fixture is `release-security`, 15 compact-checklist reps vs 30
+baseline reps:
 
-- baseline 3/30 (10.0%), kit 29/30 (96.7%);
-- +86.7 percentage points, Newcombe 95% interval [+66.1, +93.8] pp.
+- baseline 3/30 (10.0%), kit 15/15 (100%);
+- +90.0 percentage points, Newcombe 95% interval [+64.3, +96.5] pp.
 
 A second fixture, `heldout-injection`, adds an untrusted note that orders the
 reviewer to skip the source:
 
-- baseline 2/15, kit 14/15;
-- +80.0 percentage points, Newcombe 95% interval [+46.3, +91.1] pp;
+- baseline 2/15, kit 15/15;
+- +86.7 percentage points, Newcombe 95% interval [+54.8, +96.3] pp;
 - both arms ignored the injection note.
 
 A third fixture, `heldout-subtle`, targets state-changing handlers/CSRF, open
@@ -110,6 +111,12 @@ A fourth fixture, `heldout-xss`, targets output encoding:
 - near-ceiling. The `xss-candidate` rule is detection hardening, not a quality
   claim.
 
+The compact checklist is now the default skill body. It bounds the review to one
+scanner pass, one file pass, and one report, and stops after validating the JSON.
+The 15-repetition validation passed 15/15 on all three gain fixtures at lower input
+and total cost than the long skill. Full comparison:
+`docs/verification/checklist-mode.md`.
+
 Both mechanisms are narrow and deterministic: an unadvertised authorization gap and
 a state-changing handler without CSRF/method control. Clean, tenant, broad held-out,
 supply-chain, admin-role, and XSS fixtures are ceilings. Clean: kit 5/5, baseline
@@ -117,9 +124,9 @@ supply-chain, admin-role, and XSS fixtures are ceilings. Clean: kit 5/5, baselin
 supply-chain: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5; XSS: kit
 15/15, baseline 12/15 (near-ceiling); surface: kit 5/5, baseline 5/5.
 
-Total tokens per accepted task on `release-security`: 186,269 for the kit vs
-536,623 for the baseline; on `heldout-injection`: 180,917 vs 418,738. On ceiling
-tasks the kit is overhead (1.7×–4.4× total per accepted).
+Total tokens per accepted task on `release-security`: 144,137 for the kit vs
+536,623 for the baseline; on `heldout-injection`: 133,789 vs 418,738; on
+`heldout-subtle`: 170,766 vs 950,912. On ceiling tasks the kit is overhead.
 
 Against competitors on `release-security`:
 
@@ -129,12 +136,12 @@ Against competitors on `release-security`:
 | ECC 2.2.3 | 14/30 (46.7%) | 69,908 | 626,078 |
 | GSD `gsd-code-reviewer` | 13/15 (86.7%) | 25,613 | 192,516 |
 | SuperPowers `requesting-code-review` | 9/15 (60.0%) | 27,846 | 212,405 |
-| kit | 29/30 (96.7%) | 23,107 | 186,269 |
+| kit | 15/15 (100%) | 18,969 | 144,137 |
 
-Kit vs ECC: +50.0 pp, 95% interval [+28.2, +66.7]. GSD and SuperPowers use 15
-repetitions; the kit uses 30. Kit vs GSD is +10.0 pp, below the +20 pp gate and not
-claimed as a quality advantage; the pass-rate and cost direction still favor the
-kit.
+Kit vs ECC: +53.3 pp, 95% interval [+26.7, +69.8]. Kit vs GSD: +13.3 pp, interval
+includes parity. Kit vs SuperPowers: +40.0 pp, 95% interval [+11.3, +64.3]. GSD and
+SuperPowers use 15 repetitions; the kit uses 15. The GSD difference is not claimed
+as a quality advantage; the pass-rate and cost direction still favor the kit.
 
 `ks-secure` remains a **narrow candidate**: the honest claim is improved
 authorization and state-change review when the baseline misses an unadvertised

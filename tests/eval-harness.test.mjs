@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { rm } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 
@@ -107,6 +107,27 @@ test('prepare creates a hermetic baseline workspace and a kit workspace', async 
   } finally {
     await rm(path.dirname(baseline), { recursive: true, force: true });
     await rm(path.dirname(kit), { recursive: true, force: true });
+  }
+});
+
+test('prepare replaces the skill with the compact checklist for the checklist arm', async () => {
+  const fixture = {
+    id: 'tmp-checklist',
+    category: 'test',
+    prompt: 'noop',
+    files: { 'README.md': '# tmp\n' },
+    checks: [],
+  };
+  const dir = await prepare(fixture, {
+    agent: 'kit-checklist',
+    dir: path.join(await tempDir(), 'checklist'),
+  });
+  try {
+    const skill = await readFile(path.join(dir, '.agents/skills/ks-secure/SKILL.md'), 'utf8');
+    assert.match(skill, /Checklist/);
+    assert.doesNotMatch(skill, /Twelve questions/);
+  } finally {
+    await rm(path.dirname(dir), { recursive: true, force: true });
   }
 });
 

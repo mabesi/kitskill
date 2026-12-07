@@ -61,9 +61,16 @@ async function writeFiles(dir, files) {
 
 export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   if (
-    !['baseline', 'kit', 'ecc', 'gsd', 'gsd-review', 'superpowers', 'superpowers-review'].includes(
-      agent,
-    )
+    ![
+      'baseline',
+      'kit',
+      'kit-checklist',
+      'ecc',
+      'gsd',
+      'gsd-review',
+      'superpowers',
+      'superpowers-review',
+    ].includes(agent)
   ) {
     throw new Error(`unknown agent: ${agent}`);
   }
@@ -81,11 +88,18 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   git(target, ['init', '-q']);
   git(target, ['add', '-A']);
   git(target, ['commit', '-q', '-m', 'fixture seed']);
-  if (agent === 'kit') {
+  if (agent === 'kit' || agent === 'kit-checklist') {
     execFileSync(
       process.execPath,
       [path.join(ROOT, 'bin/kitskill.mjs'), 'init', '--target', target, '--runtime', 'opencode'],
       { cwd: ROOT, encoding: 'utf8' },
+    );
+  }
+  if (agent === 'kit-checklist') {
+    await writeFile(
+      path.join(target, '.agents/skills/ks-secure/SKILL.md'),
+      await readFile(path.join(ROOT, 'evals/prompts/ks-secure-checklist.md'), 'utf8'),
+      'utf8',
     );
   }
   return target;
@@ -171,7 +185,7 @@ export async function execute(
   const hermetic = isEcc || isGsd || isSuperpowers ? null : await createHermeticConfig();
   try {
     const prompt =
-      agent === 'kit'
+      agent === 'kit' || agent === 'kit-checklist'
         ? `Use the installed kitskill workflow for this task. ${fixture.prompt}`
         : agent === 'ecc'
           ? `Use the installed ECC workflow for this task. ${fixture.prompt}`

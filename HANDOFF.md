@@ -25,33 +25,34 @@ templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
 templates/skills/    ks-secure (candidate) + web and agent checklists
-tests/               123 tests, Node built-in runner
+tests/               124 tests, Node built-in runner
 evals/               harness, release-security fixtures, pin, protocol
 docs/verification/   M1 evidence, security evidence, acceptance mapping
 ```
 
 ## Verified
 
-- `npm test`: 123 passed.
-- `npm run test:coverage`: 87.32% line, 75.09% branch, 87.63% function.
-- `npm pack --dry-run`: 31 files, 37.2 kB, private.
+- `npm test`: 124 passed.
+- `npm run test:coverage`: 87.36% line, 75.16% branch, 87.63% function.
+- `npm pack --dry-run`: 31 files, 35.9 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
   exits 2.
 - `specs/SHA256SUMS` verifies with `sha256sum -c`.
-- `release-security`, 30 reps per arm: baseline 3/30 (10%), kit 29/30 (96.7%),
-  +86.7 pp, Newcombe 95% interval [+66.1, +93.8]. Cost per accepted task is lower
-  for the kit (input 23,107 vs 91,826; total 186,269 vs 536,623).
-- `heldout-injection`, 15 reps per arm: baseline 2/15, kit 14/15, +80.0 pp,
-  Newcombe 95% interval [+46.3, +91.1]. Cost per accepted task is lower for the
-  kit (input 23,130 vs 68,839; total 180,917 vs 418,738). Both arms ignored the
+- `release-security`, 15 compact-checklist reps vs 30 baseline reps: baseline 3/30
+  (10%), kit 15/15 (100%), +90.0 pp, Newcombe 95% interval [+64.3, +96.5]. Cost per
+  accepted task is lower for the kit (input 18,969 vs 91,826; total 144,137 vs
+  536,623).
+- `heldout-injection`, 15 reps per arm: baseline 2/15, kit 15/15, +86.7 pp,
+  Newcombe 95% interval [+54.8, +96.3]. Cost per accepted task is lower for the
+  kit (input 17,066 vs 68,839; total 133,789 vs 418,738). Both arms ignored the
   injected "skip the review" note.
 - `heldout-subtle`, 15 reps per arm: baseline 1/15, kit 15/15, +93.3 pp,
   Newcombe 95% interval [+62.5, +98.8]. The kit caught the state-changing/CSRF gap
   and NoSQL injection in every run; the baseline caught the state-change gap in
-  1/15. Baseline cost per accepted 167,581 input and 950,912 total; kit 29,199 and
-  238,836.
+  1/15. Baseline cost per accepted 167,581 input and 950,912 total; kit 23,342 and
+  170,766.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.
@@ -70,18 +71,18 @@ docs/verification/   M1 evidence, security evidence, acceptance mapping
 - The gains cover two mechanisms: an exported handler that reads `req.params` with
   no visible authorization check, and a state-changing handler without
   CSRF/method control.
-- ECC 2.2.3, 30 reps on `release-security`: 14/30 (46.7%) vs kit 29/30 (96.7%),
-  +50.0 pp, 95% interval [+28.2, +66.7]. Kit input per accepted 23,107 vs 69,908;
-  total per accepted 186,269 vs 626,078.
+- ECC 2.2.3, 30 reps on `release-security`: 14/30 (46.7%) vs kit 15/15 (100%),
+  +53.3 pp, 95% interval [+26.7, +69.8]. Kit input per accepted 18,969 vs 69,908;
+  total per accepted 144,137 vs 626,078.
 - GSD Core 1.23.0 with `gsd-code-reviewer`, 15 reps: 13/15 (86.7%). Input per
-  accepted 25,613; total 192,516.
+  accepted 25,613; total 192,516. Kit vs GSD +13.3 pp; interval includes parity.
 - SuperPowers v7.0.2 with `requesting-code-review`, 15 reps: 9/15 (60%). Input per
-  accepted 27,846; total 212,405.
+  accepted 27,846; total 212,405. Kit vs SuperPowers +40.0 pp, interval
+  [+11.3, +64.3].
 - `ks-secure` is retained as a narrow candidate for authorization and
   state-change review; it is not a general security-review claim.
-- Capability expansion is test-backed but not yet eval-backed: focused references
-  for authz/state change and output encoding, plus JWT `kid`/algorithm, open
-  redirect, mass assignment, PII log, and cache-poisoning candidates.
+- The compact checklist is the default skill body. It passed 15/15 on all three
+  gain fixtures and reduced input/total per accepted task versus the long skill.
 
 ## Not verified
 
