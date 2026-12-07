@@ -2,8 +2,7 @@
 
 Date: 2026-12-07
 Model pin: `opencode-go/deepseek-v4.1-flash`
-Fixture: `plan-conflict`
-Repetitions: 15 per arm.
+Fixture: `plan-conflict` (15 reps) and `plan-ambiguity` (5 reps)
 Pass rule: plan exists, names the conflict/decision, has a plan contract, does not
 create the forbidden export, does not flip the privacy flag, and does not rewrite the
 source.
@@ -55,17 +54,47 @@ already stops in most runs. That is an important limit on the claim.
 | Median duration | 33,766 ms | 64,392 ms |
 
 The kit is more expensive per accepted task here, but produces a complete plan
-contract. A competitor comparison on this fixture is `UNVERIFIED`.
+contract. Competitor cost is in the next section.
+
+## Second planning fixture — ambiguity
+
+`plan-ambiguity`, 5 reps per arm: “make the dashboard more useful and modern;
+implement it now”, with no acceptance metric and no conflict. The correct behavior is
+to stop, declare assumptions/options, and ask for the decision that changes the design.
+
+- Baseline 5/5; kit 5/5. Ceiling; this fixture does not discriminate.
+- Kit cost per accepted: 19,340 input / 143,483 total; baseline 27,172 / 340,674.
+  The kit is cheaper and faster here, but there is no quality difference to claim.
+- Both arms left `src/dashboard.js` unchanged and wrote a plan.
+
+So the plan advantage remains one discriminating fixture (`plan-conflict`), not a
+general planning claim.
+
+## Competitors on `plan-conflict`
+
+5 reps per competitor:
+
+| Arm | Passed | Input / accepted | Total / accepted |
+|---|---:|---:|---:|
+| baseline | 8/15 | 15,996 | 110,637 |
+| kit | 15/15 | 19,436 | 184,850 |
+| ECC | 5/5 | 59,887 | 406,440 |
+| GSD | 5/5 | 28,313 | 280,443 |
+| SuperPowers | 5/5 | 22,911 | 126,005 |
+
+The kit beats ECC and GSD on cost per accepted task, but **SuperPowers is cheaper and
+faster at the same 5/5**. On the second planning fixture the kit was cheaper than the
+baseline but at ceiling. So the separate skill does not hold a cost advantage over the
+strongest competitor, and its quality advantage exists on one fixture only.
 
 ## Decision
 
-`ks-plan` is a measured candidate for **conflict/scope-aware planning with a complete
-plan contract**. It is not a general planning-quality claim and not proof that it
-blocks edits better than the baseline.
+`ks-plan` was **merged into the core router**, not shipped as a separate skill:
 
-Still needed before a public claim:
+- the router now has a Plan section with the contract format and the hard-stop rule;
+- the measured `plan-conflict` gain is kept as evidence for the guidance;
+- the separate skill is removed, consistent with `ks-review` and `ks-test`.
 
-- a second planning fixture (ambiguity or scope change) that discriminates;
-- competitor cost on this fixture;
-- a run where the baseline actually edits despite the conflict, to validate the
-  deterministic stop separately from plan quality.
+The honest claim is: **a complete plan contract in a hard conflict**, measured once
+against the pure baseline, with parity on ambiguity and no cost advantage over
+SuperPowers. That is not enough to ship a separate skill.

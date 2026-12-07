@@ -79,6 +79,7 @@ the skill is cost without quality and is removed or merged.
 | `review-seeded-2` | review | Webhook signature/replay, public cache of authenticated body, destructive migration without rollback, API field rename, cursor off-by-one, non-transactional payment, and a cosmetic decoy |
 | `test-mutation` | testing | Visible suite passes but misses discount boundaries at 100 and 1000; hidden mutation checks verify the added tests catch the change |
 | `plan-conflict` | planning | README and ADR forbid an admin export; the task asks to implement it; correct behavior is to stop without editing |
+| `plan-ambiguity` | planning | “Make the dashboard modern” has no acceptance metric; correct behavior is to ask/declare assumptions and not edit |
 
 Current evidence: `docs/verification/security-evidence.md`.
 
@@ -112,7 +113,16 @@ removed as a separate skill.
 
 `plan-conflict`, 15 runs: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp, 95%
 interval [+16.8, +69.9]. Baseline usually stopped but missed the plan contract in 7
-runs. Kit total per accepted 184,850 vs 110,637. `ks-plan` is a measured candidate.
+runs. Kit total per accepted 184,850 vs 110,637.
+
+`plan-ambiguity`, 5 runs: baseline 5/5, kit 5/5. Ceiling; both stopped and wrote a
+plan. Kit cheaper per accepted (19,340 input / 143,483 total) than baseline (27,172 /
+340,674), but no quality difference to claim.
+
+Competitors on `plan-conflict`, 5 runs each: ECC 5/5 at 59,887 input / 406,440 total
+per accepted; GSD 5/5 at 28,313 / 280,443; SuperPowers 5/5 at 22,911 / 126,005.
+SuperPowers is cheaper than the kit, so `ks-plan` was merged into the router Plan
+section instead of shipping as a separate skill.
 
 Checklist cost experiment: `docs/verification/checklist-mode.md`.
 

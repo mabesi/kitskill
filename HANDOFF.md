@@ -28,7 +28,7 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-secure, ks-plan (candidates), ks-design references
+templates/skills/    ks-secure (candidate), ks-design references
 tests/               124 tests, Node built-in runner
 evals/               harness, security/review fixtures, pin, protocol
 docs/verification/   M1, security, review, test, plan, checklist evidence
@@ -37,8 +37,8 @@ docs/verification/   M1, security, review, test, plan, checklist evidence
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 88.11% line, 75.22% branch, 86.77% function.
-- `npm pack --dry-run`: 48 files, 58.3 kB, private.
+- `npm run test:coverage`: 88.24% line, 75.25% branch, 86.77% function.
+- `npm pack --dry-run`: 46 files, 57.6 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -72,7 +72,13 @@ docs/verification/   M1, security, review, test, plan, checklist evidence
 - `plan-conflict`, 15 reps per arm: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp,
   Newcombe 95% interval [+16.8, +69.9]. Baseline usually stopped but missed the plan
   contract in 7 runs. Kit input per accepted 19,436 vs 15,996; total 184,850 vs
-  110,637. `ks-plan` is a measured candidate; no public claim yet.
+  110,637.
+- `plan-ambiguity`, 5 reps per arm: baseline 5/5, kit 5/5. Ceiling; both stopped and
+  wrote a plan. Kit was cheaper per accepted (19,340 input / 143,483 total) than the
+  baseline (27,172 / 340,674), but there is no quality difference to claim.
+- Competitors on `plan-conflict`: ECC 5/5 at 59,887 input / 406,440 total per accepted;
+  GSD 5/5 at 28,313 / 280,443; SuperPowers 5/5 at 22,911 / 126,005. SuperPowers is
+  cheaper than the kit, so `ks-plan` was merged into the router instead of shipped.
 - `test-mutation`, 5 reps per arm: baseline 5/5, kit 5/5. Both caught the two hidden
   boundary mutations; kit used ~2.4× input and ~2.6× total per accepted. Ceiling;
   `ks-test` was removed as a separate skill.

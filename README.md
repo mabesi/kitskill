@@ -25,9 +25,9 @@ the npm tarball.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is not a shipped claim until the evidence gate passes.
-- A candidate `ks-plan` skill under `.agents/skills/ks-plan/`, installed for
-  evaluation. It has a measured plan-contract advantage on `plan-conflict`; no public
-  claim yet.
+- Plan guidance lives in the core: the router has a Plan section with the contract and
+  hard-stop rule. `ks-plan` was measured, then merged because competitors reached the
+  same plan quality at lower cost. There is no separate `ks-plan` skill.
 - Review guidance lives in the core: `review-packet` emits the checklist and the
   router points to it. There is no separate `ks-review` skill.
 - `ks-test` was evaluated and removed: the baseline is at ceiling on the mutation
@@ -71,8 +71,6 @@ Project memory files are created once and never overwritten by `update`.
 .agents/skills/ks-secure/references/agent-supply-chain.md
 .agents/skills/ks-secure/references/authz-state-change.md
 .agents/skills/ks-secure/references/output-encoding.md
-.agents/skills/ks-plan/SKILL.md
-.agents/skills/ks-plan/references/plan-checklist.md
 state/STATE.md
 memory/PROJECT.md
 memory/decisions/ADR-0000-template.md
@@ -201,8 +199,12 @@ task asks for it.
 - the baseline usually stopped, but missed the plan contract in 7 runs;
 - total per accepted task: 184,850 for the kit vs 110,637 for the baseline.
 
-The claim is narrow: **conflict-aware planning with a complete plan contract**, not
-general planning quality. Full record: `docs/verification/plan-evidence.md`.
+The claim is narrow: **a complete plan contract in a hard conflict**, measured once
+against the pure baseline. `plan-ambiguity` (5 reps) was a ceiling: baseline 5/5, kit
+5/5. Competitors on `plan-conflict` were all 5/5; SuperPowers was cheaper per accepted
+task (22,911 input / 126,005 total) than the kit (19,436 / 184,850). So `ks-plan` was
+merged into the core router Plan section instead of shipping as a separate skill. Full
+record: `docs/verification/plan-evidence.md`.
 
 ## Current release state
 

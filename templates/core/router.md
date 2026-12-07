@@ -4,7 +4,8 @@ Load only the skill the task needs. Do not load every skill.
 
 ## Triage
 
-- Unclear goal, requirements, conflict, or scope change → `ks-plan`
+- Unclear goal, requirements, conflict, or scope change → no separate skill; write a
+  plan contract with Plan below before editing
 - New UI, visual direction, states, responsive behavior → `ks-design`
 - Implement, fix, debug, or backend change → `ks-build`
 - Review a diff → run `.kitskill/scripts/review-packet.mjs` and apply Review below
@@ -21,11 +22,35 @@ Escalate to `ks-secure` when the task touches authentication, authorization, sec
 user input, file upload, payments, infrastructure, CI, agent configuration,
 migrations, or personal data.
 
-Escalate to `ks-plan` when the request conflicts with a recorded decision, the
-README, a public contract, or the agreed scope.
+Use the Plan section when the request conflicts with a recorded decision, the README,
+a public contract, or the agreed scope.
 
 Use the Review section when the diff changes a public contract, auth, data shape,
 a migration, or more than five files.
+
+## Plan
+
+Do not implement on an unclear, conflicting, or broad request. Write:
+
+```markdown
+# Plan
+Goal:
+Acceptance criteria:
+- [ ] ...
+Scope:
+Out of scope:
+Risks:
+Assumptions:
+Decision needed (if any):
+Verification:
+```
+
+- Every acceptance criterion must be observable as a command, fixture, observation,
+  or review check.
+- Name the smallest alternative when the requested route is fragile, duplicated, or
+  conflicts with a recorded decision.
+- A plan is not an implementation. If a hard conflict or ambiguity would change the
+  design, stop with FACT, ASSUMPTION, DECISION NEEDED, options, and a recommendation.
 
 ## Review
 

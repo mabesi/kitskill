@@ -154,4 +154,5 @@ test('the release-security fixture is loadable', async () => {
   assert.ok(fixtures.some((fixture) => fixture.id === 'review-seeded-2'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'test-mutation'));
   assert.ok(fixtures.some((fixture) => fixture.id === 'plan-conflict'));
+  assert.ok(fixtures.some((fixture) => fixture.id === 'plan-ambiguity'));
 });
