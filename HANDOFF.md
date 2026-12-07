@@ -15,7 +15,10 @@ Use this file when opening a new session without the previous context.
 - Skill: `ks-secure` is a **narrow measured candidate**, not a public general
   capability claim. No release has been published.
 - The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
-- `specs/` is local and gitignored; `specs/SHA256SUMS` now records 28 files.
+- `specs/` is local and gitignored; `specs/SHA256SUMS` now records 39 files.
+- Design references expanded from `app-design-options_NEW.md` into 18 files
+  (categories, models, controls, platforms, states, process, visual craft,
+  34-direction catalog); `ks-design` is not shipped yet.
 
 ## What exists
 
