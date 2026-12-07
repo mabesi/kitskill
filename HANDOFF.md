@@ -5,14 +5,15 @@ Use this file when opening a new session without the previous context.
 ## Current state
 
 - M1 core is committed as `924267c feat: implement M1 core`.
-- Working tree: **M1.5 evidence and the `ks-secure` candidate are uncommitted.**
-- `main` is **3 commits ahead** of `origin/main`: `b8812c6`, `ddcf44a`, `924267c`.
-  No push was made.
+- The compact checklist skill and security evidence are committed as
+  `70cb40b feat(security): adopt compact checklist skill`.
+- Working tree: clean at the last check.
+- `main` is ahead of `origin/main` by the rebuild commits. No push was made.
 - Local Node: `v26.13.0`. CI matrix targets Node 22 and 24; that matrix was not
   executed locally.
 - Package: `kitskill@0.3.0-alpha.0`, private, no dependencies, no publish.
-- Skill: `ks-secure` is a **candidate**, not a public capability claim. No release
-  has been published.
+- Skill: `ks-secure` is a **narrow measured candidate**, not a public general
+  capability claim. No release has been published.
 - The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
 - `specs/` is local and gitignored; `specs/SHA256SUMS` now records 28 files.
 
