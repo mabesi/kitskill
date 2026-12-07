@@ -89,6 +89,7 @@ const data = {
     task:
       'Construir uma landing page de uma tela: manchete, dois quartos com preços e uma ação de reserva.',
   },
+  note: 'Todas as opções tiveram o mesmo limite de 30 minutos; duas chegaram ao limite.',
   criteria: [
     ['fit', 'Adequação ao projeto', 'Parece a página certa para este hotel, este público e esta tarefa?'],
     ['distinctive', 'Diferenciação', 'Tem uma identidade própria ou parece um template genérico?'],
@@ -389,8 +390,9 @@ Abra \`index.html\` no navegador. Não precisa de servidor nem internet.
 - Clique em **Exportar JSON** e me envie o arquivo; as notas ficam no seu navegador.
 - **Revelar pacotes** mostra qual página veio de qual pacote, mas só depois da sua avaliação.
 
-As páginas foram construídas a partir do mesmo brief e das mesmas restrições. O objetivo
-é julgar o resultado visual, não o código.
+As páginas foram construídas a partir do mesmo brief e das mesmas restrições. Todas
+tiveram o mesmo limite de 30 minutos; duas chegaram ao limite. O objetivo é julgar o
+resultado visual, não o código.
 `,
   'utf8',
 );
