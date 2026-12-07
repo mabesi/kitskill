@@ -49,6 +49,18 @@ The full skill at 30/15 reps had 29/30, 14/15, and 15/15 respectively, with high
 input and total per accepted task. The compact checklist is both simpler and
 cheaper on these fixtures.
 
+## Ceiling regression check
+
+The first compact checklist regressed on `heldout-surface`: 3/5, because it
+discarded the `X-Forwarded-Host` cache-key finding as a decoy. The checklist gained
+an explicit cache/proxy line:
+
+> Host and `X-Forwarded-Host` must not control cache keys or redirects.
+
+After the fix, `heldout-surface` passed 5/5. `heldout-xss` passed 5/5 in the compact
+screening. The compact mode is therefore kept, but this is why ceiling checks are
+not optional.
+
 ## Decision
 
 Adopt the compact checklist as the default skill body. Keep the references installed

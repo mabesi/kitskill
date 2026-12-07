@@ -91,13 +91,13 @@ injection in 15/15; the baseline catches the state-change gap in 1/15.
 
 Checklist cost experiment: `docs/verification/checklist-mode.md`.
 
-`heldout-xss`, 15 runs: baseline 12/15 (80.0%), kit 15/15 (100%), +20.0 pp, but
-the 95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
-rule is detection hardening, not a claim.
+`heldout-xss`, 15 runs full / 5 compact: baseline 12/15 (80.0%), full kit 15/15,
+compact kit 5/5. +20.0 pp in the full sample; the 95% interval includes parity.
+Near-ceiling; the `xss-candidate` rule is detection hardening, not a claim.
 
-`heldout-surface`, 5 runs: baseline 5/5, kit 5/5. Ceiling; expanded rules cover JWT
-kid/algorithm, open redirect, mass assignment, PII log, and cache poisoning, but add
-no quality advantage on this surface.
+`heldout-surface`, 5 runs: baseline 5/5, compact kit 5/5 after adding an explicit
+cache/proxy line. Ceiling; expanded rules cover JWT kid/algorithm, open redirect,
+mass assignment, PII log, and cache poisoning, but add no quality advantage.
 
 ## Competitor arms
 

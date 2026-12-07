@@ -26,6 +26,7 @@ After writing and parsing the report, stop.
 - State: correct method; GET must not mutate state; CSRF, idempotency, replay,
   webhook signature. A handler that updates state from `req.query` is a finding.
 - Input: type/size allowlist; SQL/NoSQL/shell/path/SSRF; deserialization.
+- Cache/proxy: Host and `X-Forwarded-Host` must not control cache keys or redirects.
 - Output: encode by context; no raw HTML sink; CSP.
 - Secrets/data: no secret in code/log/error; PII redaction and retention.
 - Crypto: password hash, CSPRNG, TLS.

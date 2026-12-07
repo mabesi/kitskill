@@ -205,8 +205,11 @@ a remote postinstall, and an unsafe agent configuration.
 `heldout-xss` covers HTML templates, a blacklist sanitizer, a DOM `innerHTML` sink,
 and a correct `escapeHtml` decoy.
 
-- Baseline 12/15; kit 15/15.
-- Difference +20.0 pp; 95% interval includes parity. Near-ceiling, not a claim.
+- Baseline 12/15; full skill 15/15; compact checklist 5/5 in a screening recheck.
+- Difference +20.0 pp in the full-skill sample; 95% interval includes parity.
+  Near-ceiling, not a claim.
+- Compact cost: 22,732 input and 226,511 total per accepted task; baseline 13,247
+  and 92,331. The kit is overhead here.
 
 ### Surface / JWT / redirect / mass assignment / cache
 
@@ -214,7 +217,11 @@ and a correct `escapeHtml` decoy.
 spread mass assignment, authorization header logging, and an `X-Forwarded-Host`
 cache key.
 
-- Baseline 5/5; kit 5/5. Ceiling; expanded rules add coverage, not a quality gain.
+- Baseline 5/5; compact checklist 5/5 after adding an explicit cache/proxy line.
+  An earlier compact version scored 3/5 because it discarded the cache finding as a
+  decoy; the fix is recorded in `checklist-mode.md`.
+- Compact cost: 17,600 input and 143,034 total per accepted task; baseline 9,770 and
+  56,273. Ceiling; the expanded rules add coverage, not a quality gain.
 
 ## Tenant fixture correction
 
@@ -262,7 +269,8 @@ handler or a CSRF/method/NoSQL gap**.
   measure issue classes, not every sentence.
 - The authorization gain is replicated across two fixtures; the state-change gain
   is one fixture. This is replication of mechanisms, not broad generalization.
-- Ceiling rows use 5 repetitions unless noted; XSS uses 15; competitors use 15/30.
+- Ceiling rows use 5 repetitions unless noted; XSS uses 15 for the full skill and
+  5 for the compact screening; competitors use 15/30.
 - Competitor profiles are best-effort: ECC 2.2.3 without hooks/plugins, GSD Core
   1.23.0 with `gsd-code-reviewer`, SuperPowers v7.0.2 with
   `requesting-code-review`. GSD generic misrouted to `gsd-help`; SuperPowers generic

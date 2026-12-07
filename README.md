@@ -122,7 +122,8 @@ a state-changing handler without CSRF/method control. Clean, tenant, broad held-
 supply-chain, admin-role, and XSS fixtures are ceilings. Clean: kit 5/5, baseline
 4/5; tenant: kit 5/5, baseline 5/5; broad held-out: kit 5/5, baseline 5/5;
 supply-chain: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5; XSS: kit
-15/15, baseline 12/15 (near-ceiling); surface: kit 5/5, baseline 5/5.
+15/15 full skill, compact 5/5 screen, baseline 12/15 (near-ceiling); surface:
+compact 5/5 after adding an explicit cache/proxy line, baseline 5/5.
 
 Total tokens per accepted task on `release-security`: 144,137 for the kit vs
 536,623 for the baseline; on `heldout-injection`: 133,789 vs 418,738; on
