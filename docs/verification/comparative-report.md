@@ -61,6 +61,24 @@ SuperPowers 15 on `release-security` (GSD via `gsd-review`), 5 on the rest.
 `plan-conflict`: SuperPowers is cheaper per accepted than the kit at the same 5/5, so
 the plan rule was merged into the router instead of shipping a separate skill.
 
+## 3b. Design — contract vs visual
+
+`design-fit` (Casa Serra landing page), one agent rep per arm:
+
+| Arm | Contract dimensions | Input | Duration | Blind judge |
+|---|---:|---:|---:|---|
+| baseline | 14/19 | 141,812 | 1,089s | preferred 5 of 7 calls |
+| kit | 19/19 | 216,378 | 1,348s | preferred 2 of 7 calls |
+
+The deterministic contract favors the kit. The visual judge (GPT-6 Luna, screenshots,
+A/B anonymized) leans baseline and is order-inconsistent; with n=7 it is not a stable
+claim. Impeccable and UI/UX Pro Max timed out at 30 minutes on the same fixture, so the
+design competitor comparison is `UNVERIFIED`.
+
+Decision: `ks-design` stays installed by owner decision, with **no visual-quality
+claim**. Full record: `docs/verification/design-evidence.md` and
+`docs/verification/design-competitors.md`.
+
 ## 4. Portfolio decision
 
 | Item | State | Claim |

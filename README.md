@@ -32,9 +32,10 @@ the npm tarball.
   sections; it is not a general documentation claim.
 - A `ks-design` skill under `.agents/skills/ks-design/`, installed by owner decision.
   It classifies the product, shortlists 2-3 documented directions, recommends one,
-  writes `design-brief.md`, and stops for approval. It has no measured advantage and
-  no visual-quality claim; the fair fixture was baseline 4/5 vs kit 5/5 with the
-  interval including parity.
+  writes `design-brief.md`, stops for approval, and requires a product-specific motif.
+  It has no measured visual advantage: on `design-fit` it passes 19/19 contract
+  dimensions vs baseline 14/19, but a blind judge leans baseline 5–2 and is
+  order-inconsistent. No claim.
 - API contract guidance lives in the core: keep v1, add v2, stable error code, reject
   invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
 - Build guidance lives in the core: reproduce the cause, reserve side effects

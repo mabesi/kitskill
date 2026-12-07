@@ -48,7 +48,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 - `npm test`: 124 passed.
 - `npm run test:coverage`: 89.51% line, 75.79% branch, 86.84% function.
-- `npm pack --dry-run`: 50 files, 61.7 kB, private.
+- `npm pack --dry-run`: 50 files, 61.9 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -114,8 +114,12 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
   Kit total per accepted 626,775 vs GSD 3,636,058. `ks-deliver` now has two
   discriminating fixtures and passes the competitor gate.
 - `design-brief`, 5 reps per arm: baseline 4/5, kit 5/5, +20 pp with the interval
-  including parity. `design-reject`: baseline 5/5, kit 5/5, ceiling. `ks-design` has no measured
-  advantage; it stays installed by owner decision with no claim.
+  including parity. `design-reject`: baseline 5/5, kit 5/5, ceiling. `ks-design` has no
+  measured advantage; it stays installed by owner decision with no claim.
+- `design-fit`, 1 build per arm: kit 19/19 contract dimensions vs baseline 14/19, but
+  the kit costs more (216k vs 142k input, 1,348s vs 1,089s). A blind judge (GPT-6 Luna)
+  leans baseline 5–2 and is order-inconsistent. No visual-quality claim. Impeccable and
+  UI/UX Pro Max timed out at 30 min; the design competitor comparison is `UNVERIFIED`.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.

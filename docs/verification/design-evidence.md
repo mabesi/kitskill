@@ -75,3 +75,46 @@ layout were graded.
 
 This is a **procedure** result: options, reference choice, brief, approval gate. It is
 not evidence that the chosen design looks better.
+
+## Built-page pilot — `design-fit`
+
+A Casa Serra landing page (hero, two rooms, prices, reserve action) scored against 19
+deterministic contract dimensions: model/direction fit, display type, warm palette,
+hero motif, price, booking action, tokens, type scale, spacing, states, responsive,
+accessibility, contrast, hierarchy, layout, design note, no external assets, and no
+generic slop.
+
+| Arm | Contract dimensions | Input | Duration |
+|---|---:|---:|---:|
+| baseline | 14/19 | 141,812 | 1,089s |
+| kit, pre-motif | 19/19 | 185,220 | 1,251s |
+| kit, motif | 19/19 | 216,378 | 1,348s |
+
+The kit passes every deterministic dimension; the baseline misses direction fit,
+display type, warm palette, tokens, and contrast. The two kit pages are different runs;
+both pass after the checker accepts `--ink`/rem/`clamp()` and link buttons.
+
+### Blind visual judge
+
+Screenshots at 1280×900 and 390×844, anonymized A/B, judge `opencode-go/gpt-6-luna`.
+
+| Pair | Calls | Baseline wins | Kit wins |
+|---|---:|---:|---:|
+| baseline vs kit, pre-motif | 2 | 2 | 0 |
+| baseline vs kit, motif | 5 | 3 | 2 |
+
+The judge is noisy and has no order-consistency: it picked B in both orders of one
+pair. Aggregated, the baseline is preferred 5–2, but with n=7 that is not a stable
+claim. The motif page is visibly distinctive (nine lit windows, arched landscape,
+01/09 and 02/09 rooms), but the judge does not reliably prefer it.
+
+### Conclusion
+
+`ks-design` has **no measured visual-quality advantage**. It improves contract
+compliance, not perceived distinctiveness on this task. Keep it installed by owner
+decision, with no claim. The distinctiveness section stays because it encodes the
+intended method, not because it won a measurement.
+
+Competitors: Impeccable and UI/UX Pro Max both timed out at 30 minutes on `design-fit`
+(16/23 and 18/23 on the older checks); their workspaces were not retained, so the
+quality comparison is `UNVERIFIED`.

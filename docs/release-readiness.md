@@ -40,6 +40,7 @@ measurement; its behavioral fixture is a procedure check, not a design-quality c
 | `deliver-incident` (5) | 4/5 | 3/5 | ceiling; not claimed |
 | `design-brief` (5) | 4/5 | 5/5 | +20 pp, interval includes parity; no claim |
 | `design-reject` (5) | 5/5 | 5/5 | ceiling; kit 11.6× total cost |
+| `design-fit` (1) | 14/19 contract | 19/19 contract | contract only; judge leans baseline 5–2, no claim |
 
 Limits:
 
@@ -51,15 +52,19 @@ Limits:
   the section list; with the list, the baseline passes and the fixture is a ceiling.
 - `deliver-incident` did not reproduce the gain: baseline 4/5, kit 3/5.
 - `ks-design` has no measured advantage: `design-brief` baseline 4/5 vs kit 5/5 with
-  the interval including parity; `design-reject` is 5/5 vs 5/5 at 11.6× total cost. It
-  stays installed by owner decision, with no visual-quality or procedure claim.
+  the interval including parity; `design-reject` is 5/5 vs 5/5 at 11.6× total cost. On
+  `design-fit` the kit passes 19/19 contract dimensions vs baseline 14/19, but a blind
+  judge leans baseline 5–2 and is order-inconsistent. It stays installed by owner
+  decision, with no visual-quality claim.
+- Impeccable and UI/UX Pro Max timed out at 30 minutes on `design-fit`; the design
+  competitor comparison is `UNVERIFIED`.
 - `data-migration` timeouts make its cost comparison unusable.
 
 ## Verification
 
 - `npm test`: 124 tests, 0 failed.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 50 files, 61.7 kB, private.
+- `npm pack --dry-run`: 50 files, 61.9 kB, private.
 - Packed tarball installed in a clean consumer project: `init` created 35 files,
   `doctor` returned PASS, `update` kept 31 unchanged and preserved 4 project files,
   `uninstall` removed 35. The tarball contains no `specs/`, `evals/`, `examples/`, or

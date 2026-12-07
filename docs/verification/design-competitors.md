@@ -36,12 +36,34 @@ One rep is a smoke test, not a claim.
 
 ## Quality comparison
 
-The `design-fit` fixture builds a Casa Serra landing page and scores 20 contract
+The `design-fit` fixture builds a Casa Serra landing page and scores 19 contract
 dimensions (model/direction fit, palette, type, spacing, states, responsive, a11y,
 contrast, hierarchy, layout, no external assets). A 900s pilot timed out for baseline
-and kit; a 1800s pilot with baseline, kit, Impeccable, and UI/UX Pro Max is running.
-Results are recorded here when it finishes.
+and kit; a 1800s pilot completed baseline (14/19) and kit (19/19 after checker
+fairness fixes).
 
-The judge script `evals/judge-design.mjs` can render the built pages in Chrome and ask a
-multimodal judge for a blind A/B on fit, hierarchy, typography, color,
-distinctiveness, craft, and accessibility.
+Competitors on the same fixture, one rep at 1800s:
+
+| Arm | Status | Duration | Checks (old set) |
+|---|---|---:|---:|
+| Impeccable | timeout | 1800s | 16/23 |
+| UI/UX Pro Max | timeout | 1800s | 18/23 |
+
+Both competitors hit the 30-minute ceiling and their workspaces were not retained, so
+they cannot be re-scored fairly. Their quality comparison is `UNVERIFIED`; the smoke
+test above only shows they load and follow the brief procedure.
+
+## Visual judge
+
+`evals/judge-design.mjs` renders both pages in Chrome and asks a multimodal judge for a
+blind A/B. With `opencode-go/gpt-6-luna`:
+
+- baseline vs kit (pre-motif): baseline 2/2.
+- baseline vs kit (motif): baseline 3/5.
+
+The judge is noisy and order-inconsistent; the aggregate (baseline 5–2) is not a
+stable claim. The deterministic contract favors the kit; the visual judge does not.
+No design-quality claim is made.
+
+The judge default is `console-google-ai/gemini-3.1-pro-preview`, but that provider is
+rate-limited to zero on the current tier; pass `--model opencode-go/gpt-6-luna`.
