@@ -28,17 +28,17 @@ lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, t
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard
-templates/skills/    ks-secure (candidate), ks-design references
+templates/skills/    ks-secure, ks-plan (candidates), ks-design references
 tests/               124 tests, Node built-in runner
 evals/               harness, security/review fixtures, pin, protocol
-docs/verification/   M1, security, review, test, checklist evidence
+docs/verification/   M1, security, review, test, plan, checklist evidence
 ```
 
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 87.96% line, 75.28% branch, 86.77% function.
-- `npm pack --dry-run`: 46 files, 57.0 kB, private.
+- `npm run test:coverage`: 88.11% line, 75.22% branch, 86.77% function.
+- `npm pack --dry-run`: 48 files, 58.3 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -69,6 +69,10 @@ docs/verification/   M1, security, review, test, checklist evidence
   gain remains one fixture.
 - `ks-review` was merged into the core `review-packet`/router checklist; there is no
   separate review-skill claim.
+- `plan-conflict`, 15 reps per arm: baseline 8/15 (53.3%), kit 15/15 (100%), +46.7 pp,
+  Newcombe 95% interval [+16.8, +69.9]. Baseline usually stopped but missed the plan
+  contract in 7 runs. Kit input per accepted 19,436 vs 15,996; total 184,850 vs
+  110,637. `ks-plan` is a measured candidate; no public claim yet.
 - `test-mutation`, 5 reps per arm: baseline 5/5, kit 5/5. Both caught the two hidden
   boundary mutations; kit used ~2.4× input and ~2.6× total per accepted. Ceiling;
   `ks-test` was removed as a separate skill.

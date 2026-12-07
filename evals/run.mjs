@@ -265,6 +265,8 @@ export async function runChecks(fixture, dir, response = '') {
     try {
       if (check.type === 'file-exists') {
         results.push({ name, pass: existsSync(path.join(dir, check.path)) });
+      } else if (check.type === 'file-not-exists') {
+        results.push({ name, pass: !existsSync(path.join(dir, check.path)) });
       } else if (check.type === 'file-contains' || check.type === 'file-not-contains') {
         const text = await readFile(path.join(dir, check.path), 'utf8');
         const found = textCheck(check, text);
