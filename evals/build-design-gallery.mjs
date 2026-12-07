@@ -59,6 +59,7 @@ async function shot(dir, out, size) {
       '--no-sandbox',
       '--hide-scrollbars',
       `--window-size=${size}`,
+      '--virtual-time-budget=3000',
       `--screenshot=${out}`,
       `file://${path.join(dir, 'index.html')}`,
     ],
@@ -145,7 +146,7 @@ h2 { font: 600 1.35rem/1.2 Georgia, "Times New Roman", serif; margin: 36px 0 12p
 p { margin: 0 0 12px; max-width: 78ch; }
 .brief { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
 .muted { color: var(--muted); }
-.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 18px; }
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); margin-top: 18px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
 .label { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-right: 10px; }
 .card h3 { display: inline; font-size: 1.1rem; }
@@ -193,7 +194,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.65); }
 await writeFile(
   path.join(OUT, 'gallery.js'),
   `const data = window.GALLERY_DATA;
-const STORAGE = 'kitskill-design-review-v1';
+const STORAGE = 'kitskill-design-review-v2';
 const state = JSON.parse(localStorage.getItem(STORAGE) ?? 'null') ?? { ratings: {}, comments: {}, rank: {}, finished: false };
 
 const brief = document.querySelector('#brief');
@@ -372,6 +373,24 @@ await writeFile(
   <script src="gallery.js"></script>
 </body>
 </html>
+`,
+  'utf8',
+);
+
+await writeFile(
+  path.join(OUT, 'README.md'),
+  `# Revisão de design — Casa Serra
+
+Abra \`index.html\` no navegador. Não precisa de servidor nem internet.
+
+- As opções estão em ordem aleatória e sem rótulo de pacote.
+- Dê notas de 1 a 5 para adequação, diferenciação, agradabilidade e exclusividade.
+- Ranqueie as opções.
+- Clique em **Exportar JSON** e me envie o arquivo; as notas ficam no seu navegador.
+- **Revelar pacotes** mostra qual página veio de qual pacote, mas só depois da sua avaliação.
+
+As páginas foram construídas a partir do mesmo brief e das mesmas restrições. O objetivo
+é julgar o resultado visual, não o código.
 `,
   'utf8',
 );
