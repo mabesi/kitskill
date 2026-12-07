@@ -49,7 +49,8 @@ the npm tarball.
 - Packaged English design references under
   `templates/skills/ks-design/references/` (categories, models, controls, platforms,
   visual system, states, process). The `ks-design` skill is not shipped or installed
-  yet; the references are groundwork for a future measured skill.
+  yet; the references are groundwork for a future measured skill. Decision: they stay
+  in the tarball even without a measurement.
 - Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
   `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
   poisoning.

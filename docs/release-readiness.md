@@ -69,7 +69,8 @@ Limits:
 - [ ] Pilot with one participant (M4).
 - [ ] A second discriminating fixture for any skill that would carry a public claim.
 - [ ] Review the packaged design references for license/provenance before install.
-- [ ] Decide whether the unmeasured design references stay in the tarball.
+- [x] Keep the unmeasured design references in the tarball (decided 2026-12-07);
+  they are not installed and carry no skill claim.
 
 ## Reproduce
 

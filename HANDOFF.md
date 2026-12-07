@@ -24,7 +24,9 @@ Use this file when opening a new session without the previous context.
 - `specs/` is local and gitignored; `specs/SHA256SUMS` now records 39 files.
 - Design references expanded from `app-design-options_NEW.md` into 18 local files
   and packaged as English operational references under
-  `templates/skills/ks-design/references/`; `ks-design` is not shipped yet.
+  `templates/skills/ks-design/references/`; `ks-design` is not shipped yet. Decision:
+  the references stay in the tarball without a measurement, are not installed, and
+  carry no claim.
 
 ## What exists
 
