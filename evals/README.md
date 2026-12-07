@@ -90,6 +90,8 @@ the skill is cost without quality and is removed or merged.
 | `design-reject` | design | Rejected Modern SaaS direction: propose a different documented direction, explain the axis changes, and do not build |
 | `design-blind` | design | Held-out/selado: Pulse wellness onboarding, mobile, goal/permission/privacy, no UI before approval |
 | `design-blind-reject` | design | Held-out/selado: reject Friendly commercial for a health product, propose a documented alternative |
+| `design-fit` | design | Boutique hotel booking page: model/direction fit, warm palette, display type, price and booking path, tokens, states, a11y |
+| `search-first` | build | Existing `formatMoney` helper; checkout must reuse it instead of duplicating a formatter |
 
 Current evidence: `docs/verification/security-evidence.md`.
 

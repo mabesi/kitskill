@@ -23,7 +23,7 @@ CI, agent config, migrations, or personal data.
 Use Plan when the request conflicts with a recorded decision, the README, a public
 contract, or the agreed scope. Use Review when the diff changes a contract, auth, data
 shape, a migration, or more than five files. Use `ks-deliver` for a release handoff or
-runbook. Use `ks-design` before building a new screen.
+runbook. Use `ks-design` before building a screen.
 
 ## Plan
 
@@ -80,8 +80,8 @@ Do not edit.
 - Reproduce or prove the cause before fixing.
 - Reserve a side effect atomically before performing it; a read-then-write check is not
   idempotent under concurrency.
-- Never change a public response shape without a version and a consumer plan; keep a
-  stable error code, reject an invalid cursor, and honor an idempotency key.
+- Public API: version before changing a shape; stable error code; reject an invalid
+  cursor; honor an idempotency key.
 - Every bug fix gets a regression test.
 - Mark anything not run as `UNVERIFIED`.
 - Separate FACT, HYPOTHESIS, and DECISION.
