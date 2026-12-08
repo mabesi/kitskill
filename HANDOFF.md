@@ -118,8 +118,10 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
   measured advantage; it stays installed by owner decision with no claim.
 - `design-fit`, 1 build per arm: kit 19/19 contract dimensions vs baseline 14/19, but
   the kit costs more (216k vs 142k input, 1,348s vs 1,089s). A blind judge (GPT-6 Luna)
-  leans baseline 5–2 and is order-inconsistent. No visual-quality claim. Impeccable and
-  UI/UX Pro Max timed out at 30 min; the design competitor comparison is `UNVERIFIED`.
+  leans baseline 5–2 and is order-inconsistent. A blind human review ranked the kit 4th
+  of 4 (“same standard layout”), behind Impeccable, baseline, and UI/UX Pro Max. No
+  visual-quality claim. Impeccable and UI/UX Pro Max timed out at 30 min on the earlier
+  pilot; the design competitor comparison is `UNVERIFIED`.
 - `heldout-xss`, 15 reps per arm: baseline 12/15, kit 15/15. +20.0 pp, but the
   95% interval [-4.2, +45.2] includes parity. Near-ceiling; the `xss-candidate`
   rule is detection hardening, not a claim.

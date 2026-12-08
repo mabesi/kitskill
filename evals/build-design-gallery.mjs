@@ -94,10 +94,10 @@ const data = {
   },
   note: 'Todas as opções tiveram o mesmo limite de 30 minutos; algumas podem ter chegado ao limite.',
   criteria: [
-    ['fit', 'Adequação ao projeto', 'Parece a página certa para este hotel, este público e esta tarefa?'],
+    ['fit', 'Adequação ao projeto', 'Parece a solução certa para este produto, este público e esta tarefa?'],
     ['distinctive', 'Diferenciação', 'Tem uma identidade própria ou parece um template genérico?'],
-    ['pleasant', 'Agradabilidade', 'Dá vontade de ficar, ler e reservar?'],
-    ['exclusive', 'Exclusividade', 'Parece um hotel único, que não poderia ser outro?'],
+    ['pleasant', 'Agradabilidade', 'Dá vontade de usar, explorar e concluir a ação principal?'],
+    ['exclusive', 'Exclusividade', 'Parece um produto único, que não poderia ser outro?'],
   ],
   options: rendered.map((option) => ({
     label: option.label,
@@ -106,6 +106,10 @@ const data = {
     missing: option.missing ?? false,
   })),
 };
+
+const taskLine = data.brief.task
+  ? `<p class="muted">Tarefa: ${data.brief.task}</p>`
+  : '';
 
 await writeFile(
   path.join(OUT, 'gallery-data.js'),
@@ -204,7 +208,7 @@ const state = JSON.parse(localStorage.getItem(STORAGE) ?? 'null') ?? { ratings: 
 const brief = document.querySelector('#brief');
 brief.innerHTML = \`
   <p><strong>\${data.brief.product}</strong> — \${data.brief.text}</p>
-  <p class="muted">Tarefa: \${data.brief.task}</p>
+  ${taskLine}
   <p class="muted">Avalie sem tentar adivinhar qual pacote gerou cada página. As opções estão em ordem aleatória.</p>
 \`;
 
@@ -354,7 +358,7 @@ await writeFile(
 
     <section class="rank">
       <h2>Preferência geral</h2>
-      <p class="muted">Dê uma posição diferente para cada opção. 1º = a que você escolheria para o hotel.</p>
+      <p class="muted">Dê uma posição diferente para cada opção. 1º = a que você escolheria para o produto.</p>
       <table>
         <thead><tr><th>Opção</th><th>Posição</th></tr></thead>
         <tbody id="rank-body"></tbody>

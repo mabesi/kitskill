@@ -108,6 +108,22 @@ pair. Aggregated, the baseline is preferred 5–2, but with n=7 that is not a st
 claim. The motif page is visibly distinctive (nine lit windows, arched landscape,
 01/09 and 02/09 rooms), but the judge does not reliably prefer it.
 
+### Human review (Casa Serra)
+
+One blind human review of the four Casa Serra pages (exported `design-review.json`):
+
+| Rank | Page | Fit | Distinctive | Pleasant | Exclusive |
+|---:|---|---:|---:|---:|---:|
+| 1 | Impeccable | 3 | 3 | 3 | 4 |
+| 2 | baseline | 3 | 1 | 3 | 1 |
+| 3 | UI/UX Pro Max | 3 | 1 | 3 | 1 |
+| 4 | kit | 3 | 1 | 2 | 1 |
+
+Comment on the kit: “mesmo layout padrão” (same standard layout). The human review
+agrees with the noisy judge: the kit's contract compliance did not translate into a
+more distinctive or pleasant page. This is n=1 and not a statistical claim, but it is
+the most relevant signal for the product goal.
+
 ### Conclusion
 
 `ks-design` has **no measured visual-quality advantage**. It improves contract

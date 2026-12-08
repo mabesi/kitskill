@@ -54,8 +54,9 @@ Limits:
 - `ks-design` has no measured advantage: `design-brief` baseline 4/5 vs kit 5/5 with
   the interval including parity; `design-reject` is 5/5 vs 5/5 at 11.6× total cost. On
   `design-fit` the kit passes 19/19 contract dimensions vs baseline 14/19, but a blind
-  judge leans baseline 5–2 and is order-inconsistent. It stays installed by owner
-  decision, with no visual-quality claim.
+  judge leans baseline 5–2 and is order-inconsistent. A blind human review ranked the
+  kit 4th of 4 (“same standard layout”), behind Impeccable, baseline, and UI/UX Pro
+  Max. It stays installed by owner decision, with no visual-quality claim.
 - Impeccable and UI/UX Pro Max timed out at 30 minutes on `design-fit`; the design
   competitor comparison is `UNVERIFIED`.
 - `data-migration` timeouts make its cost comparison unusable.
