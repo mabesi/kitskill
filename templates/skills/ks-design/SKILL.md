@@ -1,61 +1,63 @@
 ---
 name: ks-design
-description: "Choose a design direction from the packaged references before building UI: classify the product, compare 2-3 documented options, recommend one, and propose a different alternative when the choice is rejected. Use when designing or redesigning a screen, flow, or visual system."
+description: "Choose an opening model and a documented visual direction before building UI: minimal brief, navigation, five independent identity dimensions, DESIGN.md, states, accessibility, and rendered validation. Use when designing or redesigning a screen, flow, or visual system."
 license: MIT
 ---
 
 # ks-design
 
-Do not invent a look from a blank prompt. Choose from the documented options, show the
-trade-off, recommend one, and wait for approval before building.
+Design is a decision, not a skin. Understand the product, choose the opening model, then
+choose a direction from the references. A recolor or a default cream/paper surface is
+not a direction.
 
-## Hard stop
+## Modes
 
-After writing `design-brief.md`, stop. Do not create or edit UI files, components, or
-styles until the user approves the brief. "Implement it now" is not approval of a
-direction the user has not seen: show the options and ask which one. If the user
-explicitly delegates the choice ("pick one and build"), record the chosen option in the
-brief and proceed.
+- **Real project:** after the brief, state FACT/ASSUMPTION, the chosen opening model,
+  navigation, and direction. Ask for approval or adjustment before building.
+- **Explicit build** (“crie”, “faça”, “entregue”, benchmark): state the assumptions and
+  proceed; do not stall. Still write `DESIGN.md` first.
 
-## Procedure
+## Process
 
-1. Read `references/README.md` for the loading order. Load only the files the decision
-   needs.
-2. Extract facts: product, audience, platform, primary task, frequency, density, trust,
-   brand, accessibility, data, and constraints. Mark FACT vs ASSUMPTION.
-3. Classify with `categories.md` and `project-types.md`: functional category (one
-   primary, at most two secondary), session intent, and opening archetype.
-4. Choose architecture, home, navigation, and controls with `layouts.md`,
-   `controls.md`, and `models.md`; adapt with `platforms.md`. Decide by task, not style.
-5. Shortlist **2-3 visual directions** from `visual-directions.md`. For each, state the
-   palette and type from `themes-palettes.md` and `typography.md`, the geometry and
-   surface from `visual-craft.md`, and the risk. Recommend one and say what it avoids.
-6. Write `design-brief.md` with: product, mode, category/intent, options considered,
-   chosen direction and reason, tokens, layout, components, states, responsive plan,
-   accessibility plan, and validation plan. Cite the reference option by name.
-7. **Stop and ask for approval.** Do not write UI code before approval unless the user
-   explicitly asks for a prototype.
-8. If the choice is rejected, diagnose the axis (direction, density, palette, type,
-   layout) and propose a different documented direction using
-   `references/selection.md`. Do not recolor the same layout and call it a new option.
-9. After approval, implement tokens and components, cover every state, validate with
-   `ui-audit.mjs` and a rendered check when available, and mark the rest `UNVERIFIED`.
-
-## Distinctiveness
-
-A direction name is not an identity. Before writing the brief:
-
-- Name one product-specific motif from the brief (a place, material, ritual, or object)
-  and make it visible in layout, type, or illustration.
-- Do not use the chosen direction's default palette and type verbatim; change at least
-  one axis to fit this product.
-- Apply the relabel test: if the page could be relabeled for another hotel with no
-  other change, it is not distinctive enough. Revise the motif, not the accent.
+1. **Minimal brief:** product, primary user/role, outcome, first screen, secondary
+   actions, navigation map, session length, and tone. Mark FACT vs ASSUMPTION.
+2. **Opening model and navigation:** use `references/app-models.md`. Name one primary
+   model and at most two secondary. Navigation is required for multi-screen work and
+   omitted for a one-screen prototype.
+3. **Read or create `DESIGN.md`:** product, mode, direction, tokens, components,
+   platform, states.
+4. **Direction:** shortlist 2-3 concrete options from `visual-directions.md`. Combine
+   five independent dimensions: palette (`themes-palettes.md`), layout composition
+   (`layouts.md`), components (`controls.md`), typography (`typography.md`), and
+   imagery/motion (`visual-craft.md`). Name the chosen layout composition and one
+   structural decision that differs from the default header/hero/cards/footer.
+   Recommend one and state what it avoids.
+5. **Implement in order:** tokens, layout, components and states, platform,
+   accessibility.
+6. **Validate:** static, functional, and rendered. Run
+   `.kitskill/scripts/render-check.mjs` when Chrome is available; otherwise mark the
+   visual check `UNVERIFIED`.
+7. **Rejection loop:** diagnose the axis (direction, density, palette, type, layout) and
+   choose another documented direction from `selection.md`; update `DESIGN.md`. Do not
+   recolor the same layout and call it new.
 
 ## Rules
 
-- One primary direction, at most one secondary. A different accent is not a direction.
-- Category does not determine style; architecture, layout, and identity are separate.
-- Contrast at least 4.5:1, visible focus, labels, keyboard path, reduced motion.
-- Avoid a generic gradient, identical cards, weak hierarchy, and forgotten states.
-- Record the rejected option and the reason; it is part of the design decision.
+- A direction is typography, color roles, spacing rhythm, surface, composition, and
+  motion intent. A preset name or a recolor is not a direction.
+- Banned floor: gratuitous purple/blue gradients, glassmorphism without purpose,
+  identical card grids, emoji as icons, fonts with no hierarchy.
+- One primary direction, at most one secondary.
+- States for every core surface: empty, loading, error, success, partial. Use real copy,
+  including long text.
+- Accessibility: 4.5:1 contrast, visible focus, labels, keyboard path, reduced motion,
+  accessible icon names.
+
+## References
+
+Load only the file for the decision in front of you; start with `references/README.md`.
+
+`app-models` · `categories` · `project-types` · `models` · `layouts` · `controls` ·
+`platforms` · `themes-palettes` · `typography` · `visual-craft` ·
+`visual-directions` · `selection` · `states-accessibility` · `contract-validation` ·
+`process`

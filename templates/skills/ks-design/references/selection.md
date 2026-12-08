@@ -54,5 +54,5 @@ Treat this as a starting point. Confirm against `visual-directions.md` and
 
 ## Record
 
-Keep the rejected options, the reason, and the final choice in `design-brief.md` or
+Keep the rejected options, the reason, and the final choice in `DESIGN.md` or
 `DESIGN.md`. A redesign that cannot name what it replaced is not a decision.

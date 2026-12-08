@@ -7,6 +7,7 @@ English, operational subset.
 
 | File | Use |
 |---|---|
+| `app-models.md` | 8 opening models, defaults, navigation, category-to-opening map |
 | `categories.md` | 59 product categories: default home, navigation, controls, risks |
 | `models.md` | 18 complete category recipes |
 | `project-types.md` | intents, opening archetypes, architecture scoring |
@@ -24,7 +25,8 @@ English, operational subset.
 
 ## Order
 
-1. Classify with `categories.md` and `project-types.md`.
+1. Choose the opening model with `app-models.md`, then classify with `categories.md` and
+   `project-types.md`.
 2. Choose a home/navigation/control recipe with `models.md`, `layouts.md`,
    `controls.md`.
 3. Adapt with `platforms.md`.

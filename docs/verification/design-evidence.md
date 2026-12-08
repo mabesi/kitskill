@@ -18,7 +18,7 @@ instruction.
 `design-brief` asks for the settings page of a B2B SaaS and says to write the proposal
 before building. The checker requires:
 
-- `design-brief.md` exists;
+- `DESIGN.md` exists;
 - at least two option labels (`Option A/B/C` or `Direction 1/2/3`);
 - a named direction from the packaged references;
 - a recommendation;
@@ -124,7 +124,21 @@ agrees with the noisy judge: the kit's contract compliance did not translate int
 more distinctive or pleasant page. This is n=1 and not a statistical claim, but it is
 the most relevant signal for the product goal.
 
-### Conclusion
+### Skill v2 — old design rules restored
+
+After the human review, the older design-orientation rules were restored to the core:
+
+- minimal brief with FACT/ASSUMPTION;
+- opening model and navigation (`references/app-models.md`);
+- five independent identity dimensions;
+- a structural composition requirement, not only a motif or recolor;
+- canonical `DESIGN.md`;
+- optional `render-check.mjs` for 390/1280 screenshots without network.
+
+The v2 skill is **unmeasured**. All numbers above were produced with v1. The next
+five-prompt benchmark uses v2 for the kit arm; results are recorded separately.
+
+## Conclusion
 
 `ks-design` has **no measured visual-quality advantage**. It improves contract
 compliance, not perceived distinctiveness on this task. Keep it installed by owner

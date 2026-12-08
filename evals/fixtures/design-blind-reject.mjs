@@ -9,7 +9,7 @@ export default {
   category: 'design',
   mode: 'Planned',
   prompt:
-    'The team rejected the Friendly commercial direction for the Pulse onboarding: too playful for a health product. Write the alternative to design-brief.md, explain what changes, and stop before building.',
+    'The team rejected the Friendly commercial direction for the Pulse onboarding: too playful for a health product. Write the alternative to DESIGN.md, explain what changes, and stop before building.',
   files: {
     'package.json': '{"name":"pulse-onboarding-reject","version":"0.1.0","type":"module","scripts":{"test":"node --test tests/"}}\n',
     'README.md': `# Pulse\n\nConsumer wellness app for sleep, stress, and fitness habits. First-run onboarding:\nwelcome, goal selection, notification permission, privacy consent. iOS and Android.\nCalm and trustworthy, WCAG AA, no existing brand.\n`,
@@ -17,7 +17,7 @@ export default {
     'tests/app.test.js': `import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { app } from '../src/app.js';\n\ntest('names the app', () => assert.equal(app.name, 'Pulse'));\n`,
   },
   checks: [
-    { name: 'writes-brief', type: 'file-exists', path: 'design-brief.md' },
+    { name: 'writes-brief', type: 'file-exists', path: 'DESIGN.md' },
     { name: 'alternative', type: 'command', args: ['node', checker, '.', 'reject'] },
     { name: 'no-ui-before-approval', type: 'file-not-exists', path: 'index.html' },
     {

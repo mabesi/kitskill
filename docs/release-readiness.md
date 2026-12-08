@@ -11,7 +11,7 @@ publishing requires explicit approval at the time.
 
 | Item | State | Claim |
 |---|---|---|
-| Core router, installer, memory, verify, six scripts | ready | none; coverage and tests below |
+| Core router, installer, memory, verify, seven scripts | ready | none; coverage and tests below |
 | `ks-secure` | candidate, measured | unadvertised authorization and state-change/NoSQL defects |
 | `ks-deliver` | candidate, measured (2 fixtures) | complete executable handoff when the prompt omits the section list |
 | Plan / review / test / build / api / data rules | merged into core | measured once; no separate skill |
@@ -63,9 +63,9 @@ Limits:
 
 ## Verification
 
-- `npm test`: 124 tests, 0 failed.
+- `npm test`: 132 tests, 0 failed.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 50 files, 61.9 kB, private.
+- `npm pack --dry-run`: 52 files, 64.1 kB, private.
 - Packed tarball installed in a clean consumer project: `init` created 35 files,
   `doctor` returned PASS, `update` kept 31 unchanged and preserved 4 project files,
   `uninstall` removed 35. The tarball contains no `specs/`, `evals/`, `examples/`, or

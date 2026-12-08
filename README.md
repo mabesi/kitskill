@@ -23,7 +23,7 @@ the npm tarball.
 - A small always-on router at `.kitskill/router.md`.
 - Project memory templates: `state/STATE.md`, `memory/PROJECT.md`,
   `memory/decisions/ADR-*.md`, and `docs/lessons/`.
-- Six deterministic scripts under `.kitskill/scripts/`.
+- Seven deterministic scripts under `.kitskill/scripts/`.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is a narrow measured candidate, not a general security claim.
@@ -31,11 +31,12 @@ the npm tarball.
   evaluation. It improves handoff completeness when the prompt does not list the
   sections; it is not a general documentation claim.
 - A `ks-design` skill under `.agents/skills/ks-design/`, installed by owner decision.
-  It classifies the product, shortlists 2-3 documented directions, recommends one,
-  writes `design-brief.md`, stops for approval, and requires a product-specific motif.
-  It has no measured visual advantage: on `design-fit` it passes 19/19 contract
-  dimensions vs baseline 14/19, but a blind judge leans baseline 5–2 and a blind human
-  review ranked it 4th of 4 ("same standard layout"). No claim.
+  It chooses an opening model and navigation, compares 2-3 documented directions,
+  combines five identity dimensions, writes `DESIGN.md`, stops for approval in real
+  projects, and requires a product-specific structural decision. It has no measured
+  visual advantage: on `design-fit` it passes 19/19 contract dimensions vs baseline
+  14/19, but a blind judge leans baseline 5–2 and a blind human review ranked it 4th of
+  4 ("same standard layout"). No claim.
 - API contract guidance lives in the core: keep v1, add v2, stable error code, reject
   invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
 - Build guidance lives in the core: reproduce the cause, reserve side effects
@@ -87,6 +88,7 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/ui-audit.mjs
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
+.kitskill/scripts/render-check.mjs
 .agents/skills/ks-design/SKILL.md
 .agents/skills/ks-design/references/ (16 lazy reference files)
 .agents/skills/ks-deliver/SKILL.md
@@ -113,6 +115,7 @@ docs/lessons/lessons.template.md
 | `ui-audit` | Static accessibility and UI checks |
 | `security-audit` | Candidate-only security findings with redacted evidence |
 | `scope-guard` | Fail when changed files leave the agreed scope |
+| `render-check` | Capture desktop/mobile screenshots with local Chrome; no network |
 
 ## Evidence state
 

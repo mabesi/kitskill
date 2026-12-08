@@ -5,9 +5,9 @@ const root = path.resolve(process.argv[2] ?? '.');
 const mode = process.argv[3] ?? 'brief';
 let text;
 try {
-  text = await readFile(path.join(root, 'design-brief.md'), 'utf8');
+  text = await readFile(path.join(root, 'DESIGN.md'), 'utf8');
 } catch {
-  console.error('design-brief.md missing');
+  console.error('DESIGN.md missing');
   process.exit(1);
 }
 

@@ -83,7 +83,7 @@ claim**. Full record: `docs/verification/design-evidence.md` and
 
 | Item | State | Claim |
 |---|---|---|
-| Core router, installer, memory, six scripts | ready | none |
+| Core router, installer, memory, seven scripts | ready | none |
 | `ks-secure` | measured candidate | unadvertised authorization and state-change/NoSQL defects |
 | `ks-deliver` | measured candidate, two fixtures | executable handoff when the prompt omits the rubric (release, onboarding) |
 | `ks-design` | installed by owner decision | none; no visual-quality claim |
