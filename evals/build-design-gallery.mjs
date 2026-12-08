@@ -7,6 +7,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, process.env.GALLERY_OUT ?? 'review-design-gallery');
 const TITLE = process.env.GALLERY_TITLE ?? 'Casa Serra — revisão de design';
+const GALLERY_ID = process.env.GALLERY_ID ?? path.basename(OUT);
 const PROMPT_FILE = process.env.GALLERY_PROMPT_FILE;
 const chrome = process.env.CHROME_BIN ?? 'google-chrome';
 
@@ -87,6 +88,7 @@ const promptText = PROMPT_FILE
   ? (await readFile(PROMPT_FILE, 'utf8')).trim()
   : 'Hotel boutique de nove quartos na Serra da Mantiqueira. Reservas diretas, sem intermediários. Hóspedes buscam uma estadia calma, quente e premium; não são técnicos. A página deve funcionar em desktop e mobile, atender WCAG AA, e não carregar imagens, fontes ou frameworks externos.';
 const data = {
+  id: GALLERY_ID,
   brief: {
     product: TITLE,
     text: promptText,
@@ -106,10 +108,6 @@ const data = {
     missing: option.missing ?? false,
   })),
 };
-
-const taskLine = data.brief.task
-  ? `<p class="muted">Tarefa: ${data.brief.task}</p>`
-  : '';
 
 await writeFile(
   path.join(OUT, 'gallery-data.js'),
@@ -202,13 +200,12 @@ dialog::backdrop { background: rgb(0 0 0 / 0.65); }
 await writeFile(
   path.join(OUT, 'gallery.js'),
   `const data = window.GALLERY_DATA;
-const STORAGE = 'kitskill-design-review-v2';
+const STORAGE = 'kitskill-design-review-v3-${data.id}';
 const state = JSON.parse(localStorage.getItem(STORAGE) ?? 'null') ?? { ratings: {}, comments: {}, rank: {}, finished: false };
 
 const brief = document.querySelector('#brief');
 brief.innerHTML = \`
   <p><strong>\${data.brief.product}</strong> — \${data.brief.text}</p>
-  ${taskLine}
   <p class="muted">Avalie sem tentar adivinhar qual pacote gerou cada página. As opções estão em ordem aleatória.</p>
 \`;
 
@@ -312,7 +309,7 @@ document.querySelector('#export').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = 'design-review.json';
+  link.download = 'design-review-${data.id}.json';
   link.click();
   URL.revokeObjectURL(link.href);
 });
