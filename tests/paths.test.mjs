@@ -49,6 +49,7 @@ test('core entries include the router, every script, project memory, and skills'
   assert.ok(targets.includes('.agents/skills/ks-design/references/category-profiles.json'));
   assert.ok(targets.includes('.agents/skills/ks-design/references/visual-systems.json'));
   assert.ok(targets.includes('.agents/skills/ks-design/references/recipe-pools.json'));
+  assert.ok(targets.includes('.agents/skills/ks-design/scripts/design-sample.mjs'));
   assert.ok(targets.includes('.agents/skills/ks-design/references/selection.md'));
   assert.ok(targets.includes('.agents/skills/ks-design/references/visual-directions.md'));
   assert.ok(targets.includes('.agents/skills/ks-deliver/SKILL.md'));

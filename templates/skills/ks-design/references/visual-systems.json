@@ -48,6 +48,16 @@
         "logistics",
         "field",
         "delivery"
+      ],
+      "cues": [
+        "terminal",
+        "alerts",
+        "pipeline",
+        "route"
+      ],
+      "not_for": [
+        "gas",
+        "depot"
       ]
     },
     {
@@ -98,6 +108,15 @@
         "data",
         "night",
         "industrial"
+      ],
+      "not_for": [
+        "gas",
+        "depot"
+      ],
+      "cues": [
+        "terminal",
+        "alerts",
+        "route"
       ]
     },
     {
@@ -292,6 +311,15 @@
         "operations",
         "logistics",
         "industrial"
+      ],
+      "not_for": [
+        "gas",
+        "depot"
+      ],
+      "cues": [
+        "terminal",
+        "alerts",
+        "route"
       ]
     },
     {
@@ -2538,6 +2566,15 @@
         "pastel",
         "glass",
         "thin type"
+      ],
+      "not_for": [
+        "gas",
+        "depot"
+      ],
+      "cues": [
+        "terminal",
+        "alerts",
+        "route"
       ]
     },
     {
@@ -2828,6 +2865,329 @@
         "neon",
         "glass",
         "card soup"
+      ]
+    },
+    {
+      "id": "gas-delivery",
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "gas",
+        "delivery",
+        "industrial",
+        "operations",
+        "local"
+      ],
+      "palette": {
+        "name": "gas delivery",
+        "bg": "#F3F0E8",
+        "surface": "#FFFFFF",
+        "text": "#20221E",
+        "muted": "#64685F",
+        "accent": "#F2B705",
+        "danger": "#C0392B"
+      },
+      "type": {
+        "display": "sturdy sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "order pipeline",
+        "cylinder icon",
+        "truck route",
+        "delivery proof",
+        "payment receipt"
+      ],
+      "motif": "cylinder / delivery truck / route line",
+      "density": "comfortable",
+      "fit": "approved → dispatched → delivered → paid above the fold",
+      "avoid": [
+        "trading terminal",
+        "candlestick",
+        "neon",
+        "fintech chart"
+      ],
+      "cues": [
+        "cylinder",
+        "truck",
+        "route",
+        "depot",
+        "safety"
+      ],
+      "not_for": [
+        "fintech",
+        "trading",
+        "crypto"
+      ]
+    },
+    {
+      "id": "bank-simulator",
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "bank",
+        "loans",
+        "finance",
+        "institutional",
+        "local"
+      ],
+      "palette": {
+        "name": "bank simulator",
+        "bg": "#F4F1E9",
+        "surface": "#FFFFFF",
+        "text": "#17261F",
+        "muted": "#5E6E64",
+        "accent": "#1F5D46",
+        "danger": "#8A2F24"
+      },
+      "type": {
+        "display": "old style serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "amount",
+        "term",
+        "monthly payment",
+        "rate",
+        "company/branch",
+        "apply CTA"
+      ],
+      "motif": "ledger rule / monthly payment block",
+      "density": "comfortable",
+      "fit": "simulator and monthly payment above the fold",
+      "avoid": [
+        "cream dashboard",
+        "card soup",
+        "generic blue"
+      ],
+      "cues": [
+        "loan",
+        "simulator",
+        "installment",
+        "company",
+        "branch"
+      ],
+      "not_for": [
+        "crypto",
+        "game",
+        "media"
+      ]
+    },
+    {
+      "id": "lux-atelier",
+      "archetypes": [
+        "luxury"
+      ],
+      "tones": [
+        "luxury",
+        "jewelry",
+        "atelier",
+        "premium",
+        "editorial"
+      ],
+      "palette": {
+        "name": "jewelry atelier",
+        "bg": "#2B1017",
+        "surface": "#3B1721",
+        "text": "#F8E9D2",
+        "muted": "#C9AE8C",
+        "accent": "#D4AF37",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "high contrast serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "category rail",
+        "product macro",
+        "material/price",
+        "size",
+        "appointment"
+      ],
+      "motif": "gold line / gem facet",
+      "density": "airy",
+      "fit": "product, price and appointment above the fold",
+      "avoid": [
+        "beige template",
+        "generic sans",
+        "card soup"
+      ],
+      "cues": [
+        "jewelry",
+        "atelier",
+        "gold",
+        "gem",
+        "appointment"
+      ],
+      "not_for": [
+        "dashboard",
+        "fintech",
+        "game"
+      ]
+    },
+    {
+      "id": "lux-couture",
+      "archetypes": [
+        "luxury"
+      ],
+      "tones": [
+        "luxury",
+        "fashion",
+        "editorial",
+        "premium",
+        "boutique"
+      ],
+      "palette": {
+        "name": "couture editorial",
+        "bg": "#F4EFE6",
+        "surface": "#FFFDF8",
+        "text": "#141414",
+        "muted": "#6B665D",
+        "accent": "#7A1F2B",
+        "danger": "#7F1D1D"
+      },
+      "type": {
+        "display": "display serif",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "lookbook spread",
+        "category index",
+        "product",
+        "size",
+        "appointment"
+      ],
+      "motif": "crop mark / fabric fold",
+      "density": "airy",
+      "fit": "lookbook, product and price above the fold",
+      "avoid": [
+        "beige gradient",
+        "rounded cards",
+        "emoji"
+      ],
+      "cues": [
+        "fashion",
+        "lookbook",
+        "couture",
+        "collection",
+        "appointment"
+      ],
+      "not_for": [
+        "dashboard",
+        "fintech",
+        "game"
+      ]
+    },
+    {
+      "id": "gas-route",
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "gas",
+        "delivery",
+        "local",
+        "operations"
+      ],
+      "palette": {
+        "name": "route daylight",
+        "bg": "#F3F8F4",
+        "surface": "#FFFFFF",
+        "text": "#173126",
+        "muted": "#5E7568",
+        "accent": "#1E7A5A",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "friendly sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "route map",
+        "delivery slots",
+        "driver card",
+        "order list",
+        "payment badge"
+      ],
+      "motif": "route line / house pin",
+      "density": "comfortable",
+      "fit": "today route and next delivery above the fold",
+      "avoid": [
+        "trading terminal",
+        "candlestick",
+        "neon"
+      ],
+      "cues": [
+        "route",
+        "truck",
+        "delivery",
+        "depot"
+      ],
+      "not_for": [
+        "fintech",
+        "trading",
+        "crypto"
+      ]
+    },
+    {
+      "id": "gas-cash",
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "gas",
+        "delivery",
+        "billing",
+        "operations"
+      ],
+      "palette": {
+        "name": "cash and receipt",
+        "bg": "#F7F7F2",
+        "surface": "#FFFFFF",
+        "text": "#20241F",
+        "muted": "#667064",
+        "accent": "#1D4ED8",
+        "danger": "#B91C1C"
+      },
+      "type": {
+        "display": "clean sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "order list",
+        "payment method",
+        "receipt",
+        "cash/PIX total",
+        "confirm"
+      ],
+      "motif": "receipt stub / cash rule",
+      "density": "comfortable",
+      "fit": "payment status and orders above the fold",
+      "avoid": [
+        "trading terminal",
+        "candlestick",
+        "neon"
+      ],
+      "cues": [
+        "payment",
+        "receipt",
+        "cash",
+        "pix",
+        "order"
+      ],
+      "not_for": [
+        "fintech",
+        "trading",
+        "crypto"
       ]
     }
   ]

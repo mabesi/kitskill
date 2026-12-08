@@ -57,8 +57,12 @@ const poolFor = (profile) => {
   return ids.map((id) => systemById.get(id)).filter(Boolean);
 };
 
-const compatible = (profile) =>
-  [...poolFor(profile)].sort((a, b) => a.id.localeCompare(b.id));
+const compatible = (profile) => {
+  const domain = [profile.id, ...(profile.tones ?? []), ...(profile.aliases ?? [])];
+  return [...poolFor(profile)]
+    .filter((system) => !(system.not_for ?? []).some((tag) => domain.includes(tag)))
+    .sort((a, b) => a.id.localeCompare(b.id));
+};
 
 if (has('coverage')) {
   const rows = profiles.map((profile) => ({ id: profile.id, count: compatible(profile).length }));

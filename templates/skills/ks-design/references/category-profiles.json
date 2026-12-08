@@ -99,11 +99,6 @@
       "archetypes": [
         "finance"
       ],
-      "aliases": [
-        "bank",
-        "correspondent",
-        "loan"
-      ],
       "pool": "finance-bank"
     },
     {
@@ -1562,6 +1557,37 @@
         "luxo",
         "joias",
         "moda"
+      ]
+    },
+    {
+      "id": "bank-correspondent",
+      "name": "Bank correspondent / payroll loans",
+      "archetype": "finance",
+      "archetypes": [
+        "finance"
+      ],
+      "pool": "finance-bank",
+      "opening": "function-led",
+      "layout": "simulator hero + branch/company",
+      "tones": [
+        "bank",
+        "loans",
+        "finance",
+        "local"
+      ],
+      "fit": "simulator and monthly payment above the fold",
+      "controls": [
+        "amount",
+        "term",
+        "monthly payment",
+        "rate",
+        "company/branch",
+        "consultant CTA"
+      ],
+      "aliases": [
+        "bank",
+        "correspondent",
+        "loan"
       ]
     }
   ]

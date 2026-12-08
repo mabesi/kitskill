@@ -7,10 +7,10 @@ test('design sample coverage has at least six systems per category', () => {
   const result = runScript('design-sample.mjs', ['--coverage']);
   assert.equal(result.status, 0, result.stderr);
   const coverage = JSON.parse(result.stdout);
-  assert.equal(coverage.profiles, 62);
-  assert.equal(coverage.systems, 62);
+  assert.equal(coverage.profiles, 63);
+  assert.equal(coverage.systems, 68);
   assert.ok(coverage.min >= 6, `min ${coverage.min}`);
-  assert.ok(coverage.combinations >= 372, `combinations ${coverage.combinations}`);
+  assert.ok(coverage.combinations >= 378, `combinations ${coverage.combinations}`);
 });
 
 test('design sample resolves aliases and is deterministic per seed', () => {
@@ -25,6 +25,7 @@ test('design sample resolves aliases and is deterministic per seed', () => {
   const sample = JSON.parse(first.stdout);
   assert.equal(sample.category, 'gas-depot');
   assert.equal(sample.profile.pool, 'ops-industrial');
+  assert.notEqual(sample.system.id, 'gas-industrial');
   assert.ok(sample.system.id);
 
   const second = runScript('design-sample.mjs', [
@@ -38,7 +39,17 @@ test('design sample resolves aliases and is deterministic per seed', () => {
   assert.equal(JSON.parse(second.stdout).system.id, sample.system.id);
 });
 
-test('design sample resolves crypto and luxury aliases to their own pools', () => {
+test('design sample resolves bank, crypto, and luxury aliases to their own pools', () => {
+  const bank = runScript('design-sample.mjs', [
+    '--category',
+    'bank',
+    '--seed',
+    'fixed-seed',
+    '--json',
+  ]);
+  assert.equal(JSON.parse(bank.stdout).category, 'bank-correspondent');
+  assert.equal(JSON.parse(bank.stdout).profile.pool, 'finance-bank');
+
   const crypto = runScript('design-sample.mjs', [
     '--category',
     'crypto',

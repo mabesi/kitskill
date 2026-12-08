@@ -7,8 +7,8 @@ Purpose: cover every category in the design references, not only the five test p
 
 | File | Contents |
 |---|---|
-| `category-profiles.json` | 62 categories: opening, layout, tones, fit guard, controls, pool |
-| `visual-systems.json` | 62 complete systems: palette, type, elements, motif, density, avoid |
+| `category-profiles.json` | 63 categories: opening, layout, tones, fit guard, controls, pool |
+| `visual-systems.json` | 68 complete systems: palette, type, elements, motif, density, cues, not_for |
 | `recipe-pools.json` | 21 pools of 6 compatible systems each |
 | `design-sample.mjs` | Deterministic sampler: category + seed → one system |
 
@@ -19,12 +19,20 @@ classifieds page cannot sample a crypto-freelance palette.
 
 ## Coverage
 
-- 62 categories × 6 compatible systems = **372 valid combinations**.
-- Every category has at least 6 systems; the lowest pool is 6.
+- 63 categories × 6 compatible systems = **378 valid combinations**.
+- Every category has at least 6 systems; the lowest pool is 6. A system whose `not_for`
+matches the category domain is removed from the pool before sampling.
 - Every system belongs to at least one pool; every pool ID resolves.
 - The five test prompts have explicit aliases:
   `gas` → `gas-depot`, `crypto` → `crypto-services`, `luxury` → `luxury-store`,
   `bank` → `banking`, `classifieds` → `classifieds`.
+
+## Semantic guard
+
+Each system can declare `cues` (domain objects/materials) and `not_for` (domains it
+must not serve). The sampler drops a system whose `not_for` matches the category id,
+tones, or aliases. This is why the dark operations terminal moved out of the gas pool:
+it is strong for crypto/ops monitoring, not for gas delivery.
 
 ## Sampling
 

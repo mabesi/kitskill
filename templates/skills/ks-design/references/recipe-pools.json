@@ -2,12 +2,12 @@
   "version": 1,
   "pools": {
     "ops-industrial": [
-      "gas-industrial",
-      "gas-control-room",
+      "gas-delivery",
       "gas-field-clipboard",
+      "gas-neighborhood",
       "gas-cylinder-inventory",
-      "gas-night-dispatch",
-      "offline-field"
+      "gas-route",
+      "gas-cash"
     ],
     "ops-delivery": [
       "gas-neighborhood",
@@ -34,7 +34,7 @@
       "class-compact"
     ],
     "finance-bank": [
-      "bank-ledger",
+      "bank-simulator",
       "bank-fintech",
       "bank-local",
       "bank-credit-union",
@@ -130,12 +130,12 @@
       "class-neighborhood"
     ],
     "luxury": [
+      "lux-atelier",
       "lux-jewelry",
-      "lux-editorial",
       "lux-private",
-      "lux-modern",
+      "lux-perfume",
       "lux-boutique",
-      "lux-perfume"
+      "lux-couture"
     ],
     "utility": [
       "utility-plain",
@@ -157,12 +157,12 @@
       "smart-home-tiles",
       "mobility-graphite",
       "gas-control-room",
-      "class-compact",
-      "admin-calm",
-      "productivity-calm"
+      "gas-night-dispatch",
+      "offline-field",
+      "class-compact"
     ],
     "commerce-crypto": [
-      "class-marketplace",
+      "gas-industrial",
       "crypto-marketplace",
       "crypto-escrow",
       "crypto-freelance",

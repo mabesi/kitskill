@@ -65,7 +65,7 @@ Limits:
 
 - `npm test`: 136 tests, 0 failed.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 59 files, 84.2 kB, private.
+- `npm pack --dry-run`: 60 files, 85.4 kB, private.
 - Packed tarball installed in a clean consumer project: `init` created 35 files,
   `doctor` returned PASS, `update` kept 31 unchanged and preserved 4 project files,
   `uninstall` removed 35. The tarball contains no `specs/`, `evals/`, `examples/`, or
