@@ -80,7 +80,7 @@ await writeFile(
     <h1>Revisão de design — galerias</h1>
     <p>Cada galeria compara quatro páginas construídas a partir do mesmo prompt, sem rótulo de pacote e em ordem aleatória.</p>
     <p class="muted">Abra um prompt, dê notas de 1 a 5 para adequação, diferenciação, agradabilidade e exclusividade, ranqueie e exporte o JSON. Ao final, use “Revelar pacotes”.</p>
-    <h2>Homes v2.1 — avaliar agora</h2>
+    <h2>Homes v2.2 — avaliar agora</h2>
     <p class="muted">Uma tela por sistema, para ver o modelo e a função principal.</p>
     <div class="cards">${render(homes) || '<p class="muted">Nenhuma home encontrada.</p>'}</div>
 
