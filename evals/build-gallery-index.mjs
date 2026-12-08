@@ -16,13 +16,13 @@ if (existsSync(CUSTOM)) {
     const target = path.join(GALLERY, entry.name, 'index.html');
     if (!existsSync(target)) continue;
     const first = (await readFile(promptPath, 'utf8')).split('\n')[0].trim();
-    entries.push({ id: entry.name, title: first, href: `${entry.name}/index.html` });
+    entries.push({ id: entry.name, title: first, href: `${entry.name}/index.html`, home: entry.name.startsWith('home-') });
   }
 }
 const casa = path.join(GALLERY, 'casa-serra', 'index.html');
-if (existsSync(casa)) entries.unshift({ id: 'casa-serra', title: 'Casa Serra — hotel boutique', href: 'casa-serra/index.html' });
+if (existsSync(casa)) entries.unshift({ id: 'casa-serra', title: 'Casa Serra — hotel boutique', href: 'casa-serra/index.html', home: false });
 
-const cards = entries
+const render = (list) => list
   .map(
     (entry, index) => `
     <a class="card" href="${entry.href}">
@@ -32,6 +32,8 @@ const cards = entries
     </a>`,
   )
   .join('\n');
+const homes = entries.filter((entry) => entry.home);
+const prototypes = entries.filter((entry) => !entry.home);
 
 await writeFile(
   path.join(GALLERY, 'index.html'),
@@ -47,6 +49,7 @@ await writeFile(
     body { margin:0; padding:40px 20px 80px; background:var(--bg); color:var(--ink); font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
     main { max-width:900px; margin:0 auto; }
     h1 { font:600 clamp(2rem,4vw,2.8rem)/1.1 Georgia,"Times New Roman",serif; margin:0 0 12px; }
+    h2 { font:600 1.35rem/1.2 Georgia,"Times New Roman",serif; margin:32px 0 6px; }
     p { margin:0 0 12px; max-width:72ch; }
     .muted { color:var(--muted); }
     .cards { display:grid; gap:14px; margin-top:24px; }
@@ -63,7 +66,13 @@ await writeFile(
     <h1>Revisão de design — galerias</h1>
     <p>Cada galeria compara quatro páginas construídas a partir do mesmo prompt, sem rótulo de pacote e em ordem aleatória.</p>
     <p class="muted">Abra um prompt, dê notas de 1 a 5 para adequação, diferenciação, agradabilidade e exclusividade, ranqueie e exporte o JSON. Ao final, use “Revelar pacotes”.</p>
-    <div class="cards">${cards || '<p class="muted">Nenhuma galeria encontrada.</p>'}</div>
+    <h2>Homes v2.1 — avaliar agora</h2>
+    <p class="muted">Uma tela por sistema, para ver o modelo e a função principal.</p>
+    <div class="cards">${render(homes) || '<p class="muted">Nenhuma home encontrada.</p>'}</div>
+
+    <h2>Protótipos v1 — rodada anterior</h2>
+    <p class="muted">Páginas completas da versão anterior, mantidas para comparação.</p>
+    <div class="cards">${render(prototypes) || '<p class="muted">Nenhum protótipo encontrado.</p>'}</div>
   </main>
 </body>
 </html>

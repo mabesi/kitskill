@@ -11,6 +11,9 @@ English, operational subset.
 | `surface-contract.md` | message-led / function-led / product-led / content-led / map-led, head rules |
 | `domain-checklists.md` | required elements and common misses per category |
 | `anti-defaults.md` | AI-default patterns, alternatives, relabel test |
+| `category-profiles.json` | 62 categories: model, layout, tones, fit, controls, pool |
+| `visual-systems.json` | 62 complete visual systems: palette, type, elements, motif, fit |
+| `recipe-pools.json` | 21 pools of 6 compatible systems per category |
 | `categories.md` | 59 product categories: default home, navigation, controls, risks |
 | `models.md` | 18 complete category recipes |
 | `project-types.md` | intents, opening archetypes, architecture scoring |
@@ -36,7 +39,9 @@ English, operational subset.
 3. Adapt with `platforms.md`.
 4. Choose the visual system with `themes-palettes.md`, `typography.md`,
    `visual-craft.md`, `visual-directions.md`; shortlist and replace with `selection.md`.
-5. Validate with `states-accessibility.md`, `contract-validation.md`, `process.md`.
+5. Sample a compatible system with `.kitskill/scripts/design-sample.mjs` when the
+   brief gives no direction; record category, system, and seed in `DESIGN.md`.
+6. Validate with `states-accessibility.md`, `contract-validation.md`, `process.md`.
 
 Category does not determine style. Architecture, layout, identity, and design system
 are separate decisions. Do not deliver ten identical screens with a different accent.

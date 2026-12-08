@@ -67,6 +67,15 @@ chosen from `layouts.md` or `controls.md`, and name it in `DESIGN.md`.
    choose another documented direction from `selection.md`; update `DESIGN.md`. Do not
    recolor the same layout and call it new.
 
+## Sampling
+
+If the brief names a brand, direction, or constraint, follow it; do not sample. If the
+prompt is generic and the user delegates, run
+`.kitskill/scripts/design-sample.mjs --category <id> --seed <project> --json`. One
+sample for a test; 2-3 for a real project. Reject a system that
+hides the primary function; resample. Record `category`,
+`system_id`, and `seed` in `DESIGN.md`.
+
 ## Rules
 
 - A direction is typography, color roles, spacing rhythm, surface, composition, and

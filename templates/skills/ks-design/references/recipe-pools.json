@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "pools": {
+    "ops-industrial": [
+      "gas-industrial",
+      "gas-control-room",
+      "gas-field-clipboard",
+      "gas-cylinder-inventory",
+      "gas-night-dispatch",
+      "offline-field"
+    ],
+    "ops-delivery": [
+      "gas-neighborhood",
+      "gas-field-clipboard",
+      "gas-night-dispatch",
+      "offline-field",
+      "class-compact",
+      "productivity-calm"
+    ],
+    "commerce-catalog": [
+      "class-marketplace",
+      "class-neighborhood",
+      "crypto-marketplace",
+      "lux-modern",
+      "class-compact",
+      "hotel-warm"
+    ],
+    "commerce-classifieds": [
+      "class-neighborhood",
+      "class-radar",
+      "class-newspaper",
+      "class-marketplace",
+      "class-community",
+      "class-compact"
+    ],
+    "finance-bank": [
+      "bank-ledger",
+      "bank-fintech",
+      "bank-local",
+      "bank-credit-union",
+      "bank-compare",
+      "bank-official"
+    ],
+    "finance-crypto": [
+      "crypto-escrow",
+      "crypto-marketplace",
+      "crypto-wallet",
+      "crypto-exchange",
+      "crypto-freelance",
+      "crypto-dao"
+    ],
+    "finance-personal": [
+      "bank-compare",
+      "crypto-wallet",
+      "productivity-calm",
+      "admin-calm",
+      "utility-plain",
+      "class-compact"
+    ],
+    "civic": [
+      "civic-plain",
+      "admin-calm",
+      "emergency-alert",
+      "bank-official",
+      "impact-green",
+      "utility-plain"
+    ],
+    "productivity": [
+      "productivity-calm",
+      "admin-calm",
+      "booking-clean",
+      "utility-plain",
+      "developer-terminal",
+      "class-compact"
+    ],
+    "technical": [
+      "developer-terminal",
+      "research-data",
+      "class-radar",
+      "crypto-exchange",
+      "utility-plain",
+      "offline-field"
+    ],
+    "content-editorial": [
+      "class-newspaper",
+      "lux-editorial",
+      "travel-editorial",
+      "portfolio-editorial",
+      "research-data",
+      "survey-step"
+    ],
+    "social": [
+      "social-feed",
+      "messaging-inbox",
+      "community-forum",
+      "class-community",
+      "media-dark",
+      "game-arcade"
+    ],
+    "media": [
+      "media-dark",
+      "game-arcade",
+      "game-fantasy",
+      "game-strategy",
+      "sports-live",
+      "social-feed"
+    ],
+    "health": [
+      "health-calm",
+      "clinical-trust",
+      "food-warm",
+      "research-data",
+      "productivity-calm",
+      "class-community"
+    ],
+    "education": [
+      "education-playful",
+      "children-gamified",
+      "learning-focus",
+      "course-catalog",
+      "survey-step",
+      "game-arcade"
+    ],
+    "travel": [
+      "travel-editorial",
+      "hotel-warm",
+      "booking-clean",
+      "food-warm",
+      "events-editorial",
+      "class-neighborhood"
+    ],
+    "luxury": [
+      "lux-jewelry",
+      "lux-editorial",
+      "lux-private",
+      "lux-modern",
+      "lux-boutique",
+      "lux-perfume"
+    ],
+    "utility": [
+      "utility-plain",
+      "class-compact",
+      "productivity-calm",
+      "admin-calm",
+      "developer-terminal",
+      "offline-field"
+    ],
+    "business": [
+      "bank-ledger",
+      "bank-compare",
+      "developer-terminal",
+      "productivity-calm",
+      "admin-calm",
+      "class-compact"
+    ],
+    "iot": [
+      "smart-home-tiles",
+      "mobility-graphite",
+      "gas-control-room",
+      "class-compact",
+      "admin-calm",
+      "productivity-calm"
+    ],
+    "commerce-crypto": [
+      "class-marketplace",
+      "crypto-marketplace",
+      "crypto-escrow",
+      "crypto-freelance",
+      "crypto-wallet",
+      "crypto-exchange"
+    ]
+  }
+}

@@ -9,6 +9,7 @@ Keep it short; include only the necessary sections.
 - Surface contract: message-led / function-led / product-led / content-led / map-led;
   why the head is needed or not.
 - Mode: Persuade / Operate / Read / Experience.
+- Recipe: category, system_id, seed (when sampled); why the system fits.
 - Direction: 2–3 options considered; chosen; what it avoids; preserved identity;
   layout composition and one structural difference from the category default.
 - Controls: chosen control per task and the alternative considered.

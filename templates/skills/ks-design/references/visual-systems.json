@@ -1,0 +1,2834 @@
+{
+  "version": 1,
+  "systems": [
+    {
+      "id": "gas-industrial",
+      "categories": [
+        "gas",
+        "operations",
+        "delivery"
+      ],
+      "opening": "function-led",
+      "layout": "pipeline + focus panel",
+      "palette": {
+        "name": "industrial safety",
+        "bg": "#141414",
+        "surface": "#202020",
+        "text": "#F5F1E8",
+        "muted": "#B8B2A5",
+        "accent": "#F2C200",
+        "danger": "#D64545"
+      },
+      "type": {
+        "display": "condensed grotesk",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "stage tabs",
+        "status chips",
+        "route map",
+        "payment receipt",
+        "cylinder gauge"
+      ],
+      "motif": "hazard stripe / cylinder ring",
+      "density": "dense",
+      "fit": "order pipeline visible above the fold",
+      "avoid": [
+        "cream/serif",
+        "card grid",
+        "purple gradient"
+      ],
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "industrial",
+        "operations",
+        "logistics",
+        "field",
+        "delivery"
+      ]
+    },
+    {
+      "id": "gas-control-room",
+      "categories": [
+        "gas",
+        "operations",
+        "logistics"
+      ],
+      "opening": "function-led",
+      "layout": "table + map split",
+      "palette": {
+        "name": "control room",
+        "bg": "#0B1624",
+        "surface": "#122236",
+        "text": "#E6F1FF",
+        "muted": "#8FA6C0",
+        "accent": "#38D6FF",
+        "danger": "#FF6B6B"
+      },
+      "type": {
+        "display": "technical sans",
+        "body": "compact sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "dispatch table",
+        "map",
+        "ETA column",
+        "status filter",
+        "alert banner"
+      ],
+      "motif": "radar sweep / grid",
+      "density": "dense",
+      "fit": "dispatch table and order stages above the fold",
+      "avoid": [
+        "cream",
+        "rounded cards",
+        "decorative illustration"
+      ],
+      "archetypes": [
+        "ops",
+        "iot"
+      ],
+      "tones": [
+        "operations",
+        "logistics",
+        "data",
+        "night",
+        "industrial"
+      ]
+    },
+    {
+      "id": "gas-field-clipboard",
+      "categories": [
+        "gas",
+        "delivery",
+        "field"
+      ],
+      "opening": "function-led",
+      "layout": "list + detail sheet",
+      "palette": {
+        "name": "field clipboard",
+        "bg": "#F4EBDD",
+        "surface": "#FFF9EF",
+        "text": "#2B2118",
+        "muted": "#6E5E4E",
+        "accent": "#D96C2C",
+        "danger": "#A33A2B"
+      },
+      "type": {
+        "display": "slab serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "checklist",
+        "signature pad",
+        "route cards",
+        "delivery proof",
+        "cash receipt"
+      ],
+      "motif": "clipboard / paper tab",
+      "density": "comfortable",
+      "fit": "today's deliveries and next stop above the fold",
+      "avoid": [
+        "glassmorphism",
+        "neon",
+        "card soup"
+      ],
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "field",
+        "delivery",
+        "local",
+        "service",
+        "industrial"
+      ]
+    },
+    {
+      "id": "gas-cylinder-inventory",
+      "categories": [
+        "gas",
+        "inventory",
+        "operations"
+      ],
+      "opening": "function-led",
+      "layout": "stock board",
+      "palette": {
+        "name": "steel and signal red",
+        "bg": "#E9ECEF",
+        "surface": "#FFFFFF",
+        "text": "#1B1F24",
+        "muted": "#5C6670",
+        "accent": "#C62828",
+        "danger": "#8E1B1B"
+      },
+      "type": {
+        "display": "industrial sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "cylinder gauge",
+        "stock bars",
+        "low-stock alert",
+        "order queue",
+        "weight badge"
+      ],
+      "motif": "cylinder ring / gauge",
+      "density": "comfortable",
+      "fit": "stock and order queue above the fold",
+      "avoid": [
+        "purple",
+        "pastel",
+        "decorative blobs"
+      ],
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "inventory",
+        "industrial",
+        "operations",
+        "utility"
+      ]
+    },
+    {
+      "id": "gas-neighborhood",
+      "categories": [
+        "gas",
+        "local",
+        "service"
+      ],
+      "opening": "function-led",
+      "layout": "customer cards + map",
+      "palette": {
+        "name": "neighborhood teal",
+        "bg": "#F0F7F4",
+        "surface": "#FFFFFF",
+        "text": "#12332A",
+        "muted": "#5A746B",
+        "accent": "#0E7C66",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "friendly sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "customer cards",
+        "delivery slots",
+        "map",
+        "WhatsApp CTA",
+        "reorder"
+      ],
+      "motif": "route line / house pin",
+      "density": "comfortable",
+      "fit": "next delivery and reorder action above the fold",
+      "avoid": [
+        "cream/serif",
+        "dashboard gray"
+      ],
+      "archetypes": [
+        "ops",
+        "commerce"
+      ],
+      "tones": [
+        "local",
+        "service",
+        "delivery",
+        "community",
+        "friendly"
+      ]
+    },
+    {
+      "id": "gas-night-dispatch",
+      "categories": [
+        "gas",
+        "operations",
+        "night"
+      ],
+      "opening": "function-led",
+      "layout": "dark dispatch board",
+      "palette": {
+        "name": "night shift",
+        "bg": "#0E0E10",
+        "surface": "#1A1A1F",
+        "text": "#F2E9D8",
+        "muted": "#A79F8F",
+        "accent": "#FFB000",
+        "danger": "#FF5C5C"
+      },
+      "type": {
+        "display": "condensed sans",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "dispatch board",
+        "ETA",
+        "driver status",
+        "alert strip",
+        "payment flag"
+      ],
+      "motif": "amber beacon / road line",
+      "density": "dense",
+      "fit": "active dispatch and late orders above the fold",
+      "avoid": [
+        "soft cream",
+        "pastel",
+        "rounded cards"
+      ],
+      "archetypes": [
+        "ops"
+      ],
+      "tones": [
+        "night",
+        "operations",
+        "logistics",
+        "industrial"
+      ]
+    },
+    {
+      "id": "bank-ledger",
+      "categories": [
+        "bank",
+        "loans",
+        "finance"
+      ],
+      "opening": "function-led",
+      "layout": "split simulator + ledger",
+      "palette": {
+        "name": "institutional ledger",
+        "bg": "#F4F0E6",
+        "surface": "#FFFDF7",
+        "text": "#1E2B22",
+        "muted": "#65705F",
+        "accent": "#2F5D46",
+        "danger": "#8A2F24"
+      },
+      "type": {
+        "display": "old style serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "simulator",
+        "rate table",
+        "payment schedule",
+        "company/branch picker",
+        "consultant CTA"
+      ],
+      "motif": "ledger rule / seal",
+      "density": "comfortable",
+      "fit": "simulator and monthly payment above the fold",
+      "avoid": [
+        "purple gradient",
+        "card soup",
+        "generic blue"
+      ],
+      "archetypes": [
+        "finance",
+        "business"
+      ],
+      "tones": [
+        "institutional",
+        "finance",
+        "banking",
+        "official",
+        "trust",
+        "business"
+      ]
+    },
+    {
+      "id": "bank-fintech",
+      "categories": [
+        "bank",
+        "loans",
+        "fintech"
+      ],
+      "opening": "function-led",
+      "layout": "simulator + dark card",
+      "palette": {
+        "name": "graphite electric",
+        "bg": "#0F1218",
+        "surface": "#181D26",
+        "text": "#F2F6FF",
+        "muted": "#9AA8BD",
+        "accent": "#3D8BFF",
+        "danger": "#FF6B6B"
+      },
+      "type": {
+        "display": "geometric sans",
+        "body": "geometric sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "amount slider",
+        "term chips",
+        "monthly payment card",
+        "rate badge",
+        "apply CTA"
+      ],
+      "motif": "progress arc / card edge",
+      "density": "comfortable",
+      "fit": "simulator and monthly payment above the fold",
+      "avoid": [
+        "cream/serif",
+        "purple",
+        "glassmorphism"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "fintech",
+        "finance",
+        "banking",
+        "data",
+        "modern"
+      ]
+    },
+    {
+      "id": "bank-local",
+      "categories": [
+        "bank",
+        "loans",
+        "local"
+      ],
+      "opening": "function-led",
+      "layout": "simulator + branch cards",
+      "palette": {
+        "name": "local correspondent",
+        "bg": "#FBF1E8",
+        "surface": "#FFFFFF",
+        "text": "#33241B",
+        "muted": "#7A6558",
+        "accent": "#C65A2E",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "friendly serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "simulator",
+        "branch cards",
+        "WhatsApp CTA",
+        "company logos",
+        "requirements list"
+      ],
+      "motif": "roof line / map pin",
+      "density": "comfortable",
+      "fit": "simulator and branch/company choice above the fold",
+      "avoid": [
+        "corporate blue",
+        "dark dashboard",
+        "neon"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "local",
+        "finance",
+        "service",
+        "community",
+        "friendly"
+      ]
+    },
+    {
+      "id": "bank-credit-union",
+      "categories": [
+        "bank",
+        "loans",
+        "cooperative"
+      ],
+      "opening": "function-led",
+      "layout": "certificate + simulator",
+      "palette": {
+        "name": "credit union",
+        "bg": "#F7EFE3",
+        "surface": "#FFF9F0",
+        "text": "#2A1F2D",
+        "muted": "#75616F",
+        "accent": "#7B2D4E",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "transitional serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "simulator",
+        "member benefits",
+        "rate table",
+        "branch finder",
+        "appointment CTA"
+      ],
+      "motif": "certificate border / seal",
+      "density": "comfortable",
+      "fit": "simulator and member benefit above the fold",
+      "avoid": [
+        "generic blue",
+        "neon",
+        "glass"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "cooperative",
+        "finance",
+        "institutional",
+        "community",
+        "trust"
+      ]
+    },
+    {
+      "id": "bank-compare",
+      "categories": [
+        "bank",
+        "loans",
+        "comparison"
+      ],
+      "opening": "function-led",
+      "layout": "comparison table + simulator",
+      "palette": {
+        "name": "ink and paper",
+        "bg": "#FFFFFF",
+        "surface": "#F6F6F3",
+        "text": "#171717",
+        "muted": "#626262",
+        "accent": "#0B6E4F",
+        "danger": "#B00020"
+      },
+      "type": {
+        "display": "modern sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "comparison table",
+        "amount/term fields",
+        "monthly payment",
+        "total cost",
+        "apply CTA"
+      ],
+      "motif": "table rule / percentage mark",
+      "density": "dense",
+      "fit": "simulator and comparison above the fold",
+      "avoid": [
+        "hero",
+        "illustration",
+        "card grid"
+      ],
+      "archetypes": [
+        "finance",
+        "business"
+      ],
+      "tones": [
+        "comparison",
+        "finance",
+        "data",
+        "utility",
+        "business"
+      ]
+    },
+    {
+      "id": "bank-official",
+      "categories": [
+        "bank",
+        "loans",
+        "government"
+      ],
+      "opening": "function-led",
+      "layout": "official simulator",
+      "palette": {
+        "name": "official navy/yellow",
+        "bg": "#F2F5F9",
+        "surface": "#FFFFFF",
+        "text": "#0B2545",
+        "muted": "#53657D",
+        "accent": "#F2B705",
+        "danger": "#B3261E"
+      },
+      "type": {
+        "display": "official sans",
+        "body": "accessible sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "simulator",
+        "requirements checklist",
+        "branch locator",
+        "seal",
+        "contact CTA"
+      ],
+      "motif": "seal / official rule",
+      "density": "comfortable",
+      "fit": "simulator and requirements above the fold",
+      "avoid": [
+        "gradient",
+        "glass",
+        "playful type"
+      ],
+      "archetypes": [
+        "finance",
+        "civic"
+      ],
+      "tones": [
+        "official",
+        "civic",
+        "government",
+        "finance",
+        "accessible"
+      ]
+    },
+    {
+      "id": "class-neighborhood",
+      "categories": [
+        "classifieds",
+        "geo",
+        "local"
+      ],
+      "opening": "map-led",
+      "layout": "map + list",
+      "palette": {
+        "name": "neighborhood paper",
+        "bg": "#F7F1E6",
+        "surface": "#FFFDF8",
+        "text": "#2A241C",
+        "muted": "#74695A",
+        "accent": "#C0392B",
+        "danger": "#8E1B1B"
+      },
+      "type": {
+        "display": "editorial serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "map with radius ring",
+        "level selector",
+        "ad cards",
+        "category chips",
+        "join group CTA"
+      ],
+      "motif": "hand-drawn pin / dashed radius",
+      "density": "comfortable",
+      "fit": "map, radius and ads above the fold",
+      "avoid": [
+        "glassmorphism",
+        "neon",
+        "generic dashboard"
+      ],
+      "archetypes": [
+        "commerce",
+        "travel"
+      ],
+      "tones": [
+        "local",
+        "community",
+        "marketplace",
+        "classifieds",
+        "editorial"
+      ]
+    },
+    {
+      "id": "class-radar",
+      "categories": [
+        "classifieds",
+        "geo",
+        "radar"
+      ],
+      "opening": "map-led",
+      "layout": "radar + list",
+      "palette": {
+        "name": "radar dark",
+        "bg": "#0B1210",
+        "surface": "#12201B",
+        "text": "#E9FFF6",
+        "muted": "#8FB3A5",
+        "accent": "#38E08B",
+        "danger": "#FF6B6B"
+      },
+      "type": {
+        "display": "technical mono",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "radar rings",
+        "radius slider",
+        "level chips",
+        "ad list",
+        "inside/outside badge"
+      ],
+      "motif": "radar sweep / geofence",
+      "density": "dense",
+      "fit": "radar, radius and inside/outside state above the fold",
+      "avoid": [
+        "cream/serif",
+        "card soup",
+        "playful"
+      ],
+      "archetypes": [
+        "technical",
+        "ops"
+      ],
+      "tones": [
+        "radar",
+        "geo",
+        "data",
+        "technical",
+        "night"
+      ]
+    },
+    {
+      "id": "class-newspaper",
+      "categories": [
+        "classifieds",
+        "geo",
+        "editorial"
+      ],
+      "opening": "map-led",
+      "layout": "newspaper columns + map inset",
+      "palette": {
+        "name": "newsprint",
+        "bg": "#F2EDE3",
+        "surface": "#FBF7EE",
+        "text": "#1B1B1B",
+        "muted": "#5E5A52",
+        "accent": "#B3261E",
+        "danger": "#7F1D1D"
+      },
+      "type": {
+        "display": "newspaper serif",
+        "body": "serif",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "classified columns",
+        "map inset",
+        "category index",
+        "price list",
+        "group notice"
+      ],
+      "motif": "column rule / stamp",
+      "density": "dense",
+      "fit": "map inset and classifieds above the fold",
+      "avoid": [
+        "neon",
+        "gradient",
+        "rounded cards"
+      ],
+      "archetypes": [
+        "content",
+        "commerce"
+      ],
+      "tones": [
+        "newsprint",
+        "editorial",
+        "classifieds",
+        "local",
+        "information"
+      ]
+    },
+    {
+      "id": "class-marketplace",
+      "categories": [
+        "classifieds",
+        "geo",
+        "market"
+      ],
+      "opening": "map-led",
+      "layout": "map/list toggle + cards",
+      "palette": {
+        "name": "bright marketplace",
+        "bg": "#FFFFFF",
+        "surface": "#F7F9FC",
+        "text": "#17202A",
+        "muted": "#5D6D7E",
+        "accent": "#E74C3C",
+        "danger": "#B03A2E"
+      },
+      "type": {
+        "display": "rounded sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "map/list toggle",
+        "radius chip",
+        "category chips",
+        "ad cards",
+        "price sort"
+      ],
+      "motif": "pin cluster / price tag",
+      "density": "comfortable",
+      "fit": "map and ads above the fold",
+      "avoid": [
+        "cream/serif",
+        "dark terminal",
+        "card soup"
+      ],
+      "archetypes": [
+        "commerce"
+      ],
+      "tones": [
+        "marketplace",
+        "classifieds",
+        "commerce",
+        "bright",
+        "local"
+      ]
+    },
+    {
+      "id": "class-community",
+      "categories": [
+        "classifieds",
+        "geo",
+        "community"
+      ],
+      "opening": "map-led",
+      "layout": "group cards + map",
+      "palette": {
+        "name": "community sage",
+        "bg": "#F3F6EF",
+        "surface": "#FFFFFF",
+        "text": "#243024",
+        "muted": "#65735F",
+        "accent": "#4F7A45",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "warm serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "group cards",
+        "map",
+        "member count",
+        "join CTA",
+        "local events"
+      ],
+      "motif": "leaf pin / neighborhood ring",
+      "density": "comfortable",
+      "fit": "groups and map above the fold",
+      "avoid": [
+        "neon",
+        "generic dashboard",
+        "glass"
+      ],
+      "archetypes": [
+        "social",
+        "commerce"
+      ],
+      "tones": [
+        "community",
+        "local",
+        "classifieds",
+        "friendly",
+        "editorial"
+      ]
+    },
+    {
+      "id": "class-compact",
+      "categories": [
+        "classifieds",
+        "geo",
+        "utility"
+      ],
+      "opening": "map-led",
+      "layout": "compact list + map",
+      "palette": {
+        "name": "compact blue",
+        "bg": "#FFFFFF",
+        "surface": "#F4F7FB",
+        "text": "#111827",
+        "muted": "#5B6B7C",
+        "accent": "#1D4ED8",
+        "danger": "#B91C1C"
+      },
+      "type": {
+        "display": "compact sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "filter bar",
+        "radius input",
+        "map",
+        "dense list",
+        "sort"
+      ],
+      "motif": "pin / grid line",
+      "density": "dense",
+      "fit": "map and filtered list above the fold",
+      "avoid": [
+        "hero",
+        "illustration",
+        "serif"
+      ],
+      "archetypes": [
+        "commerce",
+        "utility"
+      ],
+      "tones": [
+        "compact",
+        "utility",
+        "classifieds",
+        "data",
+        "local",
+        "business"
+      ]
+    },
+    {
+      "id": "crypto-escrow",
+      "categories": [
+        "crypto",
+        "marketplace",
+        "escrow"
+      ],
+      "opening": "product-led",
+      "layout": "catalog + pay panel",
+      "palette": {
+        "name": "escrow terminal",
+        "bg": "#0B0B0C",
+        "surface": "#151517",
+        "text": "#F4F1EA",
+        "muted": "#A9A39A",
+        "accent": "#FF6B1A",
+        "danger": "#FF4D4D"
+      },
+      "type": {
+        "display": "grotesk",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "service search",
+        "service cards",
+        "currency tabs",
+        "wallet connect",
+        "escrow pay panel"
+      ],
+      "motif": "terminal cursor / block rule",
+      "density": "dense",
+      "fit": "service + crypto pay panel above the fold",
+      "avoid": [
+        "pastel",
+        "glass",
+        "cream/serif"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "escrow",
+        "crypto",
+        "marketplace",
+        "technical",
+        "dark"
+      ]
+    },
+    {
+      "id": "crypto-marketplace",
+      "categories": [
+        "crypto",
+        "marketplace",
+        "light"
+      ],
+      "opening": "product-led",
+      "layout": "catalog + pay drawer",
+      "palette": {
+        "name": "marketplace light",
+        "bg": "#FFFFFF",
+        "surface": "#F5F8FF",
+        "text": "#101828",
+        "muted": "#5B6B84",
+        "accent": "#2563EB",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "geometric sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "service cards",
+        "provider",
+        "price in crypto",
+        "pay drawer",
+        "order status"
+      ],
+      "motif": "coin tag / grid",
+      "density": "comfortable",
+      "fit": "services and crypto price above the fold",
+      "avoid": [
+        "neon",
+        "dark terminal",
+        "card soup"
+      ],
+      "archetypes": [
+        "finance",
+        "commerce"
+      ],
+      "tones": [
+        "crypto",
+        "marketplace",
+        "commerce",
+        "bright",
+        "fintech"
+      ]
+    },
+    {
+      "id": "crypto-wallet",
+      "categories": [
+        "crypto",
+        "wallet",
+        "payments"
+      ],
+      "opening": "product-led",
+      "layout": "wallet-first",
+      "palette": {
+        "name": "wallet graphite",
+        "bg": "#111318",
+        "surface": "#1B1F27",
+        "text": "#F2F4F8",
+        "muted": "#9AA4B5",
+        "accent": "#8B5CF6",
+        "danger": "#F87171"
+      },
+      "type": {
+        "display": "geometric sans",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "wallet connect",
+        "balance",
+        "currency selector",
+        "service list",
+        "pay button"
+      ],
+      "motif": "wallet key / chain link",
+      "density": "comfortable",
+      "fit": "wallet and pay action above the fold",
+      "avoid": [
+        "cream/serif",
+        "neon",
+        "gradient"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "wallet",
+        "crypto",
+        "fintech",
+        "technical",
+        "dark"
+      ]
+    },
+    {
+      "id": "crypto-exchange",
+      "categories": [
+        "crypto",
+        "exchange",
+        "data"
+      ],
+      "opening": "product-led",
+      "layout": "market table + order panel",
+      "palette": {
+        "name": "exchange navy/cyan",
+        "bg": "#0A1220",
+        "surface": "#111C2E",
+        "text": "#E6F0FF",
+        "muted": "#8AA0BE",
+        "accent": "#22D3EE",
+        "danger": "#FB7185"
+      },
+      "type": {
+        "display": "technical sans",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "market table",
+        "order panel",
+        "rate",
+        "currency pair",
+        "confirm CTA"
+      ],
+      "motif": "candlestick / order book",
+      "density": "dense",
+      "fit": "price and pay panel above the fold",
+      "avoid": [
+        "pastel",
+        "glass",
+        "decorative"
+      ],
+      "archetypes": [
+        "finance",
+        "technical"
+      ],
+      "tones": [
+        "exchange",
+        "crypto",
+        "data",
+        "technical",
+        "dark"
+      ]
+    },
+    {
+      "id": "crypto-freelance",
+      "categories": [
+        "crypto",
+        "freelance",
+        "marketplace"
+      ],
+      "opening": "product-led",
+      "layout": "service cards + stablecoin",
+      "palette": {
+        "name": "freelance cream/teal",
+        "bg": "#F4F1E9",
+        "surface": "#FFFDF8",
+        "text": "#1E2A2A",
+        "muted": "#65716E",
+        "accent": "#0F766E",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "humanist serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "service cards",
+        "provider profile",
+        "USDC/USDT selector",
+        "escrow note",
+        "pay CTA"
+      ],
+      "motif": "ledger line / coin stamp",
+      "density": "comfortable",
+      "fit": "service and stablecoin pay above the fold",
+      "avoid": [
+        "neon",
+        "dark terminal",
+        "purple gradient"
+      ],
+      "archetypes": [
+        "finance",
+        "commerce"
+      ],
+      "tones": [
+        "crypto",
+        "freelance",
+        "marketplace",
+        "service",
+        "friendly"
+      ]
+    },
+    {
+      "id": "crypto-dao",
+      "categories": [
+        "crypto",
+        "dao",
+        "technical"
+      ],
+      "opening": "product-led",
+      "layout": "contract + pay",
+      "palette": {
+        "name": "dao dark green/lime",
+        "bg": "#0B120D",
+        "surface": "#122018",
+        "text": "#ECFDF3",
+        "muted": "#9BB8A7",
+        "accent": "#A3E635",
+        "danger": "#F87171"
+      },
+      "type": {
+        "display": "mono",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "contract address",
+        "service list",
+        "token selector",
+        "pay",
+        "confirmation"
+      ],
+      "motif": "hash / block grid",
+      "density": "dense",
+      "fit": "service and contract/pay above the fold",
+      "avoid": [
+        "cream/serif",
+        "pastel",
+        "gradient"
+      ],
+      "archetypes": [
+        "finance",
+        "technical"
+      ],
+      "tones": [
+        "dao",
+        "crypto",
+        "technical",
+        "dark",
+        "developer"
+      ]
+    },
+    {
+      "id": "lux-jewelry",
+      "categories": [
+        "luxury",
+        "jewelry",
+        "retail"
+      ],
+      "opening": "product-led",
+      "layout": "product hero + categories",
+      "palette": {
+        "name": "jewelry atelier",
+        "bg": "#2A0F18",
+        "surface": "#3A1622",
+        "text": "#F8E9D2",
+        "muted": "#C9AE8C",
+        "accent": "#D4AF37",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "high contrast serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "category rail",
+        "product macro",
+        "material/price",
+        "size",
+        "appointment CTA"
+      ],
+      "motif": "gold line / gem facet",
+      "density": "airy",
+      "fit": "product, price and appointment above the fold",
+      "avoid": [
+        "beige template",
+        "generic sans",
+        "card soup"
+      ],
+      "archetypes": [
+        "luxury"
+      ],
+      "tones": [
+        "jewelry",
+        "luxury",
+        "retail",
+        "editorial",
+        "premium"
+      ]
+    },
+    {
+      "id": "lux-editorial",
+      "categories": [
+        "luxury",
+        "fashion",
+        "editorial"
+      ],
+      "opening": "product-led",
+      "layout": "asymmetric lookbook",
+      "palette": {
+        "name": "fashion ivory/black",
+        "bg": "#F6F1E8",
+        "surface": "#FFFDF8",
+        "text": "#141414",
+        "muted": "#6B665D",
+        "accent": "#9B1B30",
+        "danger": "#7F1D1D"
+      },
+      "type": {
+        "display": "display serif",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "lookbook grid",
+        "category index",
+        "product card",
+        "size",
+        "appointment"
+      ],
+      "motif": "editorial rule / crop mark",
+      "density": "airy",
+      "fit": "lookbook and category above the fold",
+      "avoid": [
+        "beige gradient",
+        "rounded cards",
+        "emoji"
+      ],
+      "archetypes": [
+        "luxury",
+        "content"
+      ],
+      "tones": [
+        "fashion",
+        "editorial",
+        "luxury",
+        "retail",
+        "premium"
+      ]
+    },
+    {
+      "id": "lux-private",
+      "categories": [
+        "luxury",
+        "private",
+        "concierge"
+      ],
+      "opening": "product-led",
+      "layout": "private client split",
+      "palette": {
+        "name": "private green/champagne",
+        "bg": "#10231C",
+        "surface": "#18332A",
+        "text": "#F4EBDD",
+        "muted": "#B8C4B4",
+        "accent": "#C9A45C",
+        "danger": "#C0392B"
+      },
+      "type": {
+        "display": "serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "concierge card",
+        "category rail",
+        "product",
+        "appointment",
+        "contact"
+      ],
+      "motif": "monogram / thin gold rule",
+      "density": "airy",
+      "fit": "concierge and product above the fold",
+      "avoid": [
+        "neon",
+        "generic blue",
+        "card grid"
+      ],
+      "archetypes": [
+        "luxury"
+      ],
+      "tones": [
+        "private",
+        "luxury",
+        "concierge",
+        "premium",
+        "trust"
+      ]
+    },
+    {
+      "id": "lux-modern",
+      "categories": [
+        "luxury",
+        "modern",
+        "retail"
+      ],
+      "opening": "product-led",
+      "layout": "minimal product grid",
+      "palette": {
+        "name": "modern black/white",
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F4",
+        "text": "#0D0D0D",
+        "muted": "#666666",
+        "accent": "#0D0D0D",
+        "danger": "#B00020"
+      },
+      "type": {
+        "display": "modern sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "product grid",
+        "category filter",
+        "price",
+        "size",
+        "bag"
+      ],
+      "motif": "thin rule / product shadow",
+      "density": "airy",
+      "fit": "products and price above the fold",
+      "avoid": [
+        "beige",
+        "serif cliché",
+        "gradient"
+      ],
+      "archetypes": [
+        "luxury",
+        "commerce"
+      ],
+      "tones": [
+        "modern",
+        "luxury",
+        "retail",
+        "minimal",
+        "premium"
+      ]
+    },
+    {
+      "id": "lux-boutique",
+      "categories": [
+        "luxury",
+        "boutique",
+        "warm"
+      ],
+      "opening": "product-led",
+      "layout": "boutique cards + story",
+      "palette": {
+        "name": "warm boutique",
+        "bg": "#F7EDE2",
+        "surface": "#FFF9F2",
+        "text": "#2D1F18",
+        "muted": "#7A6556",
+        "accent": "#B55239",
+        "danger": "#8E1B1B"
+      },
+      "type": {
+        "display": "warm serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "category cards",
+        "product",
+        "price",
+        "story",
+        "appointment"
+      ],
+      "motif": "arch / storefront",
+      "density": "comfortable",
+      "fit": "categories and product above the fold",
+      "avoid": [
+        "generic beige",
+        "neon",
+        "card soup"
+      ],
+      "archetypes": [
+        "luxury",
+        "travel"
+      ],
+      "tones": [
+        "boutique",
+        "luxury",
+        "retail",
+        "warm",
+        "local"
+      ]
+    },
+    {
+      "id": "lux-perfume",
+      "categories": [
+        "luxury",
+        "perfume",
+        "beauty"
+      ],
+      "opening": "product-led",
+      "layout": "bottle + notes",
+      "palette": {
+        "name": "perfume plum/beige",
+        "bg": "#2B1B2E",
+        "surface": "#3A243D",
+        "text": "#F6E9D8",
+        "muted": "#C9B49F",
+        "accent": "#D4A373",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "serif display",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "bottle image",
+        "notes",
+        "size",
+        "price",
+        "add to bag"
+      ],
+      "motif": "smoke / bottle silhouette",
+      "density": "airy",
+      "fit": "bottle, notes and price above the fold",
+      "avoid": [
+        "generic beige",
+        "neon",
+        "card grid"
+      ],
+      "archetypes": [
+        "luxury"
+      ],
+      "tones": [
+        "perfume",
+        "beauty",
+        "luxury",
+        "editorial",
+        "premium"
+      ]
+    },
+    {
+      "id": "civic-plain",
+      "archetypes": [
+        "civic"
+      ],
+      "tones": [
+        "civic",
+        "government",
+        "official",
+        "accessible",
+        "admin"
+      ],
+      "palette": {
+        "name": "civic plain",
+        "bg": "#F7F9FC",
+        "surface": "#FFFFFF",
+        "text": "#102A43",
+        "muted": "#52667A",
+        "accent": "#1F5FAD",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "accessible sans",
+        "body": "accessible sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "service search",
+        "status timeline",
+        "document upload",
+        "wizard",
+        "plain-language help"
+      ],
+      "motif": "official rule / document tab",
+      "density": "comfortable",
+      "fit": "service search and status above the fold",
+      "avoid": [
+        "gradient",
+        "glass",
+        "decorative illustration"
+      ]
+    },
+    {
+      "id": "admin-calm",
+      "archetypes": [
+        "civic",
+        "productivity"
+      ],
+      "tones": [
+        "admin",
+        "documents",
+        "calm",
+        "utility",
+        "productivity"
+      ],
+      "palette": {
+        "name": "admin calm",
+        "bg": "#F5F7F6",
+        "surface": "#FFFFFF",
+        "text": "#1F2D27",
+        "muted": "#5F7068",
+        "accent": "#2F6F5E",
+        "danger": "#A33A2B"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "due list",
+        "document upload",
+        "reminders",
+        "secure badge",
+        "search"
+      ],
+      "motif": "folder tab / paperclip",
+      "density": "comfortable",
+      "fit": "due items and documents above the fold",
+      "avoid": [
+        "neon",
+        "card soup",
+        "dark mode"
+      ]
+    },
+    {
+      "id": "emergency-alert",
+      "archetypes": [
+        "civic"
+      ],
+      "tones": [
+        "emergency",
+        "security",
+        "alert",
+        "accessible",
+        "dark"
+      ],
+      "palette": {
+        "name": "emergency high contrast",
+        "bg": "#101010",
+        "surface": "#1B1B1B",
+        "text": "#FFFFFF",
+        "muted": "#C9C9C9",
+        "accent": "#FFD400",
+        "danger": "#E53935"
+      },
+      "type": {
+        "display": "bold grotesk",
+        "body": "bold sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "status banner",
+        "large action",
+        "location",
+        "offline badge",
+        "contact list"
+      ],
+      "motif": "hazard band / siren",
+      "density": "dense",
+      "fit": "status and emergency action above the fold",
+      "avoid": [
+        "pastel",
+        "glass",
+        "thin type"
+      ]
+    },
+    {
+      "id": "productivity-calm",
+      "archetypes": [
+        "productivity"
+      ],
+      "tones": [
+        "productivity",
+        "calm",
+        "data",
+        "utility",
+        "business"
+      ],
+      "palette": {
+        "name": "productivity calm",
+        "bg": "#F8F8F4",
+        "surface": "#FFFFFF",
+        "text": "#1E241F",
+        "muted": "#667066",
+        "accent": "#3A6B4E",
+        "danger": "#A33A2B"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "today list",
+        "quick add",
+        "progress ring",
+        "date chips",
+        "focus timer"
+      ],
+      "motif": "ring / checklist rule",
+      "density": "comfortable",
+      "fit": "next task and quick add above the fold",
+      "avoid": [
+        "neon",
+        "dark terminal",
+        "card soup"
+      ]
+    },
+    {
+      "id": "booking-clean",
+      "archetypes": [
+        "utility",
+        "productivity",
+        "travel"
+      ],
+      "tones": [
+        "booking",
+        "scheduling",
+        "calm",
+        "utility",
+        "service"
+      ],
+      "palette": {
+        "name": "booking clean",
+        "bg": "#F6FAFC",
+        "surface": "#FFFFFF",
+        "text": "#123040",
+        "muted": "#5B7383",
+        "accent": "#0E7C86",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "neutral sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "service cards",
+        "calendar",
+        "slot picker",
+        "summary",
+        "confirmation"
+      ],
+      "motif": "calendar grid / time line",
+      "density": "comfortable",
+      "fit": "service, date/slot and summary above the fold",
+      "avoid": [
+        "hero",
+        "illustration",
+        "card grid"
+      ]
+    },
+    {
+      "id": "utility-plain",
+      "archetypes": [
+        "utility"
+      ],
+      "tones": [
+        "utility",
+        "tool",
+        "compact",
+        "accessible"
+      ],
+      "palette": {
+        "name": "utility plain",
+        "bg": "#FFFFFF",
+        "surface": "#F4F6F8",
+        "text": "#111827",
+        "muted": "#5B6B7C",
+        "accent": "#1D4ED8",
+        "danger": "#B91C1C"
+      },
+      "type": {
+        "display": "neutral sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "input",
+        "result",
+        "recent",
+        "presets",
+        "copy"
+      ],
+      "motif": "thin rule / input edge",
+      "density": "compact",
+      "fit": "the tool and result above the fold",
+      "avoid": [
+        "hero",
+        "marketing",
+        "decorative"
+      ]
+    },
+    {
+      "id": "research-data",
+      "archetypes": [
+        "content",
+        "technical",
+        "health"
+      ],
+      "tones": [
+        "research",
+        "data",
+        "science",
+        "editorial",
+        "accessible"
+      ],
+      "palette": {
+        "name": "research data",
+        "bg": "#FFFFFF",
+        "surface": "#F5F7F9",
+        "text": "#111827",
+        "muted": "#5A6B7B",
+        "accent": "#0F766E",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "serif display",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "dataset input",
+        "chart",
+        "table",
+        "export",
+        "provenance"
+      ],
+      "motif": "axis / grid rule",
+      "density": "dense",
+      "fit": "dataset and result above the fold",
+      "avoid": [
+        "gradient",
+        "glass",
+        "card soup"
+      ]
+    },
+    {
+      "id": "survey-step",
+      "archetypes": [
+        "content",
+        "education"
+      ],
+      "tones": [
+        "research",
+        "survey",
+        "calm",
+        "utility",
+        "accessible"
+      ],
+      "palette": {
+        "name": "survey step",
+        "bg": "#FFFFFF",
+        "surface": "#F7FAFA",
+        "text": "#12302C",
+        "muted": "#5D7772",
+        "accent": "#0E8074",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "one question",
+        "progress",
+        "save/resume",
+        "consent",
+        "next"
+      ],
+      "motif": "step line / progress bar",
+      "density": "airy",
+      "fit": "active question and progress above the fold",
+      "avoid": [
+        "dark",
+        "neon",
+        "dense table"
+      ]
+    },
+    {
+      "id": "social-feed",
+      "archetypes": [
+        "social",
+        "media"
+      ],
+      "tones": [
+        "social",
+        "feed",
+        "community",
+        "bright"
+      ],
+      "palette": {
+        "name": "social feed",
+        "bg": "#FFFFFF",
+        "surface": "#F7F8FA",
+        "text": "#111827",
+        "muted": "#5B6572",
+        "accent": "#E4572E",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "rounded sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "composer",
+        "feed",
+        "reactions",
+        "report",
+        "media"
+      ],
+      "motif": "speech bubble / thread line",
+      "density": "comfortable",
+      "fit": "feed and compose above the fold",
+      "avoid": [
+        "cream/serif",
+        "dark terminal",
+        "card soup"
+      ]
+    },
+    {
+      "id": "messaging-inbox",
+      "archetypes": [
+        "social"
+      ],
+      "tones": [
+        "messaging",
+        "social",
+        "inbox",
+        "calm"
+      ],
+      "palette": {
+        "name": "messaging inbox",
+        "bg": "#F8FAFB",
+        "surface": "#FFFFFF",
+        "text": "#13202B",
+        "muted": "#5B6B7A",
+        "accent": "#2563EB",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "neutral sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "conversation list",
+        "composer",
+        "attachments",
+        "unread",
+        "reply"
+      ],
+      "motif": "bubble / divider",
+      "density": "compact",
+      "fit": "conversations and unread above the fold",
+      "avoid": [
+        "hero",
+        "gradient",
+        "card soup"
+      ]
+    },
+    {
+      "id": "community-forum",
+      "archetypes": [
+        "social",
+        "content"
+      ],
+      "tones": [
+        "community",
+        "social",
+        "forum",
+        "editorial"
+      ],
+      "palette": {
+        "name": "community forum",
+        "bg": "#FBF9F4",
+        "surface": "#FFFFFF",
+        "text": "#1F241D",
+        "muted": "#65705E",
+        "accent": "#4F7A45",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "editorial serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "topics",
+        "posts",
+        "tags",
+        "vote",
+        "moderation"
+      ],
+      "motif": "thread line / tag",
+      "density": "comfortable",
+      "fit": "topics and recent posts above the fold",
+      "avoid": [
+        "neon",
+        "glass",
+        "dark terminal"
+      ]
+    },
+    {
+      "id": "media-dark",
+      "archetypes": [
+        "media",
+        "social"
+      ],
+      "tones": [
+        "media",
+        "streaming",
+        "dark",
+        "entertainment",
+        "live"
+      ],
+      "palette": {
+        "name": "media dark",
+        "bg": "#0C0C0F",
+        "surface": "#17171C",
+        "text": "#F5F1E8",
+        "muted": "#A8A39A",
+        "accent": "#E50914",
+        "danger": "#FF5C5C"
+      },
+      "type": {
+        "display": "display sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "hero",
+        "rows",
+        "player",
+        "queue",
+        "continue"
+      ],
+      "motif": "poster / scrubber",
+      "density": "comfortable",
+      "fit": "continue and rows above the fold",
+      "avoid": [
+        "cream/serif",
+        "glass",
+        "card soup"
+      ]
+    },
+    {
+      "id": "game-arcade",
+      "archetypes": [
+        "media"
+      ],
+      "tones": [
+        "game",
+        "playful",
+        "entertainment",
+        "family"
+      ],
+      "palette": {
+        "name": "arcade",
+        "bg": "#12121A",
+        "surface": "#1D1D2A",
+        "text": "#FFF8E7",
+        "muted": "#B9B2A2",
+        "accent": "#FFD400",
+        "danger": "#FF5C5C"
+      },
+      "type": {
+        "display": "rounded display",
+        "body": "rounded sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "play",
+        "levels",
+        "rewards",
+        "hints",
+        "pause"
+      ],
+      "motif": "pixel / arcade button",
+      "density": "comfortable",
+      "fit": "play/continue above the fold",
+      "avoid": [
+        "corporate",
+        "dense table",
+        "beige"
+      ]
+    },
+    {
+      "id": "game-fantasy",
+      "archetypes": [
+        "media"
+      ],
+      "tones": [
+        "game",
+        "rpg",
+        "dark",
+        "entertainment"
+      ],
+      "palette": {
+        "name": "fantasy",
+        "bg": "#141019",
+        "surface": "#211827",
+        "text": "#F3E7D0",
+        "muted": "#BFAE93",
+        "accent": "#C9A45C",
+        "danger": "#C0392B"
+      },
+      "type": {
+        "display": "fantasy serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "character",
+        "quests",
+        "inventory",
+        "skill tree",
+        "map"
+      ],
+      "motif": "rune / parchment edge",
+      "density": "dense",
+      "fit": "continue and character above the fold",
+      "avoid": [
+        "neon",
+        "corporate",
+        "pastel"
+      ]
+    },
+    {
+      "id": "game-strategy",
+      "archetypes": [
+        "media"
+      ],
+      "tones": [
+        "game",
+        "strategy",
+        "data",
+        "dark"
+      ],
+      "palette": {
+        "name": "strategy",
+        "bg": "#0F1418",
+        "surface": "#182127",
+        "text": "#EAF2F5",
+        "muted": "#9DAFB8",
+        "accent": "#F2B705",
+        "danger": "#FF6B6B"
+      },
+      "type": {
+        "display": "technical sans",
+        "body": "compact sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "map",
+        "resources",
+        "build palette",
+        "time controls",
+        "objectives"
+      ],
+      "motif": "hex grid / resource bar",
+      "density": "dense",
+      "fit": "map and build controls above the fold",
+      "avoid": [
+        "pastel",
+        "rounded cards",
+        "editorial"
+      ]
+    },
+    {
+      "id": "sports-live",
+      "archetypes": [
+        "media"
+      ],
+      "tones": [
+        "sports",
+        "live",
+        "data",
+        "dark"
+      ],
+      "palette": {
+        "name": "sports live",
+        "bg": "#0D1410",
+        "surface": "#17231C",
+        "text": "#F2F7F2",
+        "muted": "#9FB3A5",
+        "accent": "#31C48D",
+        "danger": "#EF4444"
+      },
+      "type": {
+        "display": "condensed sans",
+        "body": "compact sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "scoreboard",
+        "timeline",
+        "standings",
+        "alerts",
+        "stats"
+      ],
+      "motif": "scoreboard / field line",
+      "density": "dense",
+      "fit": "live/next match and score above the fold",
+      "avoid": [
+        "cream/serif",
+        "glass",
+        "pastel"
+      ]
+    },
+    {
+      "id": "travel-editorial",
+      "archetypes": [
+        "travel",
+        "content"
+      ],
+      "tones": [
+        "travel",
+        "hospitality",
+        "editorial",
+        "calm"
+      ],
+      "palette": {
+        "name": "travel editorial",
+        "bg": "#F7F1E6",
+        "surface": "#FFFDF8",
+        "text": "#1E2B2A",
+        "muted": "#65716E",
+        "accent": "#0E7C86",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "editorial serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "destination cards",
+        "dates",
+        "map",
+        "itinerary",
+        "search"
+      ],
+      "motif": "horizon / map line",
+      "density": "airy",
+      "fit": "destinations and dates above the fold",
+      "avoid": [
+        "neon",
+        "dark terminal",
+        "card soup"
+      ]
+    },
+    {
+      "id": "hotel-warm",
+      "archetypes": [
+        "travel",
+        "luxury"
+      ],
+      "tones": [
+        "travel",
+        "hospitality",
+        "boutique",
+        "warm",
+        "premium"
+      ],
+      "palette": {
+        "name": "hotel warm",
+        "bg": "#F6EDE2",
+        "surface": "#FFF9F2",
+        "text": "#2B211A",
+        "muted": "#7A6658",
+        "accent": "#2F5D46",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "rooms",
+        "dates",
+        "price",
+        "booking",
+        "gallery"
+      ],
+      "motif": "arch / window",
+      "density": "airy",
+      "fit": "rooms, price and booking above the fold",
+      "avoid": [
+        "neon",
+        "glass",
+        "card soup"
+      ]
+    },
+    {
+      "id": "portfolio-editorial",
+      "archetypes": [
+        "luxury",
+        "content"
+      ],
+      "tones": [
+        "portfolio",
+        "personal",
+        "editorial",
+        "minimal"
+      ],
+      "palette": {
+        "name": "portfolio editorial",
+        "bg": "#F7F5F0",
+        "surface": "#FFFFFF",
+        "text": "#141414",
+        "muted": "#666056",
+        "accent": "#9B1B30",
+        "danger": "#7F1D1D"
+      },
+      "type": {
+        "display": "display serif",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "work grid",
+        "about",
+        "contact",
+        "case cards",
+        "booking"
+      ],
+      "motif": "crop mark / grid",
+      "density": "airy",
+      "fit": "identity and contact above the fold",
+      "avoid": [
+        "neon",
+        "card soup",
+        "dark terminal"
+      ]
+    },
+    {
+      "id": "smart-home-tiles",
+      "archetypes": [
+        "iot"
+      ],
+      "tones": [
+        "smart-home",
+        "iot",
+        "calm",
+        "data"
+      ],
+      "palette": {
+        "name": "smart home",
+        "bg": "#11161D",
+        "surface": "#1B2430",
+        "text": "#EDF3FA",
+        "muted": "#9AA9B8",
+        "accent": "#5CB8FF",
+        "danger": "#FF6B6B"
+      },
+      "type": {
+        "display": "rounded sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "room tiles",
+        "dial",
+        "scenes",
+        "automation",
+        "alerts"
+      ],
+      "motif": "tile / dial",
+      "density": "comfortable",
+      "fit": "rooms and device state above the fold",
+      "avoid": [
+        "neon",
+        "glass",
+        "dense table"
+      ]
+    },
+    {
+      "id": "mobility-graphite",
+      "archetypes": [
+        "iot"
+      ],
+      "tones": [
+        "automotive",
+        "mobility",
+        "data",
+        "utility",
+        "dark"
+      ],
+      "palette": {
+        "name": "mobility graphite",
+        "bg": "#121417",
+        "surface": "#1C2026",
+        "text": "#F2F5F8",
+        "muted": "#9AA4B1",
+        "accent": "#3D8BFF",
+        "danger": "#FF5C5C"
+      },
+      "type": {
+        "display": "technical sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "vehicle status",
+        "charge",
+        "location",
+        "controls",
+        "service"
+      ],
+      "motif": "gauge / road line",
+      "density": "comfortable",
+      "fit": "vehicle status and primary control above the fold",
+      "avoid": [
+        "pastel",
+        "glass",
+        "card soup"
+      ]
+    },
+    {
+      "id": "food-warm",
+      "archetypes": [
+        "health",
+        "travel"
+      ],
+      "tones": [
+        "food",
+        "recipes",
+        "warm",
+        "local"
+      ],
+      "palette": {
+        "name": "food warm",
+        "bg": "#FBF4E6",
+        "surface": "#FFFDF7",
+        "text": "#2A2118",
+        "muted": "#776554",
+        "accent": "#B55239",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "warm serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "recipe cards",
+        "filters",
+        "servings",
+        "ingredients",
+        "plan"
+      ],
+      "motif": "plate / herb line",
+      "density": "airy",
+      "fit": "discover and plan above the fold",
+      "avoid": [
+        "neon",
+        "dark terminal",
+        "card soup"
+      ]
+    },
+    {
+      "id": "impact-green",
+      "archetypes": [
+        "civic"
+      ],
+      "tones": [
+        "volunteering",
+        "impact",
+        "green",
+        "calm"
+      ],
+      "palette": {
+        "name": "impact green",
+        "bg": "#F3F7F0",
+        "surface": "#FFFFFF",
+        "text": "#1E2B1E",
+        "muted": "#61705F",
+        "accent": "#3F7D4A",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "humanist serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "cause cards",
+        "impact",
+        "donate",
+        "transparency",
+        "receipt"
+      ],
+      "motif": "leaf / growth line",
+      "density": "airy",
+      "fit": "cause and action above the fold",
+      "avoid": [
+        "neon",
+        "pressure tactics",
+        "dark terminal"
+      ]
+    },
+    {
+      "id": "developer-terminal",
+      "archetypes": [
+        "technical",
+        "business",
+        "productivity"
+      ],
+      "tones": [
+        "developer",
+        "data",
+        "technical",
+        "dark",
+        "utility",
+        "business"
+      ],
+      "palette": {
+        "name": "developer terminal",
+        "bg": "#0B0E11",
+        "surface": "#141A20",
+        "text": "#E6EDF3",
+        "muted": "#8B98A5",
+        "accent": "#3FB950",
+        "danger": "#F85149"
+      },
+      "type": {
+        "display": "mono",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "logs",
+        "table",
+        "filters",
+        "command palette",
+        "danger confirmation"
+      ],
+      "motif": "terminal prompt / grid",
+      "density": "dense",
+      "fit": "project/environment and logs above the fold",
+      "avoid": [
+        "pastel",
+        "glass",
+        "decorative illustration"
+      ]
+    },
+    {
+      "id": "offline-field",
+      "archetypes": [
+        "ops",
+        "utility"
+      ],
+      "tones": [
+        "offline",
+        "field",
+        "utility",
+        "industrial"
+      ],
+      "palette": {
+        "name": "offline field",
+        "bg": "#111111",
+        "surface": "#1D1D1D",
+        "text": "#FFFFFF",
+        "muted": "#C9C9C9",
+        "accent": "#FFD400",
+        "danger": "#E53935"
+      },
+      "type": {
+        "display": "bold sans",
+        "body": "bold sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "large controls",
+        "local save",
+        "sync queue",
+        "offline badge",
+        "photo"
+      ],
+      "motif": "hazard band / sync arrow",
+      "density": "dense",
+      "fit": "tool/local data usable above the fold",
+      "avoid": [
+        "pastel",
+        "glass",
+        "thin type"
+      ]
+    },
+    {
+      "id": "clinical-trust",
+      "archetypes": [
+        "health"
+      ],
+      "tones": [
+        "clinical",
+        "health",
+        "trust",
+        "accessible",
+        "institutional"
+      ],
+      "palette": {
+        "name": "clinical trust",
+        "bg": "#F6F9FB",
+        "surface": "#FFFFFF",
+        "text": "#102A3A",
+        "muted": "#566C7E",
+        "accent": "#0E7490",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "accessible sans",
+        "body": "accessible sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "appointment",
+        "records",
+        "messages",
+        "consent",
+        "video"
+      ],
+      "motif": "cross / thin rule",
+      "density": "comfortable",
+      "fit": "next appointment and records above the fold",
+      "avoid": [
+        "neon",
+        "glass",
+        "playful type"
+      ]
+    },
+    {
+      "id": "health-calm",
+      "archetypes": [
+        "health"
+      ],
+      "tones": [
+        "health",
+        "wellness",
+        "calm",
+        "data"
+      ],
+      "palette": {
+        "name": "health calm",
+        "bg": "#F4F8F5",
+        "surface": "#FFFFFF",
+        "text": "#173B2C",
+        "muted": "#5F7A6C",
+        "accent": "#2F7D5C",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "progress ring",
+        "timeline",
+        "metric card",
+        "goal stepper",
+        "start"
+      ],
+      "motif": "growth ring / leaf",
+      "density": "airy",
+      "fit": "today's metric, goal and start above the fold",
+      "avoid": [
+        "neon",
+        "dark terminal",
+        "clinical blue"
+      ]
+    },
+    {
+      "id": "education-playful",
+      "archetypes": [
+        "education"
+      ],
+      "tones": [
+        "education",
+        "playful",
+        "learning",
+        "family"
+      ],
+      "palette": {
+        "name": "education playful",
+        "bg": "#F5FAFF",
+        "surface": "#FFFFFF",
+        "text": "#123047",
+        "muted": "#557085",
+        "accent": "#F2B705",
+        "danger": "#C0392B"
+      },
+      "type": {
+        "display": "rounded sans",
+        "body": "rounded sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "course cards",
+        "quiz",
+        "progress",
+        "continue",
+        "rewards"
+      ],
+      "motif": "shape / step line",
+      "density": "comfortable",
+      "fit": "continue and progress above the fold",
+      "avoid": [
+        "corporate",
+        "dark terminal",
+        "card soup"
+      ]
+    },
+    {
+      "id": "children-gamified",
+      "archetypes": [
+        "education"
+      ],
+      "tones": [
+        "children",
+        "playful",
+        "education",
+        "family"
+      ],
+      "palette": {
+        "name": "children gamified",
+        "bg": "#FFF7F0",
+        "surface": "#FFFFFF",
+        "text": "#3A2418",
+        "muted": "#806A5A",
+        "accent": "#E4572E",
+        "danger": "#9B2C2C"
+      },
+      "type": {
+        "display": "rounded display",
+        "body": "rounded sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "play",
+        "rewards",
+        "audio",
+        "parent gate",
+        "progress"
+      ],
+      "motif": "star / bubble",
+      "density": "comfortable",
+      "fit": "play/continue and rewards above the fold",
+      "avoid": [
+        "corporate",
+        "dense table",
+        "dark terminal"
+      ]
+    },
+    {
+      "id": "learning-focus",
+      "archetypes": [
+        "education"
+      ],
+      "tones": [
+        "education",
+        "learning",
+        "calm",
+        "data"
+      ],
+      "palette": {
+        "name": "learning focus",
+        "bg": "#F7F8FC",
+        "surface": "#FFFFFF",
+        "text": "#1B2340",
+        "muted": "#5E6885",
+        "accent": "#4F46E5",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "lesson",
+        "quiz",
+        "progress",
+        "notes",
+        "continue"
+      ],
+      "motif": "step line / underline",
+      "density": "comfortable",
+      "fit": "continue and lesson above the fold",
+      "avoid": [
+        "neon",
+        "card soup",
+        "dark terminal"
+      ]
+    },
+    {
+      "id": "course-catalog",
+      "archetypes": [
+        "education"
+      ],
+      "tones": [
+        "education",
+        "learning",
+        "data",
+        "calm"
+      ],
+      "palette": {
+        "name": "course catalog",
+        "bg": "#F7F8FC",
+        "surface": "#FFFFFF",
+        "text": "#1B2340",
+        "muted": "#5E6885",
+        "accent": "#4F46E5",
+        "danger": "#B42318"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "course cards",
+        "progress",
+        "schedule",
+        "certificate",
+        "continue"
+      ],
+      "motif": "module grid / progress line",
+      "density": "comfortable",
+      "fit": "continue course and progress above the fold",
+      "avoid": [
+        "neon",
+        "card soup",
+        "dark terminal"
+      ]
+    },
+    {
+      "id": "events-editorial",
+      "archetypes": [
+        "travel",
+        "content"
+      ],
+      "tones": [
+        "events",
+        "editorial",
+        "official",
+        "premium",
+        "booking"
+      ],
+      "palette": {
+        "name": "events editorial",
+        "bg": "#F7F2E8",
+        "surface": "#FFFDF8",
+        "text": "#1C1C1C",
+        "muted": "#65605A",
+        "accent": "#9B1B30",
+        "danger": "#7F1D1D"
+      },
+      "type": {
+        "display": "display serif",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "date/place",
+        "program",
+        "ticket",
+        "speakers",
+        "map"
+      ],
+      "motif": "poster / ticket stub",
+      "density": "airy",
+      "fit": "date, place and ticket above decoration",
+      "avoid": [
+        "neon",
+        "glass",
+        "card soup"
+      ]
+    }
+  ]
+}

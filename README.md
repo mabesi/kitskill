@@ -23,7 +23,7 @@ the npm tarball.
 - A small always-on router at `.kitskill/router.md`.
 - Project memory templates: `state/STATE.md`, `memory/PROJECT.md`,
   `memory/decisions/ADR-*.md`, and `docs/lessons/`.
-- Seven deterministic scripts under `.kitskill/scripts/`.
+- Eight deterministic scripts under `.kitskill/scripts/`.
 - Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
 - A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
   evaluation. It is a narrow measured candidate, not a general security claim.
@@ -89,8 +89,9 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/security-audit.mjs
 .kitskill/scripts/scope-guard.mjs
 .kitskill/scripts/render-check.mjs
+.kitskill/scripts/design-sample.mjs
 .agents/skills/ks-design/SKILL.md
-.agents/skills/ks-design/references/ (16 lazy reference files)
+.agents/skills/ks-design/references/ (22 lazy reference files)
 .agents/skills/ks-deliver/SKILL.md
 .agents/skills/ks-deliver/references/handoff-checklist.md
 .agents/skills/ks-secure/SKILL.md
@@ -116,6 +117,7 @@ docs/lessons/lessons.template.md
 | `security-audit` | Candidate-only security findings with redacted evidence |
 | `scope-guard` | Fail when changed files leave the agreed scope |
 | `render-check` | Capture desktop/mobile screenshots with local Chrome; no network |
+| `design-sample` | Pick a compatible visual system from the category matrix; seeded and recorded |
 
 ## Evidence state
 

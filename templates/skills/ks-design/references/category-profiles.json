@@ -1,0 +1,1568 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "corporate-portal",
+      "name": "Corporate portal / customer hub",
+      "archetype": "business",
+      "opening": "function-led",
+      "layout": "service hub + status",
+      "tones": [
+        "institutional",
+        "official",
+        "service",
+        "business",
+        "calm"
+      ],
+      "fit": "account summary and services above the fold",
+      "controls": [
+        "service cards",
+        "status tracker",
+        "document upload"
+      ],
+      "archetypes": [
+        "business",
+        "civic"
+      ],
+      "pool": "business"
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce / store",
+      "archetype": "commerce",
+      "opening": "catalog",
+      "layout": "catalog grid + sticky cart",
+      "tones": [
+        "commerce",
+        "retail",
+        "bright",
+        "marketplace"
+      ],
+      "fit": "search, categories, product and price above the fold",
+      "controls": [
+        "faceted filters",
+        "variant picker",
+        "stepper",
+        "sticky CTA"
+      ],
+      "archetypes": [
+        "commerce"
+      ],
+      "pool": "commerce-catalog"
+    },
+    {
+      "id": "marketplace-directory",
+      "name": "Marketplace / directory",
+      "archetype": "commerce",
+      "opening": "catalog",
+      "layout": "search + map/list",
+      "tones": [
+        "marketplace",
+        "commerce",
+        "local",
+        "comparison"
+      ],
+      "fit": "search, results and price/rating above the fold",
+      "controls": [
+        "autocomplete",
+        "map/list",
+        "availability",
+        "compare"
+      ],
+      "archetypes": [
+        "commerce"
+      ],
+      "pool": "commerce-catalog"
+    },
+    {
+      "id": "banking",
+      "name": "Banking / wallet / payments",
+      "archetype": "finance",
+      "opening": "dashboard",
+      "layout": "balance + actions",
+      "tones": [
+        "banking",
+        "finance",
+        "fintech",
+        "wallet",
+        "trust"
+      ],
+      "fit": "balance, primary actions and activity above the fold",
+      "controls": [
+        "keypad",
+        "exact money",
+        "recipient",
+        "review",
+        "auth",
+        "receipt"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "aliases": [
+        "bank",
+        "correspondent",
+        "loan"
+      ],
+      "pool": "finance-bank"
+    },
+    {
+      "id": "investing",
+      "name": "Investing / trading / crypto",
+      "archetype": "finance",
+      "opening": "dashboard",
+      "layout": "portfolio + market",
+      "tones": [
+        "finance",
+        "data",
+        "exchange",
+        "crypto",
+        "technical"
+      ],
+      "fit": "portfolio, changes and order action above the fold",
+      "controls": [
+        "exact fields",
+        "charts",
+        "filters",
+        "order review"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "pool": "finance-crypto"
+    },
+    {
+      "id": "subscriptions",
+      "name": "Subscriptions / benefits / loyalty",
+      "archetype": "finance",
+      "opening": "dashboard",
+      "layout": "plan + usage",
+      "tones": [
+        "finance",
+        "commerce",
+        "calm",
+        "utility",
+        "business"
+      ],
+      "fit": "plan, usage and renewal above the fold",
+      "controls": [
+        "plan cards",
+        "usage meter",
+        "cancellation"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "pool": "finance-personal"
+    },
+    {
+      "id": "delivery-food",
+      "name": "Delivery / restaurant / food",
+      "archetype": "ops",
+      "opening": "function-led",
+      "layout": "categories + tracking",
+      "tones": [
+        "delivery",
+        "food",
+        "local",
+        "operations",
+        "service"
+      ],
+      "fit": "categories, nearby and tracking above the fold",
+      "controls": [
+        "customization",
+        "stepper",
+        "address",
+        "live status"
+      ],
+      "archetypes": [
+        "ops"
+      ],
+      "pool": "ops-delivery"
+    },
+    {
+      "id": "booking",
+      "name": "Booking / scheduling / hiring",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "search + calendar",
+      "tones": [
+        "booking",
+        "scheduling",
+        "calm",
+        "service",
+        "utility"
+      ],
+      "fit": "service, date/slot and summary above the fold",
+      "controls": [
+        "service cards",
+        "staff/place",
+        "calendar",
+        "slots",
+        "summary"
+      ],
+      "archetypes": [
+        "utility"
+      ],
+      "pool": "travel"
+    },
+    {
+      "id": "travel",
+      "name": "Travel / hotels / tourism",
+      "archetype": "travel",
+      "opening": "catalog",
+      "layout": "destinations + search",
+      "tones": [
+        "travel",
+        "hospitality",
+        "editorial",
+        "premium",
+        "calm"
+      ],
+      "fit": "destinations, dates and search above the fold",
+      "controls": [
+        "date range",
+        "guests",
+        "map",
+        "filters",
+        "itinerary"
+      ],
+      "archetypes": [
+        "travel"
+      ],
+      "pool": "travel"
+    },
+    {
+      "id": "classifieds",
+      "name": "Classifieds / real estate / vehicles",
+      "archetype": "commerce",
+      "opening": "map-led",
+      "layout": "map + list",
+      "tones": [
+        "classifieds",
+        "local",
+        "marketplace",
+        "geo",
+        "editorial"
+      ],
+      "fit": "map, radius and listings above the fold",
+      "controls": [
+        "radius chips",
+        "map/list",
+        "comparable cards",
+        "upload",
+        "wizard"
+      ],
+      "archetypes": [
+        "commerce"
+      ],
+      "aliases": [
+        "classifieds",
+        "anuncios",
+        "geo"
+      ],
+      "pool": "commerce-classifieds"
+    },
+    {
+      "id": "health-clinics",
+      "name": "Commercial health / clinics / telehealth",
+      "archetype": "health",
+      "opening": "function-led",
+      "layout": "next appointment + records",
+      "tones": [
+        "health",
+        "clinical",
+        "trust",
+        "accessible",
+        "calm"
+      ],
+      "fit": "next appointment, results and messages above the fold",
+      "controls": [
+        "calendar",
+        "forms",
+        "upload",
+        "video",
+        "consent"
+      ],
+      "archetypes": [
+        "health",
+        "civic"
+      ],
+      "pool": "health"
+    },
+    {
+      "id": "restaurants",
+      "name": "Restaurants / bars / physical brands",
+      "archetype": "travel",
+      "opening": "catalog",
+      "layout": "menu + reserve",
+      "tones": [
+        "food",
+        "hospitality",
+        "warm",
+        "local",
+        "editorial"
+      ],
+      "fit": "menu, reservation/order and location above the fold",
+      "controls": [
+        "menu categories",
+        "slot picker",
+        "map",
+        "order"
+      ],
+      "archetypes": [
+        "travel"
+      ],
+      "pool": "travel"
+    },
+    {
+      "id": "b2b",
+      "name": "B2B / CRM / ERP / operations",
+      "archetype": "business",
+      "opening": "dashboard",
+      "layout": "KPIs + modules",
+      "tones": [
+        "business",
+        "operations",
+        "data",
+        "productivity",
+        "institutional"
+      ],
+      "fit": "pending work, KPIs and alerts above the fold",
+      "controls": [
+        "dense tables",
+        "filters",
+        "inline edit",
+        "bulk",
+        "audit"
+      ],
+      "archetypes": [
+        "business",
+        "ops"
+      ],
+      "pool": "business"
+    },
+    {
+      "id": "public-services",
+      "name": "Public services / government / civic",
+      "archetype": "civic",
+      "opening": "function-led",
+      "layout": "service hub + status",
+      "tones": [
+        "civic",
+        "government",
+        "official",
+        "accessible",
+        "calm"
+      ],
+      "fit": "service search, status and deadlines above the fold",
+      "controls": [
+        "search",
+        "wizard",
+        "upload",
+        "timeline"
+      ],
+      "archetypes": [
+        "civic"
+      ],
+      "pool": "civic"
+    },
+    {
+      "id": "single-purpose",
+      "name": "Single-purpose tool",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "tool ready",
+      "tones": [
+        "utility",
+        "tool",
+        "compact",
+        "accessible"
+      ],
+      "fit": "the tool is usable above the fold",
+      "controls": [
+        "keypad",
+        "dial",
+        "slider",
+        "presets",
+        "large targets"
+      ],
+      "archetypes": [
+        "utility",
+        "productivity"
+      ],
+      "pool": "utility"
+    },
+    {
+      "id": "calculator",
+      "name": "Specialized calculator / simulator",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "inputs + result",
+      "tones": [
+        "utility",
+        "data",
+        "comparison",
+        "compact",
+        "finance"
+      ],
+      "fit": "inputs and result above the fold",
+      "controls": [
+        "exact field",
+        "slider",
+        "presets",
+        "comparison"
+      ],
+      "archetypes": [
+        "utility"
+      ],
+      "pool": "utility"
+    },
+    {
+      "id": "converter",
+      "name": "Converter / file processor",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "dropzone + recent",
+      "tones": [
+        "utility",
+        "tool",
+        "compact",
+        "developer"
+      ],
+      "fit": "import/drop and primary action above the fold",
+      "controls": [
+        "dropzone",
+        "picker",
+        "progress",
+        "preview"
+      ],
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "pool": "utility"
+    },
+    {
+      "id": "scanner",
+      "name": "Scanner / OCR / capture",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "camera-first",
+      "tones": [
+        "utility",
+        "tool",
+        "field",
+        "compact",
+        "offline"
+      ],
+      "fit": "capture action above the fold",
+      "controls": [
+        "camera",
+        "crop",
+        "multi-page",
+        "manual correction"
+      ],
+      "archetypes": [
+        "utility",
+        "ops"
+      ],
+      "pool": "utility"
+    },
+    {
+      "id": "editor",
+      "name": "Image / video / audio editor",
+      "archetype": "technical",
+      "opening": "function-led",
+      "layout": "canvas + inspector",
+      "tones": [
+        "developer",
+        "media",
+        "dark",
+        "technical",
+        "data"
+      ],
+      "fit": "canvas and primary tool above the fold",
+      "controls": [
+        "canvas",
+        "layers/timeline",
+        "inspector",
+        "undo/redo",
+        "command palette"
+      ],
+      "archetypes": [
+        "technical"
+      ],
+      "pool": "technical"
+    },
+    {
+      "id": "notes",
+      "name": "Notes / writing / documents",
+      "archetype": "productivity",
+      "opening": "function-led",
+      "layout": "recent + editor",
+      "tones": [
+        "productivity",
+        "calm",
+        "editorial",
+        "utility"
+      ],
+      "fit": "recent documents and editor above the fold",
+      "controls": [
+        "inline edit",
+        "slash menu",
+        "tags",
+        "autosave"
+      ],
+      "archetypes": [
+        "productivity"
+      ],
+      "pool": "productivity"
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks / habits / personal productivity",
+      "archetype": "productivity",
+      "opening": "dashboard",
+      "layout": "today + next",
+      "tones": [
+        "productivity",
+        "calm",
+        "data",
+        "utility"
+      ],
+      "fit": "next task and quick add above the fold",
+      "controls": [
+        "quick add",
+        "date chips",
+        "reorder",
+        "progress ring"
+      ],
+      "archetypes": [
+        "productivity"
+      ],
+      "pool": "productivity"
+    },
+    {
+      "id": "project-management",
+      "name": "Project management / collaboration",
+      "archetype": "business",
+      "opening": "dashboard",
+      "layout": "my work + board",
+      "tones": [
+        "business",
+        "productivity",
+        "data",
+        "operations"
+      ],
+      "fit": "my work and board/list above the fold",
+      "controls": [
+        "kanban",
+        "table",
+        "filters",
+        "bulk",
+        "timeline"
+      ],
+      "archetypes": [
+        "business"
+      ],
+      "pool": "business"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar / agenda / time",
+      "archetype": "productivity",
+      "opening": "function-led",
+      "layout": "today + calendar",
+      "tones": [
+        "productivity",
+        "booking",
+        "calm",
+        "utility"
+      ],
+      "fit": "next event and calendar above the fold",
+      "controls": [
+        "date/time picker",
+        "recurrence",
+        "timezone"
+      ],
+      "archetypes": [
+        "productivity",
+        "utility"
+      ],
+      "pool": "productivity"
+    },
+    {
+      "id": "storage",
+      "name": "Storage / files / sync",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "recent + folders",
+      "tones": [
+        "utility",
+        "data",
+        "calm",
+        "developer"
+      ],
+      "fit": "recent files and upload above the fold",
+      "controls": [
+        "tree",
+        "list/grid",
+        "upload",
+        "conflict"
+      ],
+      "archetypes": [
+        "utility"
+      ],
+      "pool": "utility"
+    },
+    {
+      "id": "passwords",
+      "name": "Passwords / security / authentication",
+      "archetype": "utility",
+      "opening": "function-led",
+      "layout": "vault + search",
+      "tones": [
+        "security",
+        "vault",
+        "dark",
+        "technical",
+        "utility"
+      ],
+      "fit": "vault search and add above the fold",
+      "controls": [
+        "mask/reveal",
+        "copy",
+        "biometrics",
+        "autofill",
+        "breach"
+      ],
+      "archetypes": [
+        "utility"
+      ],
+      "pool": "utility"
+    },
+    {
+      "id": "health-fitness",
+      "name": "Health / fitness / nutrition",
+      "archetype": "health",
+      "opening": "dashboard",
+      "layout": "today metric + start",
+      "tones": [
+        "health",
+        "wellness",
+        "data",
+        "calm"
+      ],
+      "fit": "today's metric, goal and start above the fold",
+      "controls": [
+        "ring",
+        "timer",
+        "intensity",
+        "charts"
+      ],
+      "archetypes": [
+        "health"
+      ],
+      "pool": "health"
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer tools / technical admin",
+      "archetype": "technical",
+      "opening": "dashboard",
+      "layout": "project + logs",
+      "tones": [
+        "developer",
+        "data",
+        "technical",
+        "dark",
+        "utility"
+      ],
+      "fit": "project/environment and logs above the fold",
+      "controls": [
+        "dense tables",
+        "logs",
+        "filters",
+        "danger confirmation"
+      ],
+      "archetypes": [
+        "technical"
+      ],
+      "pool": "technical"
+    },
+    {
+      "id": "science",
+      "name": "Science / math / visualization",
+      "archetype": "technical",
+      "opening": "function-led",
+      "layout": "input + result",
+      "tones": [
+        "research",
+        "data",
+        "science",
+        "editorial",
+        "accessible"
+      ],
+      "fit": "input/dataset and result above the fold",
+      "controls": [
+        "exact fields",
+        "units",
+        "charts",
+        "export"
+      ],
+      "archetypes": [
+        "technical"
+      ],
+      "pool": "technical"
+    },
+    {
+      "id": "language-learning",
+      "name": "Language learning / flashcards",
+      "archetype": "education",
+      "opening": "dashboard",
+      "layout": "continue + review",
+      "tones": [
+        "education",
+        "learning",
+        "playful",
+        "calm"
+      ],
+      "fit": "continue and review queue above the fold",
+      "controls": [
+        "flashcards",
+        "confidence",
+        "audio",
+        "quiz"
+      ],
+      "archetypes": [
+        "education",
+        "content"
+      ],
+      "pool": "education"
+    },
+    {
+      "id": "social",
+      "name": "Social network / sharing",
+      "archetype": "social",
+      "opening": "content-led",
+      "layout": "feed + create",
+      "tones": [
+        "social",
+        "feed",
+        "community",
+        "bright"
+      ],
+      "fit": "feed and create above the fold",
+      "controls": [
+        "composer",
+        "media",
+        "reactions",
+        "report"
+      ],
+      "archetypes": [
+        "social",
+        "media"
+      ],
+      "pool": "social"
+    },
+    {
+      "id": "messaging",
+      "name": "Messaging / direct communication",
+      "archetype": "social",
+      "opening": "content-led",
+      "layout": "conversation list",
+      "tones": [
+        "messaging",
+        "social",
+        "inbox",
+        "calm"
+      ],
+      "fit": "conversations and unread above the fold",
+      "controls": [
+        "composer",
+        "attachments",
+        "audio",
+        "reply",
+        "reactions"
+      ],
+      "archetypes": [
+        "social",
+        "productivity"
+      ],
+      "pool": "social"
+    },
+    {
+      "id": "community",
+      "name": "Community / forum / Q&A",
+      "archetype": "social",
+      "opening": "content-led",
+      "layout": "topics + feed",
+      "tones": [
+        "community",
+        "social",
+        "forum",
+        "editorial"
+      ],
+      "fit": "topics and recent posts above the fold",
+      "controls": [
+        "markdown",
+        "tags",
+        "vote",
+        "moderation"
+      ],
+      "archetypes": [
+        "social"
+      ],
+      "pool": "social"
+    },
+    {
+      "id": "news",
+      "name": "News / information",
+      "archetype": "content",
+      "opening": "content-led",
+      "layout": "headlines + sections",
+      "tones": [
+        "newsprint",
+        "editorial",
+        "information",
+        "accessible"
+      ],
+      "fit": "headlines and sections above the fold",
+      "controls": [
+        "editorial hierarchy",
+        "save",
+        "share",
+        "live state"
+      ],
+      "archetypes": [
+        "content"
+      ],
+      "pool": "content-editorial"
+    },
+    {
+      "id": "magazine",
+      "name": "Magazine / blog / editorial reading",
+      "archetype": "content",
+      "opening": "content-led",
+      "layout": "lead story + sections",
+      "tones": [
+        "editorial",
+        "information",
+        "calm",
+        "premium"
+      ],
+      "fit": "lead story and sections above the fold",
+      "controls": [
+        "reading measure",
+        "typography",
+        "progress"
+      ],
+      "archetypes": [
+        "content"
+      ],
+      "pool": "content-editorial"
+    },
+    {
+      "id": "video-streaming",
+      "name": "Video streaming / movies / series",
+      "archetype": "media",
+      "opening": "content-led",
+      "layout": "continue + rows",
+      "tones": [
+        "media",
+        "streaming",
+        "dark",
+        "entertainment"
+      ],
+      "fit": "continue and rows above the fold",
+      "controls": [
+        "player",
+        "scrubber",
+        "subtitles",
+        "queue"
+      ],
+      "archetypes": [
+        "media",
+        "social"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "music",
+      "name": "Music / podcasts / audio",
+      "archetype": "media",
+      "opening": "content-led",
+      "layout": "continue + library",
+      "tones": [
+        "media",
+        "audio",
+        "dark",
+        "entertainment"
+      ],
+      "fit": "continue and library above the fold",
+      "controls": [
+        "player",
+        "queue",
+        "waveform",
+        "speed"
+      ],
+      "archetypes": [
+        "media",
+        "social"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "formal-education",
+      "name": "Formal education / courses",
+      "archetype": "education",
+      "opening": "dashboard",
+      "layout": "continue course",
+      "tones": [
+        "education",
+        "learning",
+        "calm",
+        "data"
+      ],
+      "fit": "continue course and progress above the fold",
+      "controls": [
+        "player",
+        "quiz",
+        "progress",
+        "certificate"
+      ],
+      "archetypes": [
+        "education",
+        "productivity"
+      ],
+      "pool": "education"
+    },
+    {
+      "id": "children-education",
+      "name": "Children's / gamified education",
+      "archetype": "education",
+      "opening": "content-led",
+      "layout": "play + rewards",
+      "tones": [
+        "children",
+        "playful",
+        "education",
+        "family"
+      ],
+      "fit": "play/continue and rewards above the fold",
+      "controls": [
+        "large targets",
+        "audio",
+        "mascot",
+        "parent gate"
+      ],
+      "archetypes": [
+        "education",
+        "content"
+      ],
+      "pool": "education"
+    },
+    {
+      "id": "events",
+      "name": "Events / conferences",
+      "archetype": "travel",
+      "opening": "content-led",
+      "layout": "hero + date/ticket",
+      "tones": [
+        "events",
+        "editorial",
+        "official",
+        "premium",
+        "booking"
+      ],
+      "fit": "date/place/ticket above decoration",
+      "controls": [
+        "timeline",
+        "favorites",
+        "map",
+        "QR"
+      ],
+      "archetypes": [
+        "travel",
+        "content"
+      ],
+      "pool": "travel"
+    },
+    {
+      "id": "personal-events",
+      "name": "Personal events / invitations",
+      "archetype": "travel",
+      "opening": "content-led",
+      "layout": "invitation + RSVP",
+      "tones": [
+        "events",
+        "personal",
+        "warm",
+        "editorial"
+      ],
+      "fit": "invitation and RSVP above the fold",
+      "controls": [
+        "RSVP",
+        "guest count",
+        "map",
+        "calendar"
+      ],
+      "archetypes": [
+        "travel"
+      ],
+      "pool": "travel"
+    },
+    {
+      "id": "portfolio",
+      "name": "Personal profile / portfolio / digital card",
+      "archetype": "luxury",
+      "opening": "content-led",
+      "layout": "identity + work",
+      "tones": [
+        "portfolio",
+        "personal",
+        "editorial",
+        "minimal"
+      ],
+      "fit": "identity and contact above the fold",
+      "controls": [
+        "project grid",
+        "case cards",
+        "contact",
+        "booking"
+      ],
+      "archetypes": [
+        "luxury"
+      ],
+      "pool": "luxury"
+    },
+    {
+      "id": "live-streaming",
+      "name": "Live streaming / creators",
+      "archetype": "media",
+      "opening": "content-led",
+      "layout": "live + discover",
+      "tones": [
+        "media",
+        "live",
+        "social",
+        "dark"
+      ],
+      "fit": "live/recent and following above the fold",
+      "controls": [
+        "player",
+        "chat",
+        "moderation",
+        "alerts"
+      ],
+      "archetypes": [
+        "media"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "casual-games",
+      "name": "Casual / puzzle games",
+      "archetype": "media",
+      "opening": "function-led",
+      "layout": "play/continue",
+      "tones": [
+        "game",
+        "playful",
+        "entertainment",
+        "family"
+      ],
+      "fit": "play/continue above the fold",
+      "controls": [
+        "large targets",
+        "hints",
+        "pause"
+      ],
+      "archetypes": [
+        "media"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "rpg",
+      "name": "RPG / fantasy / adventure",
+      "archetype": "media",
+      "opening": "content-led",
+      "layout": "continue + character",
+      "tones": [
+        "game",
+        "rpg",
+        "dark",
+        "entertainment"
+      ],
+      "fit": "continue and character above the fold",
+      "controls": [
+        "radial menu",
+        "inventory",
+        "skill tree",
+        "quests"
+      ],
+      "archetypes": [
+        "media"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy / simulation / building",
+      "archetype": "media",
+      "opening": "content-led",
+      "layout": "continue + scenarios",
+      "tones": [
+        "game",
+        "strategy",
+        "data",
+        "dark"
+      ],
+      "fit": "continue and build above the fold",
+      "controls": [
+        "map",
+        "build palette",
+        "resources",
+        "time"
+      ],
+      "archetypes": [
+        "media"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "sports",
+      "name": "Sports / teams / competitions",
+      "archetype": "media",
+      "opening": "content-led",
+      "layout": "live/next match",
+      "tones": [
+        "sports",
+        "live",
+        "data",
+        "dark"
+      ],
+      "fit": "live/next match and scores above the fold",
+      "controls": [
+        "timeline",
+        "stats",
+        "alerts"
+      ],
+      "archetypes": [
+        "media"
+      ],
+      "pool": "media"
+    },
+    {
+      "id": "tourism",
+      "name": "Tourism / local guide / discovery",
+      "archetype": "travel",
+      "opening": "map-led",
+      "layout": "map + destinations",
+      "tones": [
+        "travel",
+        "local",
+        "editorial",
+        "geo"
+      ],
+      "fit": "map/destinations and search above the fold",
+      "controls": [
+        "map/list",
+        "radius",
+        "route",
+        "place cards"
+      ],
+      "archetypes": [
+        "travel",
+        "commerce"
+      ],
+      "pool": "travel"
+    },
+    {
+      "id": "local-community",
+      "name": "Local community / geolocated classifieds",
+      "archetype": "social",
+      "opening": "map-led",
+      "layout": "nearby feed/map",
+      "tones": [
+        "local",
+        "community",
+        "geo",
+        "classifieds"
+      ],
+      "fit": "nearby feed/map and post above the fold",
+      "controls": [
+        "radius",
+        "location permission",
+        "report"
+      ],
+      "archetypes": [
+        "social",
+        "commerce"
+      ],
+      "pool": "commerce-classifieds"
+    },
+    {
+      "id": "smart-home",
+      "name": "Smart home / IoT / automation",
+      "archetype": "iot",
+      "opening": "dashboard",
+      "layout": "rooms + state",
+      "tones": [
+        "smart-home",
+        "iot",
+        "calm",
+        "data"
+      ],
+      "fit": "rooms and device state above the fold",
+      "controls": [
+        "tiles",
+        "dial",
+        "brightness",
+        "scenes",
+        "automation"
+      ],
+      "archetypes": [
+        "iot"
+      ],
+      "pool": "iot"
+    },
+    {
+      "id": "industrial-iot",
+      "name": "Industrial IoT / logistics / monitoring",
+      "archetype": "ops",
+      "opening": "dashboard",
+      "layout": "sites + alarms",
+      "tones": [
+        "industrial",
+        "logistics",
+        "data",
+        "operations",
+        "dark"
+      ],
+      "fit": "alarms and site status above the fold",
+      "controls": [
+        "dense charts",
+        "severity",
+        "drill-down"
+      ],
+      "archetypes": [
+        "ops",
+        "technical"
+      ],
+      "pool": "ops-industrial"
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive / vehicle mobility",
+      "archetype": "iot",
+      "opening": "dashboard",
+      "layout": "vehicle status + controls",
+      "tones": [
+        "automotive",
+        "mobility",
+        "data",
+        "utility",
+        "dark"
+      ],
+      "fit": "vehicle status and primary control above the fold",
+      "controls": [
+        "large targets",
+        "confirmation",
+        "offline"
+      ],
+      "archetypes": [
+        "iot",
+        "utility"
+      ],
+      "pool": "iot"
+    },
+    {
+      "id": "personal-finance",
+      "name": "Personal finance / budgeting",
+      "archetype": "finance",
+      "opening": "dashboard",
+      "layout": "balance + budget",
+      "tones": [
+        "finance",
+        "data",
+        "calm",
+        "utility"
+      ],
+      "fit": "balance and budget above the fold",
+      "controls": [
+        "exact amounts",
+        "categories",
+        "charts",
+        "import"
+      ],
+      "archetypes": [
+        "finance"
+      ],
+      "pool": "finance-personal"
+    },
+    {
+      "id": "recruiting",
+      "name": "Recruiting / career / jobs",
+      "archetype": "business",
+      "opening": "catalog",
+      "layout": "search + applications",
+      "tones": [
+        "business",
+        "comparison",
+        "local",
+        "accessible"
+      ],
+      "fit": "search and applications above the fold",
+      "controls": [
+        "filters",
+        "resume upload",
+        "status",
+        "salary/location"
+      ],
+      "archetypes": [
+        "business",
+        "commerce"
+      ],
+      "pool": "business"
+    },
+    {
+      "id": "research-surveys",
+      "name": "Research / surveys / data collection",
+      "archetype": "content",
+      "opening": "function-led",
+      "layout": "active study + tasks",
+      "tones": [
+        "research",
+        "survey",
+        "data",
+        "accessible"
+      ],
+      "fit": "active study and next task above the fold",
+      "controls": [
+        "one question per step",
+        "progress",
+        "save/resume",
+        "consent"
+      ],
+      "archetypes": [
+        "content",
+        "technical"
+      ],
+      "pool": "content-editorial"
+    },
+    {
+      "id": "security-emergency",
+      "name": "Security / emergency / alerts",
+      "archetype": "civic",
+      "opening": "function-led",
+      "layout": "current status + alert",
+      "tones": [
+        "emergency",
+        "security",
+        "alert",
+        "accessible",
+        "dark"
+      ],
+      "fit": "status and alert action above the fold",
+      "controls": [
+        "big targets",
+        "siren/location",
+        "offline/low power"
+      ],
+      "archetypes": [
+        "civic",
+        "ops"
+      ],
+      "pool": "civic"
+    },
+    {
+      "id": "personal-admin",
+      "name": "Personal admin / documents",
+      "archetype": "civic",
+      "opening": "dashboard",
+      "layout": "due items + documents",
+      "tones": [
+        "admin",
+        "documents",
+        "calm",
+        "utility"
+      ],
+      "fit": "due items and documents above the fold",
+      "controls": [
+        "upload",
+        "reminders",
+        "secure storage"
+      ],
+      "archetypes": [
+        "civic",
+        "productivity"
+      ],
+      "pool": "civic"
+    },
+    {
+      "id": "food-recipes",
+      "name": "Food / recipes / meal planning",
+      "archetype": "health",
+      "opening": "catalog",
+      "layout": "discover + plan",
+      "tones": [
+        "food",
+        "recipes",
+        "warm",
+        "local"
+      ],
+      "fit": "discover and plan above the fold",
+      "controls": [
+        "filters",
+        "servings",
+        "ingredients",
+        "list"
+      ],
+      "archetypes": [
+        "health",
+        "travel"
+      ],
+      "pool": "health"
+    },
+    {
+      "id": "volunteering",
+      "name": "Volunteering / donation / social impact",
+      "archetype": "civic",
+      "opening": "content-led",
+      "layout": "cause + impact",
+      "tones": [
+        "volunteering",
+        "impact",
+        "green",
+        "calm"
+      ],
+      "fit": "cause and action above the fold",
+      "controls": [
+        "amount presets",
+        "transparency",
+        "receipt"
+      ],
+      "archetypes": [
+        "civic",
+        "social"
+      ],
+      "pool": "civic"
+    },
+    {
+      "id": "offline-tool",
+      "name": "Offline tool / field utility",
+      "archetype": "ops",
+      "opening": "function-led",
+      "layout": "tool/local data ready",
+      "tones": [
+        "offline",
+        "field",
+        "utility",
+        "industrial"
+      ],
+      "fit": "tool/local data usable above the fold",
+      "controls": [
+        "large controls",
+        "local save",
+        "sync queue",
+        "offline state"
+      ],
+      "archetypes": [
+        "ops"
+      ],
+      "pool": "ops-industrial"
+    },
+    {
+      "id": "gas-depot",
+      "name": "Gas depot / delivery operations",
+      "archetype": "ops",
+      "archetypes": [
+        "ops"
+      ],
+      "pool": "ops-industrial",
+      "opening": "function-led",
+      "layout": "pipeline + focus panel",
+      "tones": [
+        "industrial",
+        "operations",
+        "delivery"
+      ],
+      "fit": "approved to dispatched to delivered to paid above the fold",
+      "controls": [
+        "stage tabs",
+        "status chips",
+        "route map",
+        "payment receipt"
+      ],
+      "aliases": [
+        "gas",
+        "depot",
+        "gas-depot"
+      ]
+    },
+    {
+      "id": "crypto-services",
+      "name": "Services marketplace with crypto payment",
+      "archetype": "finance",
+      "archetypes": [
+        "finance",
+        "commerce"
+      ],
+      "pool": "commerce-crypto",
+      "opening": "product-led",
+      "layout": "catalog + pay panel",
+      "tones": [
+        "crypto",
+        "marketplace",
+        "escrow"
+      ],
+      "fit": "service + crypto payment above the fold",
+      "controls": [
+        "service search",
+        "service cards",
+        "currency tabs",
+        "wallet connect",
+        "escrow pay"
+      ],
+      "aliases": [
+        "crypto",
+        "cripto",
+        "crypto-services"
+      ]
+    },
+    {
+      "id": "luxury-store",
+      "name": "Luxury women's store",
+      "archetype": "luxury",
+      "archetypes": [
+        "luxury",
+        "commerce"
+      ],
+      "pool": "luxury",
+      "opening": "product-led",
+      "layout": "product hero + categories",
+      "tones": [
+        "luxury",
+        "jewelry",
+        "fashion"
+      ],
+      "fit": "product, price and appointment above the fold",
+      "controls": [
+        "category rail",
+        "product macro",
+        "price",
+        "size",
+        "appointment"
+      ],
+      "aliases": [
+        "luxury",
+        "luxo",
+        "joias",
+        "moda"
+      ]
+    }
+  ]
+}

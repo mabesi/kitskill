@@ -1,0 +1,59 @@
+# Design recipe matrix
+
+Date: 2026-12-08
+Purpose: cover every category in the design references, not only the five test prompts.
+
+## Structure
+
+| File | Contents |
+|---|---|
+| `category-profiles.json` | 62 categories: opening, layout, tones, fit guard, controls, pool |
+| `visual-systems.json` | 62 complete systems: palette, type, elements, motif, density, avoid |
+| `recipe-pools.json` | 21 pools of 6 compatible systems each |
+| `design-sample.mjs` | Deterministic sampler: category + seed → one system |
+
+The **profile** ensures fit: model, first-screen contract, primary action, controls.
+The **system** provides identity: palette, typography, interface elements, motif,
+surface, density. Pools contain only systems that make sense for the category, so a
+classifieds page cannot sample a crypto-freelance palette.
+
+## Coverage
+
+- 62 categories × 6 compatible systems = **372 valid combinations**.
+- Every category has at least 6 systems; the lowest pool is 6.
+- Every system belongs to at least one pool; every pool ID resolves.
+- The five test prompts have explicit aliases:
+  `gas` → `gas-depot`, `crypto` → `crypto-services`, `luxury` → `luxury-store`,
+  `bank` → `banking`, `classifieds` → `classifieds`.
+
+## Sampling
+
+```sh
+node .kitskill/scripts/design-sample.mjs --category health-fitness --seed my-project --json
+```
+
+- Hash of seed + category picks the system; the same seed is reproducible.
+- `--exclude` / `--history` avoids repeating the last system in a project.
+- `--coverage` prints profiles, systems, minimum pool, and total combinations.
+- The skill uses one sample for a test and 2-3 for a real project; the fit guard
+  rejects a system that hides the primary function.
+
+## Examples outside the test set
+
+| Category | Pool | Example systems |
+|---|---|---|
+| Health / fitness | health | health-calm, clinical-trust, food-warm |
+| Formal education | education | course-catalog, learning-focus, education-playful |
+| Social network | social | social-feed, messaging-inbox, community-forum |
+| Video streaming | media | media-dark, game-arcade, sports-live |
+| Smart home | iot | smart-home-tiles, mobility-graphite, gas-control-room |
+| Public services | civic | civic-plain, admin-calm, emergency-alert |
+| Research / surveys | content-editorial | research-data, survey-step, class-newspaper |
+| Automotive | iot | mobility-graphite, smart-home-tiles, admin-calm |
+
+## Validation
+
+`tests/design-sample.test.mjs` checks coverage (≥6 per category, 372 combinations),
+alias resolution, deterministic seed, and exclusion behavior. The package installs the
+sampler and the three JSON references; the coverage command works from the installed
+project.

@@ -35,9 +35,9 @@ bin/kitskill.mjs
 lib/                 cli, install, manifest, doctor, fs-safe, paths, validate, tokens
 templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
-                     security-audit, scope-guard, render-check
+                     security-audit, scope-guard, render-check, design-sample
 templates/skills/    ks-design, ks-deliver, ks-secure, design references
-tests/               132 tests, Node built-in runner
+tests/               136 tests, Node built-in runner
 evals/               harness, security/review/plan/data/build/api/deliver fixtures, pin,
                      protocol
 docs/verification/   M1, security, review, test, plan, data, build, api, deliver,
@@ -47,8 +47,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 ## Verified
 
 - `npm test`: 124 passed.
-- `npm run test:coverage`: 89.55% line, 75.23% branch, 87.31% function.
-- `npm pack --dry-run`: 52 files, 64.1 kB, private.
+- `npm run test:coverage`: 88.99% line, 74.22% branch, 86.92% function.
+- `npm pack --dry-run`: 59 files, 84.1 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
