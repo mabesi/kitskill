@@ -19,6 +19,19 @@ if (existsSync(CUSTOM)) {
     entries.push({ id: entry.name, title: first, href: `${entry.name}/index.html`, home: entry.name.startsWith('home-') });
   }
 }
+const v21Dir = path.join(GALLERY, 'v21-home');
+if (existsSync(v21Dir)) {
+  for (const entry of await readdir(v21Dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const target = path.join(v21Dir, entry.name, 'index.html');
+    if (!existsSync(target)) continue;
+    const promptPath = path.join(CUSTOM, entry.name, 'prompt.md');
+    const first = existsSync(promptPath)
+      ? (await readFile(promptPath, 'utf8')).split('\n')[0].trim()
+      : entry.name;
+    entries.push({ id: entry.name, title: first, href: `v21-home/${entry.name}/index.html`, home: false, v21: true });
+  }
+}
 const casa = path.join(GALLERY, 'casa-serra', 'index.html');
 if (existsSync(casa)) entries.unshift({ id: 'casa-serra', title: 'Casa Serra — hotel boutique', href: 'casa-serra/index.html', home: false });
 
@@ -33,7 +46,8 @@ const render = (list) => list
   )
   .join('\n');
 const homes = entries.filter((entry) => entry.home);
-const prototypes = entries.filter((entry) => !entry.home);
+const v21 = entries.filter((entry) => entry.v21);
+const prototypes = entries.filter((entry) => !entry.home && !entry.v21);
 
 await writeFile(
   path.join(GALLERY, 'index.html'),
@@ -69,6 +83,10 @@ await writeFile(
     <h2>Homes v2.1 — avaliar agora</h2>
     <p class="muted">Uma tela por sistema, para ver o modelo e a função principal.</p>
     <div class="cards">${render(homes) || '<p class="muted">Nenhuma home encontrada.</p>'}</div>
+
+    <h2>Homes v2.1 — rodada anterior</h2>
+    <p class="muted">Homes sem o sampler de matriz, mantidas para comparação.</p>
+    <div class="cards">${render(v21) || '<p class="muted">Nenhuma home v2.1 encontrada.</p>'}</div>
 
     <h2>Protótipos v1 — rodada anterior</h2>
     <p class="muted">Páginas completas da versão anterior, mantidas para comparação.</p>
