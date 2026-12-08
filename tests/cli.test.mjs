@@ -27,7 +27,7 @@ test('init, doctor, and uninstall work through the CLI', async () => {
     const init = runCli(['init', '--target', root, '--runtime', 'opencode']);
     assert.equal(init.status, 0, init.stderr);
     assert.match(init.stdout, /kitskill installed/);
-    assert.match(init.stdout, /create: 37/);
+    assert.match(init.stdout, /create: 40/);
 
     const doctor = runCli(['doctor', '--target', root]);
     assert.equal(doctor.status, 0, doctor.stdout + doctor.stderr);

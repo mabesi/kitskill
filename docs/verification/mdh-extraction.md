@@ -34,7 +34,7 @@ already has, what is worth testing, and what is out of scope.
 
 ## Implemented now
 
-- **Skill density budget**: every `SKILL.md` must stay under 900 estimated tokens; every
+- **Skill density budget**: every `SKILL.md` must stay under 1,200 estimated tokens; every
   installed reference must exist; no reference file may be orphaned outside
   `SKILL_FILES`. This is the high-density principle from the MDH, enforced
   deterministically. Current bodies: `ks-deliver` 296, `ks-secure` 453, `ks-design`

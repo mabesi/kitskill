@@ -17,6 +17,32 @@ not a direction.
 - **Explicit build** (“crie”, “faça”, “entregue”, benchmark): state the assumptions and
   proceed; do not stall. Still write `DESIGN.md` first.
 
+## Diagnose
+
+Name the model before the visual: single-purpose tool, multi-function, dashboard,
+catalog/store, landing/marketing, portfolio, map-first, feed/inbox/player, or children.
+Name the primary function and one or two secondary functions. If unclear, ask in a real
+project; in a one-shot test, state the assumption.
+
+Choose the surface contract:
+
+- **message-led:** headline, explanation, CTA (event, campaign, institution);
+- **function-led:** the tool, simulator, form, or pipeline is the first screen;
+- **product-led:** search, catalog, product, price first (store, marketplace);
+- **content-led:** feed, editorial, or media first;
+- **map-led:** map + search + list first.
+
+The primary action must be visible above the fold. A head with title and copy is
+required only when the message is the product; otherwise use a short title and show the
+function.
+
+## Anti-default
+
+Avoid the agent default: purple/blue gradients, glassmorphism, card soup, a centered
+hero plus three cards, cream/serif as a reflex, rounded everything, emoji icons, and
+generic copy. Require one structural decision that differs from the category default,
+chosen from `layouts.md` or `controls.md`, and name it in `DESIGN.md`.
+
 ## Process
 
 1. **Minimal brief:** product, primary user/role, outcome, first screen, secondary

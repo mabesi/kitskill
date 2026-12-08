@@ -5,13 +5,19 @@
 Keep it short; include only the necessary sections.
 
 - Product: what it does, who uses it, primary task.
+- Model: opening model; primary and secondary functions.
+- Surface contract: message-led / function-led / product-led / content-led / map-led;
+  why the head is needed or not.
 - Mode: Persuade / Operate / Read / Experience.
-- Direction: 2–3 options considered; chosen; what it avoids; preserved identity.
+- Direction: 2–3 options considered; chosen; what it avoids; preserved identity;
+  layout composition and one structural difference from the category default.
+- Controls: chosen control per task and the alternative considered.
 - Tokens: bg, surface, text, muted, accent, danger, space, radius, shadow, font.
 - Components: purpose, states, constraints.
 - Platform: Web/Desktop/Mobile, breakpoints, keyboard, density, touch.
 - States: empty, loading, error, success, partial.
 - Accessibility: contrast, focus, label, keyboard, reduced motion.
+- Anti-default check: patterns avoided and the structural decision that remains.
 - Validation: static, functional, rendered, `UNVERIFIED`.
 
 ## Tokens

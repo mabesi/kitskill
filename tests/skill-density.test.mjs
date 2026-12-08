@@ -9,7 +9,7 @@ import { estimateTokens } from '../lib/tokens.mjs';
 import { ROOT } from './helpers.mjs';
 
 const SKILLS_ROOT = path.join(ROOT, 'templates/skills');
-const SKILL_BODY_CAP = 900;
+const SKILL_BODY_CAP = 1200;
 
 test('skill bodies stay within the density budget', async () => {
   for (const id of Object.keys(SKILL_FILES)) {

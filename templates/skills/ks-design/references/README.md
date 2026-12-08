@@ -8,6 +8,9 @@ English, operational subset.
 | File | Use |
 |---|---|
 | `app-models.md` | 8 opening models, defaults, navigation, category-to-opening map |
+| `surface-contract.md` | message-led / function-led / product-led / content-led / map-led, head rules |
+| `domain-checklists.md` | required elements and common misses per category |
+| `anti-defaults.md` | AI-default patterns, alternatives, relabel test |
 | `categories.md` | 59 product categories: default home, navigation, controls, risks |
 | `models.md` | 18 complete category recipes |
 | `project-types.md` | intents, opening archetypes, architecture scoring |
@@ -25,8 +28,9 @@ English, operational subset.
 
 ## Order
 
-1. Choose the opening model with `app-models.md`, then classify with `categories.md` and
-   `project-types.md`.
+1. Choose the opening model and surface contract with `app-models.md` and
+   `surface-contract.md`, then classify with `categories.md` and `project-types.md`.
+   Check required elements with `domain-checklists.md` and the anti-default floor.
 2. Choose a home/navigation/control recipe with `models.md`, `layouts.md`,
    `controls.md`.
 3. Adapt with `platforms.md`.
