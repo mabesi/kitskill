@@ -186,12 +186,15 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 ## Next task
 
-1. Run competitor packs on `release-security` for the cost gate.
-2. Test a held-out fixture where the baseline fails on a different mechanism; the
-   current held-out fixtures are ceilings.
-3. Keep `ks-secure` narrow: its measured claim is authorization review of
-   unadvertised exported handlers, not general security review.
-4. Do not ship a skill that fails the +20 pp / CI gate or regresses the ceiling.
+1. User reviews the v1 design galleries at `review-design-gallery/index.html`
+   (Casa Serra + the 5 custom prompts); export JSON per prompt.
+2. Adjust `ks-design` from that feedback. `ks-design` v2 is implemented but
+   **unmeasured**; do not claim it. The v1 galleries must not be rebuilt with v2.
+3. Next design rounds use a **single simple home per system** (element choice and
+   layout), not the full prototype. Only after the home is approved, run the full set.
+4. Keep `ks-secure` narrow: authorization review of unadvertised exported handlers,
+   not general security review.
+5. Do not ship a skill that fails the +20 pp / CI gate or regresses the ceiling.
 
 ## Commands
 
