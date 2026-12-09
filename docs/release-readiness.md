@@ -63,7 +63,7 @@ Limits:
 
 ## Verification
 
-- `npm test`: 137 tests, 0 failed.
+- `npm test`: 137 tests, 0 failed on Node 22.13.1 and 24.23.0.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
 - `npm pack --dry-run`: 60 files, 87.2 kB, private.
 - Packed tarball installed in a clean consumer project: `init` created 35 files,
@@ -73,16 +73,23 @@ Limits:
 - `node bin/kitskill.mjs init --target <tmp> --runtime opencode` then
   `doctor`: `verdict: PASS`, 35 created files plus the `AGENTS.md` block.
 - `node templates/scripts/security-audit.mjs .`: 0 candidates.
+- M4 facilitator dry run from a packed tarball: `init` 45 files, `doctor` PASS,
+  `update` 41 unchanged / 4 preserved, `uninstall` 45 removed.
 - No telemetry, no runtime network calls, no secrets.
 
 ## Blockers before any public release
 
 - [ ] Explicit publish approval.
 - [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 124/124 each).
-- [ ] CI matrix on GitHub (runs on push; not executed here).
-- [ ] Pilot with one participant (M4).
+- [ ] CI matrix on GitHub (runs on push; not executed here). Locally reproduced on
+  `v22.13.1` and `v24.23.0`: 137/137 tests each, package 60 files / 87.2 kB, scaffold
+  check pass.
+- [ ] Pilot with one participant (M4). Protocol ready at `docs/pilot/M4.md`; the
+  facilitator dry run passed init (45 files), doctor (PASS), update (41 unchanged, 4
+  preserved), and uninstall (45 removed). Awaiting a participant.
 - [ ] A second discriminating fixture for any skill that would carry a public claim.
-- [ ] Review the packaged design references for license/provenance before install.
+- [x] Review the packaged design references for license/provenance before install
+  (`docs/verification/design-license-review.md`, 2026-12-09).
 - [x] Keep the unmeasured design references in the tarball (decided 2026-12-07);
   they are installed with `ks-design`, which has no measured advantage and no claim.
 
