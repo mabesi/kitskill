@@ -71,17 +71,18 @@ async function shot(dir, out, size) {
 }
 
 const desktopOnly = process.env.GALLERY_DESKTOP_ONLY === '1';
+const mobileOnly = process.env.GALLERY_MOBILE_ONLY === '1';
 const rendered = [];
 for (const option of order) {
   const desktop = path.join(OUT, 'images', `${option.label}-desktop.png`);
   const mobile = path.join(OUT, 'images', `${option.label}-mobile.png`);
   try {
     await readFile(path.join(option.dir, 'index.html'));
-    await shot(option.dir, desktop, '1280,900');
+    if (!mobileOnly) await shot(option.dir, desktop, '1280,900');
     if (!desktopOnly) await shot(option.dir, mobile, '390,844');
     rendered.push({
       ...option,
-      desktop: `images/${option.label}-desktop.png`,
+      desktop: mobileOnly ? null : `images/${option.label}-desktop.png`,
       mobile: desktopOnly ? null : `images/${option.label}-mobile.png`,
     });
   } catch (error) {
@@ -165,6 +166,7 @@ p { margin: 0 0 12px; max-width: 78ch; }
 .shots button { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: zoom-in; overflow: hidden; }
 .shots img { display: block; width: 100%; height: auto; }
 .shots.single { grid-template-columns: 1fr; }
+.shots.single .mobile { max-width: 320px; width: 100%; justify-self: center; }
 .shots .mobile img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
 .missing { padding: 16px; border: 1px dashed var(--warn); color: var(--warn); border-radius: 10px; }
 fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0 0; padding: 12px 14px; }
@@ -221,8 +223,9 @@ for (const option of data.options) {
   card.className = 'card';
   card.innerHTML = \`
     <div><span class="label">\${option.label}</span><h3>Opção \${option.label}</h3></div>
-    <div class="shots \${option.mobile ? '' : 'single'}">
-      \${option.desktop ? \`<button type="button" data-full="\${option.desktop}" aria-label="Ampliar desktop da opção \${option.label}"><img src="\${option.desktop}" alt="Página da opção \${option.label} em desktop"></button>\` : \`<div class="missing">Sem screenshot desktop</div>\`}
+    <div class="shots \${(option.desktop ? 1 : 0) + (option.mobile ? 1 : 0) === 1 ? 'single' : ''}">
+      \${option.missing ? '<div class="missing">Sem página gerada no prazo</div>' : ''}
+      \${option.desktop ? \`<button type="button" data-full="\${option.desktop}" aria-label="Ampliar desktop da opção \${option.label}"><img src="\${option.desktop}" alt="Página da opção \${option.label} em desktop"></button>\` : ''}
       \${option.mobile ? \`<button type="button" class="mobile" data-full="\${option.mobile}" aria-label="Ampliar mobile da opção \${option.label}"><img src="\${option.mobile}" alt="Página da opção \${option.label} em mobile"></button>\` : ''}
     </div>
     <fieldset>

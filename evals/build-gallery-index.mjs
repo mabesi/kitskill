@@ -16,7 +16,7 @@ if (existsSync(CUSTOM)) {
     const target = path.join(GALLERY, entry.name, 'index.html');
     if (!existsSync(target)) continue;
     const first = (await readFile(promptPath, 'utf8')).split('\n')[0].trim();
-    entries.push({ id: entry.name, title: first, href: `${entry.name}/index.html`, home: entry.name.startsWith('home-') && !entry.name.startsWith('home-web-'), web: entry.name.startsWith('home-web-') });
+    entries.push({ id: entry.name, title: first, href: `${entry.name}/index.html`, home: entry.name.startsWith('home-') && !entry.name.startsWith('home-web-') && !entry.name.startsWith('mobile-'), web: entry.name.startsWith('home-web-'), mobile: entry.name.startsWith('mobile-') });
   }
 }
 const v21Dir = path.join(GALLERY, 'v21-home');
@@ -45,10 +45,11 @@ const render = (list) => list
     </a>`,
   )
   .join('\n');
+const mobile = entries.filter((entry) => entry.mobile);
 const web = entries.filter((entry) => entry.web);
 const homes = entries.filter((entry) => entry.home);
 const v21 = entries.filter((entry) => entry.v21);
-const prototypes = entries.filter((entry) => !entry.home && !entry.v21 && !entry.web);
+const prototypes = entries.filter((entry) => !entry.home && !entry.v21 && !entry.web && !entry.mobile);
 
 await writeFile(
   path.join(GALLERY, 'index.html'),
@@ -81,6 +82,10 @@ await writeFile(
     <h1>Revisão de design — galerias</h1>
     <p>Cada galeria compara quatro páginas construídas a partir do mesmo prompt, sem rótulo de pacote e em ordem aleatória.</p>
     <p class="muted">Abra um prompt, dê notas de 1 a 5 para adequação, diferenciação, agradabilidade e exclusividade, ranqueie e exporte o JSON. Ao final, use “Revelar pacotes”.</p>
+    <h2>Teste mobile — OCR scanner</h2>
+    <p class="muted">Uma tela mobile 390×844; o kit usa o pool de scanner.</p>
+    <div class="cards">${render(mobile) || '<p class="muted">Nenhum teste mobile encontrado.</p>'}</div>
+
     <h2>Homes v2.3 (web) — avaliar agora</h2>
     <p class="muted">Gás, banco e luxo, uma tela desktop, com o sampler e o gate semântico.</p>
     <div class="cards">${render(web) || '<p class="muted">Nenhuma home v2.3 encontrada.</p>'}</div>

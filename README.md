@@ -91,7 +91,7 @@ Project memory files are created once and never overwritten by `update`.
 .kitskill/scripts/render-check.mjs
 .kitskill/scripts/design-sample.mjs
 .agents/skills/ks-design/SKILL.md
-.agents/skills/ks-design/references/ (22 lazy reference files)
+.agents/skills/ks-design/references/ (23 lazy reference files)
 .agents/skills/ks-deliver/SKILL.md
 .agents/skills/ks-deliver/references/handoff-checklist.md
 .agents/skills/ks-secure/SKILL.md

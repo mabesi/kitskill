@@ -3189,6 +3189,117 @@
         "trading",
         "crypto"
       ]
+    },
+    {
+      "id": "bank-contract",
+      "archetypes": [
+        "finance"
+      ],
+      "tones": [
+        "bank",
+        "loans",
+        "finance",
+        "institutional",
+        "payroll"
+      ],
+      "palette": {
+        "name": "ink and copper",
+        "bg": "#111820",
+        "surface": "#1B242D",
+        "text": "#F4EBDD",
+        "muted": "#B7A48C",
+        "accent": "#C47A45",
+        "danger": "#C0392B"
+      },
+      "type": {
+        "display": "high contrast serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "contract sheet",
+        "stamped monthly payment",
+        "company seal",
+        "branch index",
+        "installment timeline"
+      ],
+      "motif": "contract rule / copper seal",
+      "density": "airy",
+      "fit": "simulator as a contract sheet and monthly payment above the fold",
+      "avoid": [
+        "cream/green split form",
+        "dashboard cards",
+        "generic blue"
+      ],
+      "cues": [
+        "loan",
+        "contract",
+        "payroll",
+        "branch",
+        "company"
+      ],
+      "not_for": [
+        "crypto",
+        "game",
+        "media"
+      ]
+    },
+    {
+      "id": "scanner-camera",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "utility",
+        "mobile",
+        "document"
+      ],
+      "palette": {
+        "name": "viewfinder",
+        "bg": "#0C0F12",
+        "surface": "#151A1F",
+        "text": "#F5F7FA",
+        "muted": "#98A6B5",
+        "accent": "#38D6FF",
+        "danger": "#FF5C5C"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "camera viewfinder",
+        "capture button",
+        "crop corners",
+        "OCR text panel",
+        "export",
+        "page count"
+      ],
+      "motif": "viewfinder frame / scan line",
+      "density": "comfortable",
+      "fit": "capture action and camera view above the fold",
+      "avoid": [
+        "landing page",
+        "marketing hero",
+        "card grid"
+      ],
+      "cues": [
+        "camera",
+        "scan",
+        "document",
+        "OCR",
+        "crop",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
     }
   ]
 }

@@ -34,7 +34,7 @@
       "class-compact"
     ],
     "finance-bank": [
-      "bank-simulator",
+      "bank-contract",
       "bank-fintech",
       "bank-local",
       "bank-credit-union",
@@ -168,6 +168,14 @@
       "crypto-freelance",
       "crypto-wallet",
       "crypto-exchange"
+    ],
+    "scanner": [
+      "scanner-camera",
+      "utility-plain",
+      "offline-field",
+      "class-compact",
+      "productivity-calm",
+      "admin-calm"
     ]
   }
 }

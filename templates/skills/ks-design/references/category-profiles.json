@@ -451,7 +451,7 @@
         "compact",
         "offline"
       ],
-      "fit": "capture action above the fold",
+      "fit": "camera/capture action above the fold",
       "controls": [
         "camera",
         "crop",
@@ -462,7 +462,13 @@
         "utility",
         "ops"
       ],
-      "pool": "utility"
+      "pool": "scanner",
+      "aliases": [
+        "scanner",
+        "ocr",
+        "digitalizador",
+        "documento"
+      ]
     },
     {
       "id": "editor",
@@ -1568,20 +1574,20 @@
       ],
       "pool": "finance-bank",
       "opening": "function-led",
-      "layout": "simulator hero + branch/company",
+      "layout": "contract sheet + branch index",
       "tones": [
         "bank",
         "loans",
         "finance",
         "local"
       ],
-      "fit": "simulator and monthly payment above the fold",
+      "fit": "simulator as a contract sheet and monthly payment above the fold",
       "controls": [
-        "amount",
-        "term",
-        "monthly payment",
-        "rate",
-        "company/branch",
+        "contract sheet",
+        "stamped monthly payment",
+        "company seal",
+        "branch index",
+        "installment timeline",
         "consultant CTA"
       ],
       "aliases": [

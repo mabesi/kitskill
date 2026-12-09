@@ -8,7 +8,7 @@ Purpose: cover every category in the design references, not only the five test p
 | File | Contents |
 |---|---|
 | `category-profiles.json` | 63 categories: opening, layout, tones, fit guard, controls, pool |
-| `visual-systems.json` | 68 complete systems: palette, type, elements, motif, density, cues, not_for |
+| `visual-systems.json` | 70 complete systems: palette, type, elements, motif, density, cues, not_for |
 | `recipe-pools.json` | 21 pools of 6 compatible systems each |
 | `design-sample.mjs` | Deterministic sampler: category + seed → one system |
 
