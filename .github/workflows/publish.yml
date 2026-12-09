@@ -39,4 +39,6 @@ jobs:
           "
 
       - name: Publish
-        run: npm publish --access public
+        run: |
+          TAG=$(node -p "require('./package.json').version.includes('-') ? 'next' : 'latest'")
+          npm publish --access public --tag "$TAG"

@@ -1,7 +1,6 @@
 {
   "name": "kitskill",
   "version": "0.3.0-alpha.0",
-  "private": true,
   "description": "A single, lean skill package for solo developers and small teams. Rebuild in progress.",
   "author": "Plinio Mabesi",
   "license": "MIT",
