@@ -10,23 +10,26 @@ Use this file when opening a new session without the previous context.
 - Review, plan, test, build, API, and data rules were measured and merged into the
   core router; their separate skills were removed. The latest commits record the
   ceilings and the merge decisions.
-- Portfolio: core + `ks-secure` and `ks-deliver` candidates. There is no separate skill
-  for plan, review, test, build, API, data, or design.
+- Portfolio: core + `ks-secure` and `ks-deliver` measured candidates + `ks-design`
+  installed by owner decision (no measured advantage claim). Plan, review, test, build,
+  API, and data rules stay merged into the core.
 - Private release readiness and blockers: `docs/release-readiness.md`.
 - Working tree: clean at the last check.
-- `main` is ahead of `origin/main` by the rebuild commits. No push was made.
-- Local Node: `v26.13.0`. CI matrix targets Node 22 and 24; that matrix was not
-  executed locally.
+- `main` is pushed to `origin/main`. CI run 48218657990 is green on Node 22 and 24
+  (https://github.com/mabesi/kitskill/actions/runs/48218657990); the same matrix passes
+  locally on `v22.13.1` and `v24.23.0`.
+- Local Node: `v26.13.0`.
 - Package: `kitskill@0.3.0-alpha.0`, private, no dependencies, no publish.
 - Skill: `ks-secure` is a **narrow measured candidate**, not a public general
   capability claim. No release has been published.
 - The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
 - `specs/` is local and gitignored; `specs/SHA256SUMS` now records 39 files.
-- Design references expanded from `app-design-options_NEW.md` into 18 local files
-  and packaged as English operational references under
-  `templates/skills/ks-design/references/`; `ks-design` is not shipped yet. Decision:
-  the references stay in the tarball without a measurement, are not installed, and
-  carry no claim.
+- Design references expanded from `app-design-options_NEW.md` and packaged as English
+  operational references under `templates/skills/ks-design/references/`. `ks-design` is
+  installed by owner decision, carries no measured advantage claim, and the references
+  are in the tarball. License review: `docs/verification/design-license-review.md`.
+- Design review: gas, classifieds, marketplace, luxury, bank (after refactor), and the
+  mobile OCR scanner are approved; see `docs/verification/design-matrix.md`.
 
 ## What exists
 
