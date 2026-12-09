@@ -3300,6 +3300,341 @@
         "luxury",
         "crypto"
       ]
+    },
+    {
+      "id": "scanner-studio",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "document",
+        "ocr",
+        "utility"
+      ],
+      "palette": {
+        "name": "document studio",
+        "bg": "#F4EFE6",
+        "surface": "#FFFDF8",
+        "text": "#1F1B16",
+        "muted": "#6D6358",
+        "accent": "#B83A2D",
+        "danger": "#8E1B1B"
+      },
+      "type": {
+        "display": "editorial serif",
+        "body": "humanist sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "desk scan",
+        "crop marks",
+        "OCR typeset",
+        "page tab",
+        "export"
+      ],
+      "motif": "paper edge / red scan line",
+      "density": "airy",
+      "fit": "capture action and document above the fold",
+      "avoid": [
+        "dark viewfinder",
+        "neon",
+        "card grid"
+      ],
+      "cues": [
+        "camera",
+        "scan",
+        "document",
+        "OCR",
+        "crop",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
+    },
+    {
+      "id": "scanner-mono",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "document",
+        "ocr",
+        "utility"
+      ],
+      "palette": {
+        "name": "mono scan",
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F4",
+        "text": "#111111",
+        "muted": "#666666",
+        "accent": "#D7263D",
+        "danger": "#B00020"
+      },
+      "type": {
+        "display": "grotesk",
+        "body": "neutral sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "full-bleed document",
+        "scan line",
+        "OCR column",
+        "capture",
+        "export"
+      ],
+      "motif": "scan line / crop corner",
+      "density": "compact",
+      "fit": "capture action and document above the fold",
+      "avoid": [
+        "camera chrome",
+        "gradient",
+        "card soup"
+      ],
+      "cues": [
+        "camera",
+        "scan",
+        "document",
+        "OCR",
+        "crop",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
+    },
+    {
+      "id": "scanner-field",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "document",
+        "ocr",
+        "utility"
+      ],
+      "palette": {
+        "name": "field scanner",
+        "bg": "#111111",
+        "surface": "#1D1D1D",
+        "text": "#FFFFFF",
+        "muted": "#C9C9C9",
+        "accent": "#FFD400",
+        "danger": "#E53935"
+      },
+      "type": {
+        "display": "bold sans",
+        "body": "bold sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "rugged capture",
+        "batch queue",
+        "flash",
+        "sync",
+        "export"
+      ],
+      "motif": "hazard band / viewfinder",
+      "density": "dense",
+      "fit": "capture action and document above the fold",
+      "avoid": [
+        "paper studio",
+        "serif",
+        "neon"
+      ],
+      "cues": [
+        "camera",
+        "scan",
+        "document",
+        "OCR",
+        "batch",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
+    },
+    {
+      "id": "scanner-blueprint",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "document",
+        "ocr",
+        "utility"
+      ],
+      "palette": {
+        "name": "blueprint scan",
+        "bg": "#0A1930",
+        "surface": "#102542",
+        "text": "#E6F2FF",
+        "muted": "#8FA9C9",
+        "accent": "#38D6FF",
+        "danger": "#FF5C5C"
+      },
+      "type": {
+        "display": "technical sans",
+        "body": "mono",
+        "numeric": "mono"
+      },
+      "elements": [
+        "grid viewfinder",
+        "corner coordinates",
+        "OCR overlay",
+        "capture",
+        "export"
+      ],
+      "motif": "blueprint grid / corner marks",
+      "density": "dense",
+      "fit": "capture action and document above the fold",
+      "avoid": [
+        "paper studio",
+        "serif",
+        "pastel"
+      ],
+      "cues": [
+        "camera",
+        "scan",
+        "document",
+        "OCR",
+        "crop",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
+    },
+    {
+      "id": "scanner-batch",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "document",
+        "ocr",
+        "utility"
+      ],
+      "palette": {
+        "name": "batch documents",
+        "bg": "#F7F4EE",
+        "surface": "#FFFFFF",
+        "text": "#1C1B19",
+        "muted": "#6A665E",
+        "accent": "#1D4ED8",
+        "danger": "#B91C1C"
+      },
+      "type": {
+        "display": "clean sans",
+        "body": "neutral sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "page thumbnails",
+        "reorder",
+        "multi-page",
+        "OCR status",
+        "export all"
+      ],
+      "motif": "stacked paper / page edge",
+      "density": "comfortable",
+      "fit": "capture action and document above the fold",
+      "avoid": [
+        "camera chrome",
+        "neon",
+        "hero"
+      ],
+      "cues": [
+        "scan",
+        "document",
+        "OCR",
+        "batch",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
+    },
+    {
+      "id": "scanner-review",
+      "archetypes": [
+        "utility",
+        "technical"
+      ],
+      "tones": [
+        "scanner",
+        "camera",
+        "document",
+        "ocr",
+        "review"
+      ],
+      "palette": {
+        "name": "review daylight",
+        "bg": "#F5F7F4",
+        "surface": "#FFFFFF",
+        "text": "#17231D",
+        "muted": "#5F7267",
+        "accent": "#0E8074",
+        "danger": "#B3402E"
+      },
+      "type": {
+        "display": "humanist sans",
+        "body": "humanist sans",
+        "numeric": "mono"
+      },
+      "elements": [
+        "camera frame",
+        "crop handles",
+        "OCR text",
+        "page count",
+        "export"
+      ],
+      "motif": "crop frame / scan line",
+      "density": "comfortable",
+      "fit": "camera, crop, and OCR text above the fold",
+      "avoid": [
+        "document list only",
+        "hero",
+        "neon"
+      ],
+      "cues": [
+        "camera",
+        "scan",
+        "document",
+        "OCR",
+        "crop",
+        "export"
+      ],
+      "not_for": [
+        "bank",
+        "luxury",
+        "crypto"
+      ]
     }
   ]
 }

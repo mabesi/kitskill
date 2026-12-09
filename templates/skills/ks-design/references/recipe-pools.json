@@ -170,12 +170,12 @@
       "crypto-exchange"
     ],
     "scanner": [
-      "scanner-camera",
-      "utility-plain",
-      "offline-field",
-      "class-compact",
-      "productivity-calm",
-      "admin-calm"
+      "scanner-studio",
+      "scanner-mono",
+      "scanner-field",
+      "scanner-blueprint",
+      "scanner-review",
+      "scanner-camera"
     ]
   }
 }

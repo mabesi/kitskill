@@ -8,7 +8,7 @@ test('design sample coverage has at least six systems per category', () => {
   assert.equal(result.status, 0, result.stderr);
   const coverage = JSON.parse(result.stdout);
   assert.equal(coverage.profiles, 63);
-  assert.equal(coverage.systems, 70);
+  assert.equal(coverage.systems, 76);
   assert.ok(coverage.min >= 6, `min ${coverage.min}`);
   assert.ok(coverage.combinations >= 378, `combinations ${coverage.combinations}`);
 });
