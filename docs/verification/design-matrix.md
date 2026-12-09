@@ -75,7 +75,8 @@ differentiated without a further system change. It is not a benchmark claim.
   ivory contract sheet, proposal number, union seal, branches, and stamped payment.
 - Kit: 9/9 checks in 10 min, desktop-only.
 - Preview: `review-design-gallery/preview-bank-contract/index.html`.
-- Human review pending.
+- Refactor: 6/6 checks in 3.7 min; the headline tic was removed and the ink/copper
+  contract identity was kept. Human review: approved.
 
 ## Validation
 

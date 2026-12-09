@@ -37,7 +37,7 @@ templates/core/      router, state, project memory, ADR, lessons
 templates/scripts/   shrink-output, review-packet, verify, ui-audit,
                      security-audit, scope-guard, render-check, design-sample
 templates/skills/    ks-design, ks-deliver, ks-secure, design references
-tests/               136 tests, Node built-in runner
+tests/               137 tests, Node built-in runner
 evals/               harness, security/review/plan/data/build/api/deliver fixtures, pin,
                      protocol
 docs/verification/   M1, security, review, test, plan, data, build, api, deliver,
@@ -48,7 +48,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 - `npm test`: 124 passed.
 - `npm run test:coverage`: 89.00% line, 74.16% branch, 87.04% function.
-- `npm pack --dry-run`: 60 files, 86.6 kB, private.
+- `npm pack --dry-run`: 60 files, 87.0 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -186,7 +186,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 ## Next task
 
-1. Review the `bank-contract` bank home; it passed 9/9 in 10 min and is in the v2.3 gallery.
+1. Bank refactor approved: the headline tic was removed and the ink/copper contract
+   identity kept (6/6 in 3.7 min).
 2. `scanner-blueprint` stays in the scanner pool; the OCR mobile case was approved.
 3. Luxury is 1st but still conventional; optional next target.
 4. The following list is the older release backlog.
