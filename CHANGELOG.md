@@ -5,27 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0-alpha.0] - 2026-12-09
 
-> Rebuild note: the entries below describe the archived implementation and its
-> measurements. They are historical evidence, not claims for the rebuilt package.
-> The rebuild is `0.3.0-alpha.0`; it is private and has no public skill claim.
+> Published under the `next` tag. `latest` remains `0.2.2`. The narrow claims below are
+> unchanged; the design skill has no measured visual-quality claim.
 
 ### Rebuild
 
 - Core: hash-aware installer, always-on router, project memory, `doctor`,
-  `update`, `uninstall`, and six deterministic scripts, with 124 tests.
+  `update`, `uninstall`, and eight deterministic scripts, with 137 tests.
 - `ks-secure`: narrow measured candidate for unadvertised authorization and
   state-change/NoSQL defects; it does not claim general security review.
 - `ks-deliver`: narrow measured candidate for a complete, executable handoff when the
   prompt does not list the sections; it does not claim general documentation quality.
   A second fixture (incident runbook) did not reproduce the gain, so the claim stays
-  one fixture and private.
+  one fixture; there is no general documentation claim.
 - Plan, review, test, build, API, and data guidance were measured and merged into
   the core; no separate skill ships for them.
 - Design references are packaged and `ks-design` is installed by owner decision; it
-  has no measured advantage and no visual-quality claim.
-- Private release readiness and blockers: `docs/release-readiness.md`.
+  has no measured advantage and no visual-quality claim. License review:
+  `docs/verification/design-license-review.md`.
+- Release readiness and remaining blockers: `docs/release-readiness.md`.
 
 ### Verification
 
@@ -56,7 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   evaluation artifacts were removed; the old tree is preserved in the local branch
   `archive/pre-rebuild-2026-12-06`.
 - New specification and references live in `specs/` (local reference material).
-- `package.json` is private in this rebuild tree; published npm remains `0.2.2`.
+- `package.json` is publishable; `0.3.0-alpha.0` is published under `next`, and
+  `latest` remains `0.2.2`.
 - Graphify/graph client removed; no measured gain.
 
 ## [0.2.2] - 2026-12-05

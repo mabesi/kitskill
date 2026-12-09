@@ -19,9 +19,10 @@ Use this file when opening a new session without the previous context.
   (https://github.com/mabesi/kitskill/actions/runs/48218657990); the same matrix passes
   locally on `v22.13.1` and `v24.23.0`.
 - Local Node: `v26.13.0`.
-- Package: `kitskill@0.3.0-alpha.0`, private, no dependencies, no publish.
+- Package: `kitskill@0.3.0-alpha.0`, published under `next` on 2026-12-09; `latest`
+  remains `0.2.2`. No dependencies.
 - Skill: `ks-secure` is a **narrow measured candidate**, not a public general
-  capability claim. No release has been published.
+  capability claim.
 - The old tree is preserved on `archive/pre-rebuild-2026-12-06`.
 - `specs/` is local and gitignored; `specs/SHA256SUMS` now records 39 files.
 - Design references expanded from `app-design-options_NEW.md` and packaged as English
@@ -52,7 +53,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 - `npm test`: 137 passed on Node 22.13.1 and 24.23.0.
 - `npm run test:coverage`: 86.45% line, 73.68% branch, 78.37% function (Node 24/26);
   89.68% line on Node 22.
-- `npm pack --dry-run`: 60 files, 87.2 kB, private.
+- `npm pack --dry-run`: 60 files, 87.5 kB.
 - Smoke `init` + `doctor`: PASS; router 883 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -225,7 +226,8 @@ node evals/run.mjs compare release-security --records evals/records/claim-15.jso
 ## Cautions
 
 - Do not delete `archive/pre-rebuild-2026-12-06`.
-- Do not publish the private package or push without explicit approval.
+- Publishing and pushing require explicit approval at the time. `0.3.0-alpha.0` was
+  published under `next` on 2026-12-09; `latest` remains `0.2.2`.
 - Do not cite historical quality numbers as rebuild claims.
 - Do not reintroduce a graph client without a measured gain.
 - Do not reintroduce a skill without a fixture where pure DeepSeek fails.

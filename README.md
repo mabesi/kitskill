@@ -2,8 +2,8 @@
 
 Status: **core implemented; `ks-secure` and `ks-deliver` are narrow measured
 candidates; `ks-design` is installed by owner decision with no measured advantage.**
-The package is private and is not published from this tree. No skill is shipped as a
-public general capability claim.
+`0.3.0-alpha.0` is published under the `next` tag; `latest` remains `0.2.2`. No skill
+is shipped as a public general capability claim.
 
 ## Source of truth
 
@@ -295,8 +295,9 @@ Full records: `docs/verification/build-evidence.md`,
 
 ## Current release state
 
-- Published npm version: `kitskill@0.2.2` (unchanged).
-- This tree is a rebuild; do not publish it.
+- Published npm version: `kitskill@0.3.0-alpha.0` under `next`; `latest` is `0.2.2`.
+- Tag `v0.3.0-alpha.0`; the publish workflow uses trusted publishing and sends
+  prereleases to `next`.
 - CI is green on Node 22 and 24 (run 48218657990); the local matrix also passes.
 - Private release readiness and blockers: `docs/release-readiness.md`.
 - No telemetry, no runtime network calls, no secrets.

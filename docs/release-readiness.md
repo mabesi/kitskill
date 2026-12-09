@@ -1,11 +1,9 @@
 # Private release readiness
 
-Date: 2026-12-07
-Version in tree: `kitskill@0.3.0-alpha.0` (`private: true`)
-Published npm version: `kitskill@0.2.2` (unchanged)
-
-This document is a readiness check, not an approval to publish. Pushing, tagging, or
-publishing requires explicit approval at the time.
+Date: 2026-12-09
+Version in tree: `kitskill@0.3.0-alpha.0`
+Published npm version: `kitskill@0.3.0-alpha.0` under `next`; `latest` remains `0.2.2`
+(approved and published on 2026-12-09).
 
 ## Portfolio
 
@@ -65,7 +63,7 @@ Limits:
 
 - `npm test`: 137 tests, 0 failed on Node 22.13.1 and 24.23.0.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 60 files, 87.2 kB, private.
+- `npm pack --dry-run`: 60 files, 87.5 kB.
 - Packed tarball installed in a clean consumer project: `init` created 35 files,
   `doctor` returned PASS, `update` kept 31 unchanged and preserved 4 project files,
   `uninstall` removed 35. The tarball contains no `specs/`, `evals/`, `examples/`, or
@@ -79,12 +77,12 @@ Limits:
 
 ## Blockers before any public release
 
-- [ ] Explicit publish approval.
+- [x] Explicit publish approval (2026-12-09; published under `next`).
 - [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 137/137 each).
 - [x] CI matrix on GitHub: run 48218657990 on `9d9579a`, `test (22)` and `test (24)`
   both success (https://github.com/mabesi/kitskill/actions/runs/48218657990).
   Locally reproduced on `v22.13.1` and `v24.23.0`: 137/137 tests each, package 60 files
-  / 87.2 kB, scaffold check pass.
+  / 87.5 kB, scaffold check pass.
 - [ ] Pilot with one participant (M4). Protocol ready at `docs/pilot/M4.md`; the
   facilitator dry run passed init (45 files), doctor (PASS), update (41 unchanged, 4
   preserved), and uninstall (45 removed). Deferred by the owner on 2026-12-09; no
