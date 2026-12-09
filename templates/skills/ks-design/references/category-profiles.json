@@ -1594,7 +1594,8 @@
         "bank",
         "correspondent",
         "loan"
-      ]
+      ],
+      "preferred": "bank-contract"
     }
   ]
 }

@@ -48,7 +48,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 - `npm test`: 124 passed.
 - `npm run test:coverage`: 89.00% line, 74.16% branch, 87.04% function.
-- `npm pack --dry-run`: 60 files, 86.5 kB, private.
+- `npm pack --dry-run`: 60 files, 86.6 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -186,9 +186,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 ## Next task
 
-1. Test the `bank-contract` system on the web-only bank home; the bank was still
-   generic in the previous review.
-2. Keep `scanner-blueprint` in the scanner pool; the OCR mobile case was approved.
+1. Review the `bank-contract` bank home; it passed 9/9 in 10 min and is in the v2.3 gallery.
+2. `scanner-blueprint` stays in the scanner pool; the OCR mobile case was approved.
 3. Luxury is 1st but still conventional; optional next target.
 4. The following list is the older release backlog.
 

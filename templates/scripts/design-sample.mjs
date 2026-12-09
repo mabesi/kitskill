@@ -26,6 +26,7 @@ if (has('help') || args.length === 0) {
   process.stdout.write(
     'Usage: design-sample.mjs --category <id> [--seed value] [--exclude id,id] [--history file] [--json]\n' +
       '       design-sample.mjs --coverage | --list\n' +
+      '       add --random to ignore the profile preferred system\n' +
       'Picks one complete visual system compatible with the category profile. No network.\n',
   );
   process.exit(0);
@@ -98,6 +99,7 @@ if (!profile) {
 }
 
 const seed = option('seed', `${profile.id}:${new Date().toISOString().slice(0, 10)}`);
+const randomOnly = has('random');
 const historyPath = option('history');
 let excluded = (option('exclude', '') ?? '')
   .split(',')
@@ -122,7 +124,10 @@ if (available.length === 0) {
 
 const hash = createHash('sha256').update(`${seed}:${profile.id}`).digest();
 const index = hash.readUInt32BE(0) % available.length;
-const system = available[index];
+const preferred = !randomOnly && profile.preferred
+  ? available.find((item) => item.id === profile.preferred)
+  : null;
+const system = preferred ?? available[index];
 
 if (historyPath) {
   const prior = existsSync(historyPath)

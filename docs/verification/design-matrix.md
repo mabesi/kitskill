@@ -69,6 +69,14 @@ node .kitskill/scripts/design-sample.mjs --category health-fitness --seed my-pro
 This is the first matrix case where the sampled visual system was accepted as
 differentiated without a further system change. It is not a benchmark claim.
 
+## Bank contract case
+
+- System: `bank-contract` (preferred for `bank-correspondent`), ink/copper with an
+  ivory contract sheet, proposal number, union seal, branches, and stamped payment.
+- Kit: 9/9 checks in 10 min, desktop-only.
+- Preview: `review-design-gallery/preview-bank-contract/index.html`.
+- Human review pending.
+
 ## Validation
 
 `tests/design-sample.test.mjs` checks coverage (≥6 per category, 372 combinations),
