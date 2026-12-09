@@ -63,7 +63,7 @@ Limits:
 
 - `npm test`: 137 tests, 0 failed on Node 22.13.1 and 24.23.0.
 - `npm run test:coverage`: see the latest run; the gate is 80% line.
-- `npm pack --dry-run`: 60 files, 87.5 kB.
+- `npm pack --dry-run`: 63 files, 247.2 kB.
 - Packed tarball installed in a clean consumer project: `init` created 35 files,
   `doctor` returned PASS, `update` kept 31 unchanged and preserved 4 project files,
   `uninstall` removed 35. The tarball contains no `specs/`, `evals/`, `examples/`, or
@@ -81,8 +81,8 @@ Limits:
 - [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 137/137 each).
 - [x] CI matrix on GitHub: run 48218657990 on `9d9579a`, `test (22)` and `test (24)`
   both success (https://github.com/mabesi/kitskill/actions/runs/48218657990).
-  Locally reproduced on `v22.13.1` and `v24.23.0`: 137/137 tests each, package 60 files
-  / 87.5 kB, scaffold check pass.
+  Locally reproduced on `v22.13.1` and `v24.23.0`: 137/137 tests each, package 63 files
+  / 247.2 kB, scaffold check pass.
 - [ ] Pilot with one participant (M4). Protocol ready at `docs/pilot/M4.md`; the
   facilitator dry run passed init (45 files), doctor (PASS), update (41 unchanged, 4
   preserved), and uninstall (45 removed). Deferred by the owner on 2026-12-09; no

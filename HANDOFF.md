@@ -53,7 +53,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 - `npm test`: 137 passed on Node 22.13.1 and 24.23.0.
 - `npm run test:coverage`: 86.45% line, 73.68% branch, 78.37% function (Node 24/26);
   89.68% line on Node 22.
-- `npm pack --dry-run`: 60 files, 87.5 kB.
+- `npm pack --dry-run`: 63 files, 247.2 kB.
 - Smoke `init` + `doctor`: PASS; router 883 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and

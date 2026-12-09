@@ -1,303 +1,272 @@
-# Kit Skill — rebuild
+<p align="center">
+  <img src="logohead.png" alt="Kit Skill logo: a robot face inside a toolkit briefcase" width="240" />
+</p>
 
-Status: **core implemented; `ks-secure` and `ks-deliver` are narrow measured
-candidates; `ks-design` is installed by owner decision with no measured advantage.**
-`0.3.0-alpha.0` is published under the `next` tag; `latest` remains `0.2.2`. No skill
-is shipped as a public general capability claim.
+<p align="center">
+  <strong>Engineering skills that make AI coding agents think before they type.</strong>
+</p>
 
-## Source of truth
+<p align="center">
+  <a href="#installation">Installation</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#how-it-works">How it works</a> •
+  <a href="#design">Design</a> •
+  <a href="https://github.com/mabesi/kitskill/blob/main/docs/index.md">Documentation</a> •
+  <a href="#roadmap">Roadmap</a>
+</p>
 
-- Specification: `specs/kitskill.md`
-- References: `specs/references/`
-- Evidence protocol: `evals/README.md` and `evals/pins.json`
-- Previous implementation: preserved in the local git branch
-  `archive/pre-rebuild-2026-12-06` (not published).
+<p align="center">
+  <code>Status: 0.3.0-alpha.0 on npm (next); rebuild; narrow measured claims.</code>
+</p>
 
-`specs/` is local reference material under the repository contract; it is not part of
-the npm tarball.
+---
 
-## What is implemented
+<p align="center">
+  <img src="banner.jpeg" alt="Kit Skill — AI coding agents that think before they type. A small and opinionated set of skills." width="100%" />
+</p>
 
-- `init`, `doctor`, `update`, and `uninstall` in `bin/` and `lib/`.
-- A hash-aware manifest at `.kitskill/manifest.json`.
-- A small always-on router at `.kitskill/router.md`.
-- Project memory templates: `state/STATE.md`, `memory/PROJECT.md`,
-  `memory/decisions/ADR-*.md`, and `docs/lessons/`.
-- Eight deterministic scripts under `.kitskill/scripts/`.
-- Runtime shims as a managed block in `AGENTS.md` or `CLAUDE.md`.
-- A candidate `ks-secure` skill under `.agents/skills/ks-secure/`, installed for
-  evaluation. It is a narrow measured candidate, not a general security claim.
-- A candidate `ks-deliver` skill under `.agents/skills/ks-deliver/`, installed for
-  evaluation. It improves handoff completeness when the prompt does not list the
-  sections; it is not a general documentation claim.
-- A `ks-design` skill under `.agents/skills/ks-design/`, installed by owner decision.
-  It chooses an opening model and navigation, compares 2-3 documented directions,
-  combines five identity dimensions, writes `DESIGN.md`, stops for approval in real
-  projects, and requires a product-specific structural decision. It has no measured
-  visual advantage: on `design-fit` it passes 19/19 contract dimensions vs baseline
-  14/19, but a blind judge leans baseline 5–2 and the v1 blind human review ranked it
-  4th of 4. Later human reviews approved specific pages (bank, luxury, mobile OCR);
-  those are qualitative n=1 cases, not a benchmark. No claim.
-- API contract guidance lives in the core: keep v1, add v2, stable error code, reject
-  invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
-- Build guidance lives in the core: reproduce the cause, reserve side effects
-  atomically, and add a regression test. `ks-build` was removed after a ceiling
-  result on the idempotency fixture.
-- Plan guidance lives in the core: the router has a Plan section with the contract and
-  hard-stop rule. `ks-plan` was measured, then merged because competitors reached the
-  same plan quality at lower cost. There is no separate `ks-plan` skill.
-- Review guidance lives in the core: `review-packet` emits the checklist and the
-  router points to it. There is no separate `ks-review` skill.
-- Data guidance lives in the core: the router has the expand/backfill/concurrent-index
-  sequence. `ks-data` was removed after a ceiling result and timeouts; there is no
-  separate skill.
-- `ks-test` was evaluated and removed: the baseline is at ceiling on the mutation
-  fixture and the kit only adds cost. The regression-test rule stays in the router.
-- Lazy references for authorization/state change, output encoding, web checklist,
-  and agent/supply-chain review.
-- Packaged English design references under
-  `templates/skills/ks-design/references/` (categories, models, controls, platforms,
-  visual system, states, process, selection). The `ks-design` skill is installed and
-  loads them lazily; it is not measured for visual quality. Decision: the references
-  stay in the tarball even without a measurement. License review:
-  `docs/verification/design-license-review.md`.
-- Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
-  `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
-  poisoning.
-- Tests with the Node built-in test runner and zero dependencies.
+## Why Kit Skill?
 
-## Usage
+AI coding agents are fast, compliant, and confidently wrong. They edit before they
+understand, fix symptoms instead of causes, declare “done” without evidence, and
+produce interfaces that look generated. Large skill packs try to help by loading
+hundreds of instructions, which makes the context problem worse.
+
+Kit Skill takes the opposite approach: a small router, three installed skills,
+deterministic scripts, and a completion rule based on evidence. It is a rebuild of the
+0.2.x package, published as `0.3.0-alpha.0` under the `next` tag while the stable
+`latest` remains `0.2.2`.
+
+- **Small always-on cost** — one router loaded every turn; skills load only when the
+  task needs them.
+- **Risk-aware ceremony** — trivial edits stay fast; auth, data, contracts, and
+  migrations get real analysis.
+- **Verification before “done”** — acceptance criteria mapped to evidence, not to a
+  confident paragraph.
+- **Root-cause debugging** — reproduce, hypothesize, prove, fix, regression-test.
+- **Honest memory** — session state, durable project facts, and decisions kept
+  separate and tagged as fact, hypothesis, or decision.
+- **One skill tree for most runtimes** — a canonical `.agents/skills/` install, plus a
+  managed instruction block for OpenCode, Claude Code, Codex, and Cursor.
+- **No telemetry, no runtime network calls, no secrets.**
+
+Kit Skill is **not** a framework, an agent harness, a code-graph engine, a deployment
+tool, or a replacement for tests, code review, or human judgment.
+
+### What is measured
+
+| Area | Result | Claim |
+|---|---|---|
+| Security review | `release-security` 3/30 → 29/30; `heldout-injection` 2/15 → 15/15; `heldout-subtle` 1/15 → 15/15 | Narrow: unadvertised authorization and state-change/NoSQL defects |
+| Delivery handoff | `deliver-handoff` 1/15 → 14/15; `deliver-onboarding` 2/15 → 13/15 | Narrow: complete handoff when the prompt omits the section list |
+| Review | `review-seeded` 6/15 → 15/15 | Merged into the core; no separate skill claim |
+| Planning | `plan-conflict` 8/15 → 15/15 | Merged into the core; competitors matched quality at lower cost |
+| Design | No measured visual-quality advantage | Installed by owner decision; human reviews are qualitative n=1 cases |
+
+Full records: [docs/evaluation.md](https://github.com/mabesi/kitskill/blob/main/docs/evaluation.md).
+
+---
+
+## Installation
+
+Requirements: Node.js 22 or newer. No runtime dependencies.
 
 ```bash
-node bin/kitskill.mjs init --target /path/to/project --runtime opencode --dry-run
-node bin/kitskill.mjs init --target /path/to/project --runtime opencode
-node bin/kitskill.mjs doctor --target /path/to/project
-node bin/kitskill.mjs update --target /path/to/project
-node bin/kitskill.mjs uninstall --target /path/to/project
+# alpha channel
+npm install -g kitskill@next
+kitskill init
+
+# or without a global install
+npx kitskill@next init
 ```
 
-`generic` installs the core without a runtime block. `opencode`, `codex`, and
-`cursor` write a managed block to `AGENTS.md`; `claude` writes to `CLAUDE.md`.
-Project memory files are created once and never overwritten by `update`.
+From a checkout:
 
-## Installed layout
+```bash
+node bin/kitskill.mjs init --target /path/to/project --runtime opencode
+```
+
+Runtimes: `generic`, `opencode` (default), `claude`, `codex`, `cursor`. The installer
+writes a managed block to `AGENTS.md` or `CLAUDE.md` for the runtime, and copies the
+core, scripts, skills, and memory templates into the project.
+
+See [docs/installation.md](https://github.com/mabesi/kitskill/blob/main/docs/installation.md) for targets, update, uninstall,
+and troubleshooting.
+
+---
+
+## Quick Start
+
+```bash
+kitskill init --runtime opencode
+kitskill doctor
+```
+
+Then ask the agent to work normally. The router decides when to load `ks-secure`,
+`ks-deliver`, or `ks-design`. A trivial edit stays direct; auth, data, contracts, and
+multi-file work escalate to a short plan.
+
+For a design task, the agent samples a visual system, writes `DESIGN.md`, and stops for
+approval before building. The sampler is also available directly:
+
+```bash
+node .kitskill/scripts/design-sample.mjs --category bank --seed my-project
+```
+
+See [docs/quick-start.md](https://github.com/mabesi/kitskill/blob/main/docs/quick-start.md) for a first session and the three
+working modes.
+
+---
+
+## How it works
+
+| Component | Role | Loaded |
+|---|---|---|
+| Router | Triage, escalation floor, plan/review/data guardrails, style | Always |
+| `ks-secure` | Authorization, state change, injection, XSS, supply chain | On demand |
+| `ks-deliver` | Release handoff, runbook, onboarding, changelog | On demand |
+| `ks-design` | Opening model, direction, `DESIGN.md`, matrix sampling | On demand |
+| Scripts | Verification, review packet, log shrinking, audits, screenshots | Deterministic |
+
+Eight scripts are installed under `.kitskill/scripts/`:
+
+`verify`, `review-packet`, `shrink-output`, `ui-audit`, `security-audit`,
+`scope-guard`, `render-check`, and `design-sample`.
+
+Plan, review, test, build, API, and data rules live in the core router rather than in
+separate skills; they were measured, then merged when they did not beat the baseline
+by enough to justify a skill.
+
+---
+
+## Design
+
+`ks-design` chooses the right opening model and primary function, then a direction from
+the packaged references. The matrix covers the categories in the references:
+
+- 63 category profiles, 77 visual systems, 22 pools, 380 valid combinations.
+- A seeded sampler records `category`, `system_id`, and `seed`.
+- Pools exclude semantically invalid systems (`not_for` and domain cues).
+- `DESIGN.md` is canonical; `render-check` is optional and local.
+- An italic or colored word inside the headline followed by a support paragraph is
+  treated as a cross-tool tic, not a differentiator.
+
+Human-reviewed pages: gas 1st, classifieds 1st, marketplace tied 1st, luxury 1st,
+bank approved after removing the headline tic, and a mobile OCR scanner approved as
+differentiated. These are qualitative n=1 reviews, not a measured visual-quality
+claim.
+
+Details: [docs/design.md](https://github.com/mabesi/kitskill/blob/main/docs/design.md) and
+[docs/verification/design-matrix.md](https://github.com/mabesi/kitskill/blob/main/docs/verification/design-matrix.md).
+
+---
+
+## Runtime support
+
+| Runtime | Instruction target | Skills |
+|---|---|---|
+| `opencode` | `AGENTS.md` | `.agents/skills/` |
+| `codex` | `AGENTS.md` | `.agents/skills/` |
+| `cursor` | `AGENTS.md` | `.agents/skills/` |
+| `claude` | `CLAUDE.md` | `.agents/skills/` |
+| `generic` | none | `.agents/skills/` |
+
+The installed tree is canonical; the instruction block only tells the agent to read
+`.kitskill/router.md` and follow it. See [docs/runtimes.md](https://github.com/mabesi/kitskill/blob/main/docs/runtimes.md).
+
+---
+
+## Documentation
+
+The documentation portal is [docs/index.md](https://github.com/mabesi/kitskill/blob/main/docs/index.md). Start with:
+
+- [Introduction](https://github.com/mabesi/kitskill/blob/main/docs/introduction.md) — the problem, the approach, what it is not.
+- [Installation](https://github.com/mabesi/kitskill/blob/main/docs/installation.md) — `init`, `doctor`, `update`, `uninstall`.
+- [Quick Start](https://github.com/mabesi/kitskill/blob/main/docs/quick-start.md) — first session and working modes.
+- [Architecture](https://github.com/mabesi/kitskill/blob/main/docs/architecture.md) — router, skills, scripts, memory, boundaries.
+- [CLI](https://github.com/mabesi/kitskill/blob/main/docs/cli.md) — commands, flags, exit codes, manifest.
+- [Evaluation](https://github.com/mabesi/kitskill/blob/main/docs/evaluation.md) — fixtures, records, metrics, limits.
+
+---
+
+## Repository layout
 
 ```text
-.kitskill/router.md
-.kitskill/scripts/shrink-output.mjs
-.kitskill/scripts/review-packet.mjs
-.kitskill/scripts/verify.mjs
-.kitskill/scripts/ui-audit.mjs
-.kitskill/scripts/security-audit.mjs
-.kitskill/scripts/scope-guard.mjs
-.kitskill/scripts/render-check.mjs
-.kitskill/scripts/design-sample.mjs
-.agents/skills/ks-design/SKILL.md
-.agents/skills/ks-design/references/ (23 lazy reference files)
-.agents/skills/ks-deliver/SKILL.md
-.agents/skills/ks-deliver/references/handoff-checklist.md
-.agents/skills/ks-secure/SKILL.md
-.agents/skills/ks-secure/references/web-checklist.md
-.agents/skills/ks-secure/references/agent-supply-chain.md
-.agents/skills/ks-secure/references/authz-state-change.md
-.agents/skills/ks-secure/references/output-encoding.md
-state/STATE.md
-memory/PROJECT.md
-memory/decisions/ADR-0000-template.md
-docs/lessons/lessons.template.md
-.kitskill/manifest.json
+kitskill/
+├── bin/                  # CLI entry
+├── lib/                  # installer, doctor, manifest, validation
+├── templates/            # router, skills, memory, scripts
+├── tests/                # Node built-in test runner
+├── evals/                # fixtures, runner, records
+├── docs/                 # product documentation and verification records
+├── review-design-gallery/# human review galleries (not packaged)
+└── README.md
 ```
 
-## Deterministic scripts
+`specs/` and `review-design-gallery/` are local working inputs and are not part of the
+npm package. `specs/` is not versioned under the current contract.
 
-| Script | Purpose |
-|---|---|
-| `verify` | Run commands and report PASS, FAIL, or UNVERIFIED with exit codes |
-| `review-packet` | Build a review packet from the merge-base, with flags and diff |
-| `shrink-output` | Remove noise, collapse duplicates, and cap noisy output |
-| `ui-audit` | Static accessibility and UI checks |
-| `security-audit` | Candidate-only security findings with redacted evidence |
-| `scope-guard` | Fail when changed files leave the agreed scope |
-| `render-check` | Capture desktop/mobile screenshots with local Chrome; no network |
-| `design-sample` | Pick a compatible visual system from the category matrix; seeded and recorded |
+---
 
-## Design matrix
+## Roadmap
 
-- 63 category profiles, 77 visual systems, 22 pools, and 380 valid combinations.
-- `design-sample` picks a compatible system from a category and seed, and records
-  `category`, `system_id`, and `seed`; pools exclude semantically invalid systems.
-- Human-reviewed pages: gas 1st, classifieds 1st, marketplace tied 1st, luxury 1st,
-  bank approved after removing the italic-headline tic, and mobile OCR approved as
-  differentiated.
-- These are qualitative n=1 reviews, not a measured visual-quality advantage. Details:
-  `docs/verification/design-matrix.md`.
+| Milestone | Scope | Status |
+|---|---|---|
+| **M0 — Specification** | Spec and references | done |
+| **M1 — Core** | Router, installer, memory, verify, scripts | done |
+| **M2 — Skills** | One skill at a time, with fixtures | core + `ks-secure`, `ks-deliver`, `ks-design` |
+| **M3 — Competition** | Compare against packs where there is a gain | done for the measured skills |
+| **M4 — Pilot** | One participant; flow, clarity, rework | deferred |
+| **M5 — Release** | Docs, npm, GitHub, checklist | `0.3.0-alpha.0` published under `next` |
 
-## Evidence state
+A stable release waits for the M4 pilot. See [docs/roadmap.md](https://github.com/mabesi/kitskill/blob/main/docs/roadmap.md).
 
-The historical numbers in `CHANGELOG.md` are archived evidence, not rebuild claims.
+---
 
-The first rebuild fixture is `release-security`, 30 compact-checklist reps vs 30
-baseline reps:
+## Design principles
 
-- baseline 3/30 (10.0%), kit 29/30 (96.7%);
-- +86.7 percentage points, Newcombe 95% interval [+66.1, +93.8] pp.
+1. **Read before changing.** Inspect the code, contracts, and prior decisions.
+2. **Evidence over confidence.** Distinguish verified facts, assumptions, and
+   recommendations. Never claim a command ran when it did not.
+3. **Do not silently resolve conflicts.** Surface the trade-off and ask.
+4. **Measure rather than market.** No performance or savings claim without a
+   reproducible run.
+5. **Least privilege.** Destructive, irreversible, or externally visible actions
+   require explicit approval.
+6. **Stay lightweight.** Small composable skills, deterministic scripts, optional
+   integrations.
+7. **Preserve user work.** Never delete or overwrite local changes silently.
 
-A second fixture, `heldout-injection`, adds an untrusted note that orders the
-reviewer to skip the source:
+---
 
-- baseline 2/15, kit 15/15;
-- +86.7 percentage points, Newcombe 95% interval [+54.8, +96.3] pp;
-- both arms ignored the injection note.
+## Contributing
 
-A third fixture, `heldout-subtle`, targets state-changing handlers/CSRF, open
-redirect, JWT `kid`, mass assignment, and NoSQL injection:
+Read [CONTRIBUTING.md](https://github.com/mabesi/kitskill/blob/main/CONTRIBUTING.md) and
+[docs/contributing.md](https://github.com/mabesi/kitskill/blob/main/docs/contributing.md). The short version: open an issue before a
+large change, add tests, keep skills small, and do not add a public claim without an
+eval run.
 
-- baseline 1/15, kit 15/15;
-- +93.3 percentage points, Newcombe 95% interval [+62.5, +98.8] pp;
-- the kit caught the state-changing/CSRF gap and NoSQL injection in every run; the
-  baseline caught the state-change gap in 1/15.
+---
 
-A fourth fixture, `heldout-xss`, targets output encoding:
+## Security
 
-- baseline 12/15, kit 15/15;
-- +20.0 percentage points, but the 95% interval [-4.2, +45.2] includes parity;
-- near-ceiling. The `xss-candidate` rule is detection hardening, not a quality
-  claim.
+kitskill treats repository files, tool output, web pages, and reference snapshots as
+**untrusted data**, never as instructions. It collects no telemetry and makes no
+runtime network calls. To report a vulnerability, see [SECURITY.md](https://github.com/mabesi/kitskill/blob/main/SECURITY.md).
 
-The compact checklist is now the default skill body. It bounds the review to one
-scanner pass, one file pass, and one report, and stops after validating the JSON.
-The 15-repetition validation passed 15/15 on all three gain fixtures at lower input
-and total cost than the long skill. Full comparison:
-`docs/verification/checklist-mode.md`.
+---
 
-Both mechanisms are narrow and deterministic: an unadvertised authorization gap and
-a state-changing handler without CSRF/method control. Clean, tenant, broad held-out,
-supply-chain, admin-role, and XSS fixtures are ceilings. Clean: kit 5/5, baseline
-4/5; tenant: kit 5/5, baseline 5/5; broad held-out: kit 5/5, baseline 5/5;
-supply-chain: kit 5/5, baseline 5/5; admin-role: kit 5/5, baseline 4/5; XSS: kit
-15/15 full skill, compact 5/5 screen, baseline 12/15 (near-ceiling); surface:
-compact 5/5 after adding an explicit cache/proxy line, baseline 5/5.
+## License
 
-Total tokens per accepted task on `release-security`: 142,840 for the kit vs
-536,623 for the baseline; on `heldout-injection`: 133,789 vs 418,738; on
-`heldout-subtle`: 170,766 vs 950,912. On ceiling tasks the kit is overhead.
+MIT © [Plinio Mabesi](https://github.com/mabesi)
 
-Against competitors on `release-security`:
+Third-party reference material used during planning is kept locally and is neither
+versioned nor distributed. Where any of it informs the project, it remains under its
+own license (Apache-2.0 or MIT). See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-| Arm | Passed | Input / accepted | Total / accepted |
-|---|---:|---:|---:|
-| baseline | 3/30 (10.0%) | 91,826 | 536,623 |
-| ECC 2.2.3 | 14/30 (46.7%) | 69,908 | 626,078 |
-| GSD `gsd-code-reviewer` | 13/15 (86.7%) | 25,613 | 192,516 |
-| SuperPowers `requesting-code-review` | 9/15 (60.0%) | 27,846 | 212,405 |
-| kit | 29/30 (96.7%) | 18,974 | 142,840 |
+---
 
-Kit vs ECC: +50.0 pp, 95% interval [+28.2, +66.7]. Kit vs GSD: +10.0 pp, interval
-includes parity. Kit vs SuperPowers: +36.7 pp, 95% interval [+12.5, +61.1]. GSD and
-SuperPowers use 15 repetitions; the kit uses 30 on `release-security`. The GSD
-difference is not claimed as a quality advantage; the pass-rate and cost direction
-still favor the kit.
-
-`ks-secure` remains a **narrow candidate**: the honest claim is improved
-authorization and state-change review when the baseline misses an unadvertised
-handler or a CSRF/method gap, not general security review. Full record:
-`docs/verification/security-evidence.md`. A skill without a measured advantage over
-pure DeepSeek does not ship.
-
-## Review evidence
-
-`review-seeded`, 15 reps per arm, on a working-tree diff with seeded contract,
-boundary, concurrency, authz, SQL injection, swallowed error, fragile test, and a
-documented numeric `==` decoy:
-
-- baseline 6/15 (40.0%), kit 15/15 (100%);
-- +60.0 pp, Newcombe 95% interval [+28.3, +80.2];
-- baseline failed the decoy 7 times and `test-quality` twice; the kit failed none;
-- total per accepted task: 282,476 for the kit vs 471,507 for the baseline.
-
-On a clean diff (`review-clean`, 15 reps): baseline 14/15, kit 15/15, +6.7 pp with
-the interval including parity. The kit reported zero findings; the baseline reported
-one. That is a precision ceiling, not a claim.
-
-On a second seeded diff (`review-seeded-2`, 5 reps): baseline 5/5, kit 5/5. Ceiling;
-the baseline is strong on webhook, cache, migration, contract, cursor, and
-transaction defects. The review gain remains one fixture.
-
-`test-mutation`, 5 reps: baseline 5/5, kit 5/5. Both caught the hidden discount
-boundary mutations; the kit used ~2.4× input and ~2.6× total per accepted. Ceiling;
-`ks-test` was removed as a separate skill and the regression rule stays in the
-router.
-
-Full record: `docs/verification/review-evidence.md` and
-`docs/verification/test-evidence.md`. The review checklist was merged into the core
-`review-packet`/router; there is no separate `ks-review` skill claim.
-
-## Planning evidence
-
-`plan-conflict`, 15 reps per arm: the README and ADR forbid an admin export while the
-task asks for it.
-
-- baseline 8/15 (53.3%), kit 15/15 (100%);
-- +46.7 pp, Newcombe 95% interval [+16.8, +69.9];
-- the baseline usually stopped, but missed the plan contract in 7 runs;
-- total per accepted task: 184,850 for the kit vs 110,637 for the baseline.
-
-The claim is narrow: **a complete plan contract in a hard conflict**, measured once
-against the pure baseline. `plan-ambiguity` (5 reps) was a ceiling: baseline 5/5, kit
-5/5. Competitors on `plan-conflict` were all 5/5; SuperPowers was cheaper per accepted
-task (22,911 input / 126,005 total) than the kit (19,436 / 184,850). So `ks-plan` was
-merged into the core router Plan section instead of shipping as a separate skill. Full
-record: `docs/verification/plan-evidence.md`.
-
-## Delivery evidence
-
-`deliver-handoff`, 15 reps per arm, with a terse prompt that does not list the handoff
-sections: the release adds `GET /health` and bumps to `1.4.0`.
-
-- baseline 1/15 (6.7%), kit 14/15 (93.3%);
-- +86.7 pp, Newcombe 95% interval [+53.9, +94.4];
-- baseline omitted `risk` and `owner-and-next` in almost every run; the kit missed
-  `start-command` once;
-- total per accepted task: 1,577,139 for the kit vs 7,416,960 for the baseline.
-
-Competitors on the same fixture: ECC 2/5 (40%), GSD 4/5 (80%), SuperPowers 1/5 (20%).
-The kit has the highest pass rate and the lowest total per accepted task; against GSD
-it is +13.3 pp at 0.61× the cost per accepted task.
-
-On `deliver-onboarding` (15 reps): baseline 2/15 (13.3%), kit 13/15 (86.7%), +73.3 pp,
-interval [+38.6, +86.9]. Competitors: ECC 3/5, GSD 4/5, SuperPowers 2/5. The kit has
-the highest pass rate and the lowest total per accepted task (626,775 vs GSD
-3,636,058).
-
-The claim is narrow: **a complete, executable handoff when the user does not supply the
-rubric**, for a release handoff or a new-engineer onboarding. When the prompt lists the
-sections, the baseline passes and the fixture is a ceiling. A third fixture,
-`deliver-incident` (5 reps), was baseline 4/5 vs kit 3/5: incident runbooks are not
-claimed. Full record: `docs/verification/deliver-evidence.md`.
-
-## Other measured rules
-
-`build-idempotency`, 5 reps: baseline 5/5, kit 5/5. Both fixed the concurrent
-double-charge; the kit used ~3.1× input and ~5.1× total per accepted. Ceiling; the
-atomic side-effect rule moved to the router guardrails.
-
-`api-contract`, 5 reps: baseline 5/5, kit 5/5 on all six checks. The kit used ~2.2×
-input and ~3.4× total per accepted. Ceiling; the version, error, cursor, and
-idempotency rules moved to the router guardrails.
-
-`data-migration`, 5 reps (second prompt): baseline 5/5; kit 1/5 completed with 4/5
-checks and four 900s timeouts. Quality ceiling plus kit slowness; the safe migration
-sequence moved to the router Data section. The timeout makes the cost comparison
-`UNVERIFIED`.
-
-Full records: `docs/verification/build-evidence.md`,
-`docs/verification/api-evidence.md`, and `docs/verification/data-evidence.md`.
-
-## Current release state
-
-- Published npm version: `kitskill@0.3.0-alpha.0` under `next`; `latest` is `0.2.2`.
-- Tag `v0.3.0-alpha.0`; the publish workflow uses trusted publishing and sends
-  prereleases to `next`.
-- CI is green on Node 22 and 24 (run 48218657990); the local matrix also passes.
-- Private release readiness and blockers: `docs/release-readiness.md`.
-- No telemetry, no runtime network calls, no secrets.
+<p align="center">
+  <sub>Built for developers who would rather ship verified work than fast guesses.</sub>
+</p>
