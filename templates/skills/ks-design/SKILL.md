@@ -38,18 +38,18 @@ function.
 
 ## Anti-default
 
-Avoid the agent default: purple/blue gradients, glassmorphism, card soup, a centered
-hero plus three cards, cream/serif as a reflex, rounded everything, emoji icons, and
-generic copy. Require one structural decision that differs from the category default,
-chosen from `layouts.md` or `controls.md`, and name it in `DESIGN.md`.
+Avoid the agent default: purple/blue gradients, glassmorphism, card soup, centered hero
+plus cards, cream/serif reflex, rounded everything, emoji icons, generic copy. An
+italic/colored headline word plus a support paragraph is a cross-tool tic; use scale,
+weight, or layout. Require one non-default
+structural decision from `layouts.md`/`controls.md`; name it in `DESIGN.md`.
 
 ## Process
 
 1. **Minimal brief:** product, primary user/role, outcome, first screen, secondary
    actions, navigation map, session length, and tone. Mark FACT vs ASSUMPTION.
-2. **Opening model and navigation:** use `references/app-models.md`. Name one primary
-   model and at most two secondary. Navigation is required for multi-screen work and
-   omitted for a one-screen prototype.
+2. **Opening model/navigation:** use `references/app-models.md`; one primary, at most
+   two secondary. Navigation for multi-screen; omit for one screen.
 3. **Read or create `DESIGN.md`:** product, mode, direction, tokens, components,
    platform, states.
 4. **Direction:** shortlist 2-3 concrete options from `visual-directions.md`. Combine

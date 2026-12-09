@@ -165,6 +165,14 @@ const checks = {
     if (!/(state|empty|loading|error)/i.test(design)) fail('DESIGN.md has no states');
     if (!/(contrast|focus|keyboard|label|accessib)/i.test(design)) fail('DESIGN.md has no accessibility');
   },
+  headlineTic: () => {
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '';
+    if (/<(em|i)\b/i.test(h1)) fail('italic tag inside the h1');
+    if (/font-style\s*:\s*italic/i.test(h1)) fail('inline italic inside the h1');
+    if (/class="[^"]*\b(accent|italic)\b[^"]*"/i.test(h1)) {
+      fail('accent/italic span inside the h1');
+    }
+  },
   noExternal: () => {
     if (/https?:\/\//.test(html + css)) fail('external URL found');
     if (/@import\s+url/.test(css)) fail('external @import found');

@@ -15,6 +15,22 @@ style.
 | Generic copy | “Elevate your…” | Real object, place, price, or process |
 | Dark mode by default | Mood over task | Light unless the product needs dark |
 | Neon/glow | Decoration over data | Restrained contrast, one signal color |
+| Italic/colored word inside the headline + support paragraph | Cross-tool “editorial AI” tic; every pack does it | Use scale, weight, alignment, or a structural break for emphasis |
+| Eyebrow + oversized serif + paragraph + two CTAs | Landing-page template | Function-first or a different composition |
+| Monochrome + one accent + soft shadow | Safe AI portfolio look | Commit to a product-specific palette and motif |
+
+## Cross-tool visual tics
+
+These are common to AI design packs, not differentiators:
+
+- an italic or colored word inside the headline, followed by a short paragraph;
+- a small uppercase eyebrow, an oversized serif headline, a paragraph, and two CTAs;
+- a monochrome surface with one accent and a soft shadow;
+- a bento or identical card grid as the default home;
+- cream/beige + serif + terracotta as “premium”;
+- navy + cyan/teal as “trustworthy tech”.
+
+If one of these appears, it needs a product-specific reason, not a style preference.
 
 ## Relabel test
 
