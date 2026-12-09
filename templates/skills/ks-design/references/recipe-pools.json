@@ -130,12 +130,13 @@
       "class-neighborhood"
     ],
     "luxury": [
+      "lux-salon",
       "lux-atelier",
       "lux-jewelry",
       "lux-private",
       "lux-perfume",
-      "lux-boutique",
-      "lux-couture"
+      "lux-couture",
+      "lux-boutique"
     ],
     "utility": [
       "utility-plain",

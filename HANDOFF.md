@@ -48,7 +48,7 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 - `npm test`: 124 passed.
 - `npm run test:coverage`: 89.00% line, 74.16% branch, 87.04% function.
-- `npm pack --dry-run`: 60 files, 87.0 kB, private.
+- `npm pack --dry-run`: 60 files, 87.2 kB, private.
 - Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
@@ -189,7 +189,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 1. Bank refactor approved: the headline tic was removed and the ink/copper contract
    identity kept (6/6 in 3.7 min).
 2. `scanner-blueprint` stays in the scanner pool; the OCR mobile case was approved.
-3. Luxury is 1st but still conventional; optional next target.
+3. Luxury `lux-salon` is implemented and awaiting review; it replaces the conventional
+   product-grid direction with a private salon invitation.
 4. The following list is the older release backlog.
 
 1. User reviews the v1 design galleries at `review-design-gallery/index.html`

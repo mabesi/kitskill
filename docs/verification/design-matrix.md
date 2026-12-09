@@ -78,6 +78,14 @@ differentiated without a further system change. It is not a benchmark claim.
 - Refactor: 6/6 checks in 3.7 min; the headline tic was removed and the ink/copper
   contract identity was kept. Human review: approved.
 
+## Luxury salon case
+
+- System: `lux-salon` (preferred for `luxury-store`), lacquer green/champagne with a
+  private salon invitation, appointment calendar, curated selection, and concierge note.
+- Kit: 9/9 checks at the 10 min cap (status 143 after the checks), desktop-only.
+- Preview: `review-design-gallery/preview-lux-salon/index.html`.
+- Human review pending.
+
 ## Validation
 
 `tests/design-sample.test.mjs` checks coverage (≥6 per category, 372 combinations),

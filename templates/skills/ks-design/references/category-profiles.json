@@ -1544,26 +1544,28 @@
       ],
       "pool": "luxury",
       "opening": "product-led",
-      "layout": "product hero + categories",
+      "layout": "salon invitation + curated look",
       "tones": [
         "luxury",
         "jewelry",
         "fashion"
       ],
-      "fit": "product, price and appointment above the fold",
+      "fit": "private appointment and curated look above the fold; shopping secondary",
       "controls": [
-        "category rail",
-        "product macro",
-        "price",
-        "size",
-        "appointment"
+        "salon invitation",
+        "appointment calendar",
+        "curated looks",
+        "product index",
+        "concierge note",
+        "atelier address"
       ],
       "aliases": [
         "luxury",
         "luxo",
         "joias",
         "moda"
-      ]
+      ],
+      "preferred": "lux-salon"
     },
     {
       "id": "bank-correspondent",

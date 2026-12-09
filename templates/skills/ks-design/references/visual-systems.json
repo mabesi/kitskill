@@ -3635,6 +3635,63 @@
         "luxury",
         "crypto"
       ]
+    },
+    {
+      "id": "lux-salon",
+      "archetypes": [
+        "luxury"
+      ],
+      "tones": [
+        "luxury",
+        "salon",
+        "private",
+        "concierge",
+        "premium",
+        "editorial"
+      ],
+      "palette": {
+        "name": "lacquer and champagne",
+        "bg": "#0E1A16",
+        "surface": "#16261F",
+        "text": "#F4EBDD",
+        "muted": "#B8B09B",
+        "accent": "#C8A96B",
+        "danger": "#A33A2B"
+      },
+      "type": {
+        "display": "high contrast serif",
+        "body": "humanist sans",
+        "numeric": "tabular"
+      },
+      "elements": [
+        "salon invitation",
+        "appointment calendar",
+        "curated looks",
+        "product index",
+        "concierge note",
+        "atelier address"
+      ],
+      "motif": "salon arch / velvet drape",
+      "density": "airy",
+      "fit": "private appointment and curated look above the fold; shopping secondary",
+      "avoid": [
+        "product grid first",
+        "add-to-bag hero",
+        "cream/serif cliché",
+        "card soup"
+      ],
+      "cues": [
+        "salon",
+        "appointment",
+        "curated",
+        "atelier",
+        "private client"
+      ],
+      "not_for": [
+        "dashboard",
+        "fintech",
+        "crypto"
+      ]
     }
   ]
 }
