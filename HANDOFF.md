@@ -161,8 +161,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 - A held-out fixture where the baseline fails on a different security mechanism.
 - A second discriminating fixture for review or planning; both second fixtures were
   ceilings.
-- The M4 pilot with one participant; protocol at `docs/pilot/M4.md`, record template at
-  `docs/pilot/m4-record.md`.
+- The M4 pilot with one participant; deferred by the owner on 2026-12-09. Protocol at
+  `docs/pilot/M4.md`, record template at `docs/pilot/m4-record.md`.
 - A design rubric and fixture; `ks-design` is not shipped.
 - Public capability claim beyond the narrow authorization result.
 - Browser-rendered UI checks; `ui-audit` is static only.

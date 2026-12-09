@@ -81,12 +81,14 @@ Limits:
 
 - [ ] Explicit publish approval.
 - [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 124/124 each).
-- [ ] CI matrix on GitHub (runs on push; not executed here). Locally reproduced on
-  `v22.13.1` and `v24.23.0`: 137/137 tests each, package 60 files / 87.2 kB, scaffold
-  check pass.
+- [x] CI matrix on GitHub: run 48218657990 on `9d9579a`, `test (22)` and `test (24)`
+  both success (https://github.com/mabesi/kitskill/actions/runs/48218657990).
+  Locally reproduced on `v22.13.1` and `v24.23.0`: 137/137 tests each, package 60 files
+  / 87.2 kB, scaffold check pass.
 - [ ] Pilot with one participant (M4). Protocol ready at `docs/pilot/M4.md`; the
   facilitator dry run passed init (45 files), doctor (PASS), update (41 unchanged, 4
-  preserved), and uninstall (45 removed). Awaiting a participant.
+  preserved), and uninstall (45 removed). Deferred by the owner on 2026-12-09; no
+  participant scheduled.
 - [ ] A second discriminating fixture for any skill that would carry a public claim.
 - [x] Review the packaged design references for license/provenance before install
   (`docs/verification/design-license-review.md`, 2026-12-09).
