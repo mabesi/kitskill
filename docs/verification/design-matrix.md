@@ -59,6 +59,16 @@ node .kitskill/scripts/design-sample.mjs --category health-fitness --seed my-pro
 | Research / surveys | content-editorial | research-data, survey-step, class-newspaper |
 | Automotive | iot | mobility-graphite, smart-home-tiles, admin-calm |
 
+## Approved case — mobile OCR scanner
+
+- Prompt: mobile OCR scanner, camera, crop, OCR text, export, 390x844.
+- Kit: 8/8 checks in 8.5 min, sampler `scanner` → `scanner-blueprint`.
+- Human review: “agora sim, entregou um design diferenciado” (n=1, qualitative).
+- Preview: `review-design-gallery/preview-ocr-blueprint/index.html`.
+
+This is the first matrix case where the sampled visual system was accepted as
+differentiated without a further system change. It is not a benchmark claim.
+
 ## Validation
 
 `tests/design-sample.test.mjs` checks coverage (≥6 per category, 372 combinations),
