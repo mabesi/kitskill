@@ -7,7 +7,7 @@ inside an agent you already use. It does not own the model, the runtime, or the 
 
 ## Why is the new version published under `next`?
 
-Because the rebuild is `0.3.0-alpha.0` and the M4 pilot is deferred. `latest` remains
+Because the rebuild is `0.3.0-alpha.1` and the M4 pilot is deferred. `latest` remains
 `0.2.2`, so a normal install does not pick up the alpha:
 
 ```bash

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <code>Status: 0.3.0-alpha.0 on npm (next); rebuild; narrow measured claims.</code>
+  <code>Status: 0.3.0-alpha.1 on npm (next); rebuild; narrow measured claims.</code>
 </p>
 
 ---
@@ -34,7 +34,7 @@ hundreds of instructions, which makes the context problem worse.
 
 Kit Skill takes the opposite approach: a small router, three installed skills,
 deterministic scripts, and a completion rule based on evidence. It is a rebuild of the
-0.2.x package, published as `0.3.0-alpha.0` under the `next` tag while the stable
+0.2.x package, published as `0.3.0-alpha.1` under the `next` tag while the stable
 `latest` remains `0.2.2`.
 
 - **Small always-on cost** — one router loaded every turn; skills load only when the
@@ -217,7 +217,7 @@ npm package. `specs/` is not versioned under the current contract.
 | **M2 — Skills** | One skill at a time, with fixtures | core + `ks-secure`, `ks-deliver`, `ks-design` |
 | **M3 — Competition** | Compare against packs where there is a gain | done for the measured skills |
 | **M4 — Pilot** | One participant; flow, clarity, rework | deferred |
-| **M5 — Release** | Docs, npm, GitHub, checklist | `0.3.0-alpha.0` published under `next` |
+| **M5 — Release** | Docs, npm, GitHub, checklist | `0.3.0-alpha.1` published under `next` |
 
 A stable release waits for the M4 pilot. See [docs/roadmap.md](https://github.com/mabesi/kitskill/blob/main/docs/roadmap.md).
 

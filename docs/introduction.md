@@ -49,6 +49,6 @@ wrong turns without adopting a large process.
 
 ## Status
 
-`0.3.0-alpha.0` is published under the `next` tag; `latest` remains `0.2.2`. The
+`0.3.0-alpha.1` is published under the `next` tag; `latest` remains `0.2.2`. The
 security and delivery skills carry narrow measured claims. `ks-design` is installed by
 owner decision and has no measured visual-quality claim.

@@ -3,7 +3,7 @@
 - Date:
 - Participant (anonymous label):
 - Node version:
-- Package: kitskill 0.3.0-alpha.0, tarball
+- Package: kitskill 0.3.0-alpha.1, tarball
 - Task used:
 
 ## Task 1 — install and verify

@@ -7,7 +7,7 @@
 | **M2 — Skills** | One skill at a time, with a fixture and evidence | A measured gain or an owner decision | core + `ks-secure`, `ks-deliver`, `ks-design` |
 | **M3 — Competition** | Compare against packs where there is a gain | Pass rate and cost per accepted task | done for the measured skills |
 | **M4 — Pilot** | One participant; flow, clarity, rework | Protocol pass condition | deferred |
-| **M5 — Release** | Docs, npm, GitHub, checklist | Release readiness | `0.3.0-alpha.0` published under `next`; stable pending |
+| **M5 — Release** | Docs, npm, GitHub, checklist | Release readiness | `0.3.0-alpha.1` published under `next`; stable pending |
 
 ## Current state
 
@@ -16,7 +16,7 @@
   installed by owner decision with no measured visual-quality claim.
 - Plan, review, test, build, API, and data rules are in the router; no separate skills.
 - Tests: 137 passing. CI green on Node 22 and 24.
-- Published: `0.3.0-alpha.0` under `next`; `latest` remains `0.2.2`.
+- Published: `0.3.0-alpha.1` under `next`; `latest` remains `0.2.2`.
 
 ## M4 — pilot
 

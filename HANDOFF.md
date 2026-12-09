@@ -19,7 +19,7 @@ Use this file when opening a new session without the previous context.
   (https://github.com/mabesi/kitskill/actions/runs/48218657990); the same matrix passes
   locally on `v22.13.1` and `v24.23.0`.
 - Local Node: `v26.13.0`.
-- Package: `kitskill@0.3.0-alpha.0`, published under `next` on 2026-12-09; `latest`
+- Package: `kitskill@0.3.0-alpha.1`, published under `next` on 2026-12-09; `latest`
   remains `0.2.2`. No dependencies.
 - Skill: `ks-secure` is a **narrow measured candidate**, not a public general
   capability claim.
@@ -226,7 +226,7 @@ node evals/run.mjs compare release-security --records evals/records/claim-15.jso
 ## Cautions
 
 - Do not delete `archive/pre-rebuild-2026-12-06`.
-- Publishing and pushing require explicit approval at the time. `0.3.0-alpha.0` was
+- Publishing and pushing require explicit approval at the time. `0.3.0-alpha.1` was
   published under `next` on 2026-12-09; `latest` remains `0.2.2`.
 - Do not cite historical quality numbers as rebuild claims.
 - Do not reintroduce a graph client without a measured gain.

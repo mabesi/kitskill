@@ -1,8 +1,8 @@
 # Private release readiness
 
 Date: 2026-12-09
-Version in tree: `kitskill@0.3.0-alpha.0`
-Published npm version: `kitskill@0.3.0-alpha.0` under `next`; `latest` remains `0.2.2`
+Version in tree: `kitskill@0.3.0-alpha.1`
+Published npm version: `kitskill@0.3.0-alpha.1` under `next`; `latest` remains `0.2.2`
 (approved and published on 2026-12-09).
 
 ## Portfolio

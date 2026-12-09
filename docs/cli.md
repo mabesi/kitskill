@@ -81,7 +81,7 @@ The installer writes `.kitskill/manifest.json`:
 {
   "schema": 1,
   "package": "kitskill",
-  "version": "0.3.0-alpha.0",
+  "version": "0.3.0-alpha.1",
   "runtime": "opencode",
   "createdAt": "2026-12-09T00:00:00.000Z",
   "updatedAt": "2026-12-09T00:00:00.000Z",
