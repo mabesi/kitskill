@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Workflows</sub>
+
 # Workflows
 
 The router chooses the ceremony from the request. The goal is the smallest process that
@@ -103,3 +105,8 @@ the prompt omits; it is not a general documentation-quality claim.
 Update `state/STATE.md` at a checkpoint or before compaction. Keep it short: goal,
 acceptance criteria, decisions, files, open questions, next step. Durable facts go to
 `memory/PROJECT.md`; hard-to-reverse choices go to an ADR.
+---
+
+<p align="center">
+  <a href="./architecture.md">← Architecture</a> · <a href="./index.md">Documentation portal</a> · <a href="./memory.md">Memory →</a>
+</p>

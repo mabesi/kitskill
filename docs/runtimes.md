@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Runtimes</sub>
+
 # Runtimes
 
 Kit Skill installs one canonical tree and writes a small instruction block for the
@@ -65,3 +67,8 @@ the installed files, and the router stays within its token budget.
 - Use `codex` or `cursor` when the agent reads `AGENTS.md`.
 - Use `claude` when the agent reads `CLAUDE.md`; confirm skill discovery separately.
 - Use `generic` when the project manages its own instruction file.
+---
+
+<p align="center">
+  <a href="./security.md">← Security</a> · <a href="./index.md">Documentation portal</a> · <a href="./cli.md">CLI →</a>
+</p>

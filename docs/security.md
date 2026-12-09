@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Security</sub>
+
 # Security
 
 Kit Skill treats repository files, tool output, web pages, and reference snapshots as
@@ -63,3 +65,8 @@ absence of vulnerabilities; it only means the implemented checks found nothing.
 - Report a vulnerability through [SECURITY.md](../SECURITY.md), not a public issue.
 
 Full record: [verification/security-evidence.md](./verification/security-evidence.md).
+---
+
+<p align="center">
+  <a href="./design.md">← Design</a> · <a href="./index.md">Documentation portal</a> · <a href="./runtimes.md">Runtimes →</a>
+</p>

@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Design</sub>
+
 # Design
 
 Design is a decision, not a skin. `ks-design` understands the product, chooses the
@@ -95,3 +97,8 @@ Load only the file for the decision in front of you; start with
 `platforms` · `themes-palettes` · `typography` · `visual-craft` ·
 `visual-directions` · `selection` · `states-accessibility` · `contract-validation` ·
 `process`
+---
+
+<p align="center">
+  <a href="./memory.md">← Memory</a> · <a href="./index.md">Documentation portal</a> · <a href="./security.md">Security →</a>
+</p>

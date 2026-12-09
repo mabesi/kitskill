@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Memory</sub>
+
 # Memory
 
 Kit Skill keeps three kinds of memory separate: the current task, durable project facts,
@@ -89,3 +91,8 @@ Do not copy the whole conversation into memory. Summarize what changes future wo
 - Do not store secrets, tokens, or personal data.
 - `update` never overwrites `state/STATE.md`, `memory/PROJECT.md`, the ADR template, or
   the lessons template.
+---
+
+<p align="center">
+  <a href="./workflows.md">← Workflows</a> · <a href="./index.md">Documentation portal</a> · <a href="./design.md">Design →</a>
+</p>

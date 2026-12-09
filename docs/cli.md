@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / CLI</sub>
+
 # CLI
 
 The CLI is `kitskill`, installed from the package or run from the checkout with
@@ -112,3 +114,8 @@ The installer writes `.kitskill/manifest.json`:
 - `blocks` records the managed instruction block and whether the installer created the
   file.
 - Paths are relative, normalized, and must not escape the project root.
+---
+
+<p align="center">
+  <a href="./runtimes.md">← Runtimes</a> · <a href="./index.md">Documentation portal</a> · <a href="./token-economics.md">Token economics →</a>
+</p>

@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Evaluation</sub>
+
 # Evaluation
 
 The evaluation harness measures whether a skill changes the result against pure
@@ -124,3 +126,8 @@ The suite uses the Node built-in test runner with zero dependencies. Current res
 - `docs/verification/data-evidence.md`
 - `docs/verification/design-evidence.md`
 - `docs/verification/design-matrix.md`
+---
+
+<p align="center">
+  <a href="./token-economics.md">← Token economics</a> · <a href="./index.md">Documentation portal</a> · <a href="./roadmap.md">Roadmap →</a>
+</p>

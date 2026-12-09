@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Plugins</sub>
+
 # Plugins
 
 The rebuild does **not** ship a plugin system. There is no plugin loader, no plugin
@@ -28,3 +30,8 @@ deterministic script, and has a fixture showing a gain over pure DeepSeek. It wo
 - documentation that states what is implemented and what is unverified.
 
 Until then, the package stays a router, three skills, and deterministic scripts.
+---
+
+<p align="center">
+  <a href="./faq.md">← FAQ</a> · <a href="./index.md">Documentation portal</a> · <a href="./index.md">Start again →</a>
+</p>

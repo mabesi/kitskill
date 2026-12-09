@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / FAQ</sub>
+
 # FAQ
 
 ## Is Kit Skill a framework or an agent harness?
@@ -74,3 +76,8 @@ Node.js 22 or newer. CI runs Node 22 and 24.
 
 Read [Contributing](./contributing.md). The short version: add a fixture, record the
 run, keep skills small, and do not add a public claim without evidence.
+---
+
+<p align="center">
+  <a href="./contributing.md">← Contributing</a> · <a href="./index.md">Documentation portal</a> · <a href="./plugins.md">Plugins →</a>
+</p>

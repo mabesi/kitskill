@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Contributing</sub>
+
 # Contributing
 
 The project is a clean rebuild. The most useful contribution is a fixture where pure
@@ -65,3 +67,8 @@ Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
 Use GitHub Issues. For security, use the private channel in
 [`SECURITY.md`](../SECURITY.md).
+---
+
+<p align="center">
+  <a href="./roadmap.md">← Roadmap</a> · <a href="./index.md">Documentation portal</a> · <a href="./faq.md">FAQ →</a>
+</p>

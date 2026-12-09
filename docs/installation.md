@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Installation</sub>
+
 # Installation
 
 ## Requirements
@@ -142,3 +144,8 @@ memory, and state are preserved. If anything is kept, the command exits with cod
   900-token proxy cap.
 - **Skill not discovered** — confirm the file is
   `.agents/skills/<id>/SKILL.md` and the directory name matches the frontmatter name.
+---
+
+<p align="center">
+  <a href="./introduction.md">← Introduction</a> · <a href="./index.md">Documentation portal</a> · <a href="./quick-start.md">Quick Start →</a>
+</p>

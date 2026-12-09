@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Quick Start</sub>
+
 # Quick Start
 
 ## Install
@@ -83,3 +85,8 @@ kitskill uninstall
 ```
 
 Modified files, memory, and state are preserved by default.
+---
+
+<p align="center">
+  <a href="./installation.md">← Installation</a> · <a href="./index.md">Documentation portal</a> · <a href="./architecture.md">Architecture →</a>
+</p>

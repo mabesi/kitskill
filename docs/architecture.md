@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Architecture</sub>
+
 # Architecture
 
 Kit Skill is a small set of instructions and deterministic scripts. It does not own the
@@ -85,3 +87,8 @@ router. There is no separate skill for them.
 - A code-graph engine.
 - A deployment or publishing tool.
 - A replacement for tests, review, or human judgment.
+---
+
+<p align="center">
+  <a href="./quick-start.md">← Quick Start</a> · <a href="./index.md">Documentation portal</a> · <a href="./workflows.md">Workflows →</a>
+</p>

@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Introduction</sub>
+
 # Introduction
 
 AI coding agents are fast, compliant, and confidently wrong. They edit before they
@@ -52,3 +54,8 @@ wrong turns without adopting a large process.
 `0.3.0-alpha.1` is published under the `next` tag; `latest` remains `0.2.2`. The
 security and delivery skills carry narrow measured claims. `ks-design` is installed by
 owner decision and has no measured visual-quality claim.
+---
+
+<p align="center">
+  <a href="./index.md">← Documentation portal</a> · <a href="./installation.md">Installation →</a>
+</p>

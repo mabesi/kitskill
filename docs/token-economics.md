@@ -1,3 +1,5 @@
+<sub><a href="./index.md">Documentation portal</a> / Token economics</sub>
+
 # Token economics
 
 Cost is measured in tokens against a pack, not in dollars. A skill ships only when it
@@ -53,3 +55,8 @@ The rules for those tasks moved to the router, where they cost less than a skill
 - Keep the router under its cap; `doctor` reports the estimate.
 - Keep `state/STATE.md` and `memory/PROJECT.md` short; they are read often.
 - Use the design matrix instead of loading every design reference.
+---
+
+<p align="center">
+  <a href="./cli.md">← CLI</a> · <a href="./index.md">Documentation portal</a> · <a href="./evaluation.md">Evaluation →</a>
+</p>
