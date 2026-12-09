@@ -189,8 +189,8 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 1. Bank refactor approved: the headline tic was removed and the ink/copper contract
    identity kept (6/6 in 3.7 min).
 2. `scanner-blueprint` stays in the scanner pool; the OCR mobile case was approved.
-3. Luxury `lux-salon` is implemented and awaiting review; it replaces the conventional
-   product-grid direction with a private salon invitation.
+3. Luxury `lux-salon` approved: 1st across the luxury store tests and better than the
+   previous version.
 4. The following list is the older release backlog.
 
 1. User reviews the v1 design galleries at `review-design-gallery/index.html`

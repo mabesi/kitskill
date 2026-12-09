@@ -84,7 +84,8 @@ differentiated without a further system change. It is not a benchmark claim.
   private salon invitation, appointment calendar, curated selection, and concierge note.
 - Kit: 9/9 checks at the 10 min cap (status 143 after the checks), desktop-only.
 - Preview: `review-design-gallery/preview-lux-salon/index.html`.
-- Human review pending.
+- Human review: 1st place across the luxury store tests, and better than the previous
+  version (“agora ficou melhor ainda”). Approved.
 
 ## Validation
 
