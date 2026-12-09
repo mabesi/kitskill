@@ -67,3 +67,6 @@ No design-quality claim is made.
 
 The judge default is `console-google-ai/gemini-3.1-pro-preview`, but that provider is
 rate-limited to zero on the current tier; pass `--model opencode-go/gpt-6-luna`.
+
+Later human reviews (v2.2–v2.4) are recorded in `design-matrix.md`. They are
+qualitative and do not turn this comparison into a measured claim.

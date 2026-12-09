@@ -1,6 +1,6 @@
 # Kit Skill — rebuild
 
-Status: **M1 core implemented; `ks-secure` and `ks-deliver` are narrow measured
+Status: **core implemented; `ks-secure` and `ks-deliver` are narrow measured
 candidates; `ks-design` is installed by owner decision with no measured advantage.**
 The package is private and is not published from this tree. No skill is shipped as a
 public general capability claim.
@@ -35,8 +35,9 @@ the npm tarball.
   combines five identity dimensions, writes `DESIGN.md`, stops for approval in real
   projects, and requires a product-specific structural decision. It has no measured
   visual advantage: on `design-fit` it passes 19/19 contract dimensions vs baseline
-  14/19, but a blind judge leans baseline 5–2 and a blind human review ranked it 4th of
-  4 ("same standard layout"). No claim.
+  14/19, but a blind judge leans baseline 5–2 and the v1 blind human review ranked it
+  4th of 4. Later human reviews approved specific pages (bank, luxury, mobile OCR);
+  those are qualitative n=1 cases, not a benchmark. No claim.
 - API contract guidance lives in the core: keep v1, add v2, stable error code, reject
   invalid cursor, honor idempotency. `ks-api` was removed after a ceiling result.
 - Build guidance lives in the core: reproduce the cause, reserve side effects
@@ -58,7 +59,8 @@ the npm tarball.
   `templates/skills/ks-design/references/` (categories, models, controls, platforms,
   visual system, states, process, selection). The `ks-design` skill is installed and
   loads them lazily; it is not measured for visual quality. Decision: the references
-  stay in the tarball even without a measurement.
+  stay in the tarball even without a measurement. License review:
+  `docs/verification/design-license-review.md`.
 - Candidate rules for authorization, state change, NoSQL injection, XSS, JWT
   `kid`/algorithm confusion, open redirect, mass assignment, PII logs, and cache
   poisoning.
@@ -118,6 +120,17 @@ docs/lessons/lessons.template.md
 | `scope-guard` | Fail when changed files leave the agreed scope |
 | `render-check` | Capture desktop/mobile screenshots with local Chrome; no network |
 | `design-sample` | Pick a compatible visual system from the category matrix; seeded and recorded |
+
+## Design matrix
+
+- 63 category profiles, 77 visual systems, 22 pools, and 380 valid combinations.
+- `design-sample` picks a compatible system from a category and seed, and records
+  `category`, `system_id`, and `seed`; pools exclude semantically invalid systems.
+- Human-reviewed pages: gas 1st, classifieds 1st, marketplace tied 1st, luxury 1st,
+  bank approved after removing the italic-headline tic, and mobile OCR approved as
+  differentiated.
+- These are qualitative n=1 reviews, not a measured visual-quality advantage. Details:
+  `docs/verification/design-matrix.md`.
 
 ## Evidence state
 
@@ -284,5 +297,6 @@ Full records: `docs/verification/build-evidence.md`,
 
 - Published npm version: `kitskill@0.2.2` (unchanged).
 - This tree is a rebuild; do not publish it.
+- CI is green on Node 22 and 24 (run 48218657990); the local matrix also passes.
 - Private release readiness and blockers: `docs/release-readiness.md`.
 - No telemetry, no runtime network calls, no secrets.

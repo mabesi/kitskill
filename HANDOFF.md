@@ -49,10 +49,11 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 ## Verified
 
-- `npm test`: 124 passed.
-- `npm run test:coverage`: 89.00% line, 74.16% branch, 87.04% function.
+- `npm test`: 137 passed on Node 22.13.1 and 24.23.0.
+- `npm run test:coverage`: 86.45% line, 73.68% branch, 78.37% function (Node 24/26);
+  89.68% line on Node 22.
 - `npm pack --dry-run`: 60 files, 87.2 kB, private.
-- Smoke `init` + `doctor`: PASS; router 507 estimated tokens (`chars / 4` proxy,
+- Smoke `init` + `doctor`: PASS; router 883 estimated tokens (`chars / 4` proxy,
   cap 900, not a provider tokenizer).
 - `update` preserves edited `state/STATE.md`; `uninstall` keeps modified memory and
   exits 2.
@@ -160,17 +161,16 @@ docs/verification/   M1, security, review, test, plan, data, build, api, deliver
 
 ## Not verified
 
-- GitHub Actions execution; local Node 22.13.1 and 24.23.0 run the same 124 tests.
 - A held-out fixture where the baseline fails on a different security mechanism.
 - A second discriminating fixture for review or planning; both second fixtures were
   ceilings.
 - The M4 pilot with one participant; deferred by the owner on 2026-12-09. Protocol at
   `docs/pilot/M4.md`, record template at `docs/pilot/m4-record.md`.
-- A design rubric and fixture; `ks-design` is not shipped.
 - Public capability claim beyond the narrow authorization result.
 - Browser-rendered UI checks; `ui-audit` is static only.
-- Design source license confirmation and a measured `ks-design` skill; the packaged
-  English references exist, but the skill needs a fixture and evidence.
+- A measured `ks-design` visual-quality claim; it is installed by owner decision, the
+  human reviews are qualitative, and the license review is done
+  (`docs/verification/design-license-review.md`).
 
 ## Removed
 

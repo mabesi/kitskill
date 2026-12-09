@@ -80,7 +80,7 @@ Limits:
 ## Blockers before any public release
 
 - [ ] Explicit publish approval.
-- [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 124/124 each).
+- [x] Local test runs on Node 22 and 24 (`v22.13.1`, `v24.23.0`; 137/137 each).
 - [x] CI matrix on GitHub: run 48218657990 on `9d9579a`, `test (22)` and `test (24)`
   both success (https://github.com/mabesi/kitskill/actions/runs/48218657990).
   Locally reproduced on `v22.13.1` and `v24.23.0`: 137/137 tests each, package 60 files

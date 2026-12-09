@@ -4,7 +4,8 @@ Date: 2026-12-07
 Model pin: `opencode-go/deepseek-v4.1-flash`
 Fixtures: `design-brief`, `design-reject`
 Status: `ks-design` is installed by owner decision. It has **no visual-quality
-measurement**. The fixtures below check procedure only.
+measurement**. The fixtures below check procedure only. Later human reviews of the
+v2 matrix are in `design-matrix.md`; they are qualitative n=1 cases, not measurements.
 
 ## Fairness correction
 

@@ -1,6 +1,6 @@
 # Design recipe matrix
 
-Date: 2026-12-08
+Date: 2026-12-09
 Purpose: cover every category in the design references, not only the five test prompts.
 
 ## Structure
@@ -8,8 +8,8 @@ Purpose: cover every category in the design references, not only the five test p
 | File | Contents |
 |---|---|
 | `category-profiles.json` | 63 categories: opening, layout, tones, fit guard, controls, pool |
-| `visual-systems.json` | 70 complete systems: palette, type, elements, motif, density, cues, not_for |
-| `recipe-pools.json` | 21 pools of 6 compatible systems each |
+| `visual-systems.json` | 77 complete systems: palette, type, elements, motif, density, cues, not_for |
+| `recipe-pools.json` | 22 pools; most hold 6 compatible systems, luxury holds 7 |
 | `design-sample.mjs` | Deterministic sampler: category + seed → one system |
 
 The **profile** ensures fit: model, first-screen contract, primary action, controls.
@@ -19,7 +19,7 @@ classifieds page cannot sample a crypto-freelance palette.
 
 ## Coverage
 
-- 63 categories × 6 compatible systems = **378 valid combinations**.
+- 63 categories; most pools hold 6 systems, so **380 valid combinations** in total.
 - Every category has at least 6 systems; the lowest pool is 6. A system whose `not_for`
 matches the category domain is removed from the pool before sampling.
 - Every system belongs to at least one pool; every pool ID resolves.
@@ -87,9 +87,14 @@ differentiated without a further system change. It is not a benchmark claim.
 - Human review: 1st place across the luxury store tests, and better than the previous
   version (“agora ficou melhor ainda”). Approved.
 
+## License
+
+Packaged references reviewed on 2026-12-09: text only, no third-party assets or
+names. Details: `docs/verification/design-license-review.md`.
+
 ## Validation
 
-`tests/design-sample.test.mjs` checks coverage (≥6 per category, 372 combinations),
+`tests/design-sample.test.mjs` checks coverage (≥6 per category, 380 combinations),
 alias resolution, deterministic seed, and exclusion behavior. The package installs the
 sampler and the three JSON references; the coverage command works from the installed
 project.
