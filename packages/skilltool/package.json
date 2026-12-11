@@ -1,0 +1,27 @@
+{
+  "name": "skilltool",
+  "version": "0.1.0",
+  "description": "Signpost package for Kit Skill. The tool is kitskill: run npx kitskill init.",
+  "author": "Plinio Mabesi",
+  "license": "MIT",
+  "files": [
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "kitskill",
+    "kit-skill",
+    "ai-agents",
+    "coding-agent",
+    "agent-skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mabesi/kitskill.git",
+    "directory": "packages/skilltool"
+  },
+  "bugs": {
+    "url": "https://github.com/mabesi/kitskill/issues"
+  },
+  "homepage": "https://github.com/mabesi/kitskill#readme"
+}
