@@ -199,7 +199,6 @@ kitskill/
 ├── tests/                # Node built-in test runner
 ├── evals/                # fixtures, runner, records
 ├── docs/                 # product documentation and verification records
-├── packages/             # independent npm signposts (skillrunner, skilltool)
 ├── review-design-gallery/# human review galleries (not packaged)
 └── README.md
 ```
